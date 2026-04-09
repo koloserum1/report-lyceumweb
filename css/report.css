@@ -1,0 +1,403 @@
+/* Zdieľané štýly reportu — A4, Lýceum (oranžová / fialová / sivá / biela) */
+
+:root {
+  --orange: #d97706;
+  --orange-bright: #e5a00d;
+  --orange-mist: #fff7eb;
+  --purple: #4b236d;
+  --purple-soft: #e8dff2;
+  --purple-muted: #6b4d86;
+  --purple-deep: #35184a;
+  --gray-ink: #3c3c3b;
+  --gray-mid: #6b6b6a;
+  --gray-mist: #f3f2f0;
+  --white: #ffffff;
+  --body-size: 14px;
+  --body-line: 1.58;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  background: #e5e4e2;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: var(--gray-ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.document {
+  max-width: 210mm;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 28px;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(60, 60, 59, 0.06),
+    0 12px 28px rgba(60, 60, 59, 0.1);
+  flex-shrink: 0;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .sheet {
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  .sheet:last-child {
+    page-break-after: auto;
+  }
+}
+
+@media screen {
+  body.is-document {
+    background: #e8eaed;
+    padding: 40px 16px 72px;
+    min-height: 100vh;
+    overflow-x: auto;
+  }
+
+  body:not(.is-document) {
+    padding: 24px 16px 48px;
+  }
+}
+
+/* --- Textové strany: väčšia typografia + layout --- */
+
+.sheet--text {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sheet--text::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5mm;
+  background: linear-gradient(180deg, var(--purple-soft) 0%, var(--orange-mist) 55%, var(--purple-soft) 100%);
+  opacity: 0.85;
+}
+
+.sheet--text-inner {
+  padding: 16mm 18mm 14mm 22mm;
+  margin-left: 5mm;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--white);
+  position: relative;
+}
+
+.sheet--text .doc-header {
+  border-bottom: 3px solid var(--orange-bright);
+  padding-bottom: 5mm;
+  margin-bottom: 7mm;
+  position: relative;
+}
+
+.sheet--text .doc-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 28mm;
+  height: 3px;
+  background: var(--purple);
+}
+
+.sheet--text .doc-kicker {
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  margin: 0 0 3mm;
+}
+
+.sheet--text .doc-kicker::before {
+  content: "/ ";
+  color: var(--orange-bright);
+  font-weight: 800;
+}
+
+.sheet--text .doc-title {
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: var(--purple);
+  margin: 0;
+  line-height: 1.1;
+  max-width: 16ch;
+}
+
+.sheet--text .doc-title .doc-title__sub {
+  font-weight: 600;
+  color: var(--gray-mid);
+  font-size: 0.72em;
+}
+
+.sheet--text .content {
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  color: var(--gray-ink);
+  flex: 1;
+}
+
+.sheet--text .content p {
+  margin: 0 0 4mm;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.sheet--text .content .lead {
+  font-size: calc(var(--body-size) + 1px);
+  line-height: 1.5;
+  color: var(--gray-ink);
+  padding-left: 4mm;
+  border-left: 4px solid var(--orange-bright);
+  margin-bottom: 6mm;
+}
+
+.sheet--text .content h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--purple);
+  margin: 6mm 0 3mm;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.sheet--text .content h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--orange-bright);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.sheet--text .content h2:first-child {
+  margin-top: 0;
+}
+
+.sheet--text .footnote-ref {
+  vertical-align: super;
+  font-size: 0.75em;
+}
+
+.sheet--text .footnotes {
+  margin-top: auto;
+  padding-top: 6mm;
+  border-top: 1px solid var(--gray-mist);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--gray-mid);
+}
+
+.sheet--text .footnotes strong {
+  color: var(--purple-muted);
+  font-family: "Outfit", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sheet--text .page-foot {
+  margin-top: 5mm;
+  font-family: "Outfit", sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+  text-align: right;
+}
+
+/* Rozloženie: text + stĺpec s médiom */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 58mm;
+  gap: 5mm 6mm;
+  align-items: start;
+  margin: 4mm 0 6mm;
+}
+
+.split--reverse {
+  grid-template-columns: 58mm 1fr;
+}
+
+.split__text {
+  min-width: 0;
+}
+
+.split__text h2:first-child {
+  margin-top: 0;
+}
+
+/* Bloky pre obrázky (placeholder) */
+.media-block {
+  margin: 5mm 0;
+}
+
+.media-block--flush {
+  margin-left: -4mm;
+  margin-right: -4mm;
+}
+
+.media-placeholder {
+  position: relative;
+  width: 100%;
+  min-height: 42mm;
+  border-radius: 2mm;
+  border: 2px dashed rgba(75, 35, 109, 0.35);
+  background:
+    linear-gradient(135deg, rgba(232, 223, 242, 0.55) 0%, rgba(255, 247, 235, 0.75) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
+  padding: 4mm;
+  text-align: center;
+}
+
+.media-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 3mm;
+  border: 1px dashed rgba(229, 160, 13, 0.4);
+  border-radius: 1mm;
+  pointer-events: none;
+}
+
+.media-placeholder--tall {
+  min-height: 50mm;
+}
+
+.media-placeholder--wide {
+  min-height: 30mm;
+}
+
+.media-placeholder--hero {
+  min-height: 34mm;
+}
+
+.media-placeholder__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--purple-muted);
+  opacity: 0.85;
+}
+
+.media-placeholder__label {
+  font-family: "Outfit", sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+  max-width: 42mm;
+  line-height: 1.35;
+}
+
+.media-placeholder__hint {
+  font-size: 11px;
+  color: var(--gray-mid);
+  max-width: 48mm;
+  line-height: 1.4;
+}
+
+.media-caption {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gray-mid);
+  margin: 2mm 0 0;
+  font-style: italic;
+}
+
+.media-caption strong {
+  font-style: normal;
+  color: var(--gray-ink);
+}
+
+/* Po nahradení placeholdera: <img class="media-img" src="..." alt="..." /> */
+.media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2mm;
+}
+
+figure.media-block .media-img {
+  border: 1px solid rgba(75, 35, 109, 0.12);
+}
+
+.split .media-block {
+  margin: 0;
+  height: 100%;
+}
+
+.split .media-placeholder {
+  min-height: 100%;
+  height: 100%;
+}
+
+/* Oranžový „post-it“ pruh */
+.callout-strip {
+  background: linear-gradient(90deg, var(--orange-mist) 0%, rgba(255, 247, 235, 0.5) 100%);
+  border-left: 5px solid var(--orange-bright);
+  padding: 4mm 5mm;
+  margin: 5mm 0;
+  font-size: calc(var(--body-size) - 1px);
+  line-height: 1.5;
+  color: var(--gray-ink);
+}
+
+.callout-strip strong {
+  font-family: "Outfit", sans-serif;
+  color: var(--purple);
+}
+
+@media print {
+  .split {
+    break-inside: avoid;
+  }
+
+  .media-placeholder {
+    break-inside: avoid;
+  }
+}

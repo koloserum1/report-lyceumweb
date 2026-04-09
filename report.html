@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Odborný report — celý dokument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/report.css" />
+  <link rel="stylesheet" href="css/cover.css" />
+</head>
+<body class="is-document">
+  <main class="document">
+    <!-- Strana 1: full-bleed čB pozadie + text + oranžový kruh -->
+    <article class="sheet cover" aria-label="Titulná strana">
+      <div class="cover__bg">
+        <img
+          src="assets/cover-bg.png"
+          alt="Lýceum C. S. Lewisa — budova školy"
+          width="1200"
+          height="1697"
+        />
+      </div>
+      <div class="cover__orb" aria-hidden="true"></div>
+      <div class="cover__scrim" aria-hidden="true"></div>
+
+      <div class="cover__body">
+        <div class="cover__titleblock">
+          <h1 class="cover__display">
+            <span class="line line--sm">Odborný report</span>
+            <span class="line">Redizajn webovej</span>
+            <span class="line">stránky Lýcea</span>
+          </h1>
+          <div class="cover__meta">
+            <p>
+              <span class="cover__meta-label">Autori</span><br />
+              Matej Hrica, Hanka Fialová
+            </p>
+            <p>
+              <span class="cover__meta-label">Škola</span><br />
+              Lýceum C. S. Lewisa · školský rok 2025/2026
+            </p>
+            <p>
+              <span class="cover__meta-label">Konzultanti</span><br />
+              Calder (vizuál a identita) · PS:Digital (odborná stáž)
+            </p>
+          </div>
+        </div>
+        <div class="cover__side" aria-hidden="true">
+          <span class="cover__rail-line"></span>
+          <span class="cover__rail-date">2025/2026</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Strana 2 -->
+    <section class="sheet sheet--text" aria-label="Úvod, časť 1">
+      <div class="sheet--text-inner">
+        <header class="doc-header">
+          <p class="doc-kicker">Odborný report · Redizajn webu Lýcea</p>
+          <h1 class="doc-title">Úvod: kontext projektu</h1>
+        </header>
+
+        <div class="content">
+          <p class="lead">
+            Náš projekt pripravuje novú webovú prezentáciu Lýcea tak, aby zvonku jasne zodpovedala tomu, čo škola reálne ponúka. Cieľom je zjednotiť obsah, vizuálnu identitu a technickú platformu a znížiť medzeru medzi tým, ako školu ľudia zažívajú vnútri, a tým, ako pôsobí navonok cez web a vizuál.
+          </p>
+
+          <div class="split">
+            <div class="split__text">
+              <h2>Elevator pitch</h2>
+              <p>
+                Chceme, aby rodič alebo uchádzač pri prvom kontakte s webom v priebehu niekoľkých sekúnd pochopil, aké hodnoty škola zastáva, čím sa líši od iných škôl a aký typ študenta sa u nás rozvíja. Zároveň aby našiel prehľadné informácie o štúdiu, prijímačkách, podmienkach a kontakte, bez zbytočného hľadania.
+              </p>
+            </div>
+            <figure class="media-block">
+              <div class="media-placeholder media-placeholder--tall">
+                <svg class="media-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="12" cy="11" r="3" />
+                  <path d="M8 19h8" stroke-linecap="round" />
+                </svg>
+                <span class="media-placeholder__label">Miesto na vizuál</span>
+                <span class="media-placeholder__hint">Screenshot aktuálneho alebo nového webu, moodboard, foto školy…</span>
+              </div>
+              <figcaption class="media-caption"><strong>Obr. 1</strong> — doplňte krátky popis po vložení obrázka.</figcaption>
+            </figure>
+          </div>
+
+          <figure class="media-block">
+            <div class="media-placeholder media-placeholder--wide media-placeholder--hero">
+              <svg class="media-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 15l5-5 4 4 5-6 5 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="media-placeholder__label">Široký obrázok</span>
+              <span class="media-placeholder__hint">Hero banner, rozloženie stránky, wireframe alebo fotografia z prieskumu.</span>
+            </div>
+            <figcaption class="media-caption"><strong>Obr. 2</strong> — voliteľný podpis.</figcaption>
+          </figure>
+
+          <h2>Prečo sme si vybrali túto tému</h2>
+          <p>
+            Tému sme si vybrali preto, že Matej študuje v programátorskom odbore a Hanka v kreatívnom. Dokážeme spolu pokryť celý reťazec: prieskumy, stratégiu obsahu a vizuálu, aj technickú realizáciu. Projekt je zároveň relevantný pre školu: web je často prvý a rozhodujúci kontakt s verejnosťou, a v prostredí rastúcej konkurencie medzi školami je dôležité vedieť komunikovať odlišnosť zrozumiteľne a dôveryhodne.<span class="footnote-ref">¹</span>
+          </p>
+        </div>
+
+        <div class="footnotes">
+          <strong>Poznámka pod čiarou</strong><br />
+          ¹ Odôvodnenie výberu témy a väzba na aktuálnu situáciu škôl v digitálnom priestore — podrobnejšie v časti o výskume a cieľoch.
+        </div>
+        <p class="page-foot">Strana 2</p>
+      </div>
+    </section>
+
+    <!-- Strana 3 -->
+    <section class="sheet sheet--text" aria-label="Úvod, časť 2">
+      <div class="sheet--text-inner">
+        <header class="doc-header">
+          <p class="doc-kicker">Odborný report · Redizajn webu Lýcea</p>
+          <h1 class="doc-title">Úvod <span class="doc-title__sub">(pokračovanie)</span></h1>
+        </header>
+
+        <div class="content">
+          <div class="split split--reverse">
+            <figure class="media-block">
+              <div class="media-placeholder media-placeholder--tall">
+                <svg class="media-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span class="media-placeholder__label">Tím / konzultácie</span>
+                <span class="media-placeholder__hint">Foto z workshopu, stretnutia, logá partnerov…</span>
+              </div>
+              <figcaption class="media-caption"><strong>Obr. 3</strong></figcaption>
+            </figure>
+            <div class="split__text">
+              <h2>Forma spolupráce a konzultanti</h2>
+              <p>
+                Projekt realizujeme ako školský tím, nie ako zákazka pre externú firmu. Spoluprácu máme s konzultantom z Calderu (vizuál, identita, spätná väzba k návrhom) a so PS:Digital v rámci stáže (odborný pohľad na prax v digitáli). Tieto subjekty poskytujú konzultácie a spätnú väzbu; výstupy, dokumentáciu a rozhodnutia v projekte držíme my a škola ako objednávateľ obsahu.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout-strip">
+            <strong>Rozdelenie rolí v skratke:</strong> technická architektúra a nasadenie (Matej) · copy, vizuál a fotografie (Hanka) · spoločné prieskumy a iterácie návrhu.
+          </div>
+
+          <h2>Rozdelenie rolí</h2>
+          <p>
+            Matej zodpovedá predovšetkým za technickú stránku: architektúru webu, výber a nastavenie redakčného systému, repozitár, nasadenie a špecifikáciu pre vývoj. Hanka zodpovedá za kreatívnu stránku: copywriting, vizuál webu, výber a prácu s fotografiami, mockupy a súlad s identitou. Spoločne sme robili kvantitatívny výskum (dotazník), analýzu výsledkov, prípravu podkladov pre vedenie a iterácie návrhu podľa feedbacku.
+          </p>
+
+          <figure class="media-block media-block--flush">
+            <div class="media-placeholder media-placeholder--wide media-placeholder--hero">
+              <svg class="media-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" stroke-linecap="round" />
+              </svg>
+              <span class="media-placeholder__label">Mockupy / obrazovky</span>
+              <span class="media-placeholder__hint">Figma export, screenshoty CMS alebo vývojárske prostredie.</span>
+            </div>
+            <figcaption class="media-caption"><strong>Obr. 4</strong> — náhľady rozhraní alebo komponentov.</figcaption>
+          </figure>
+        </div>
+
+        <p class="page-foot">Strana 3</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Titulka — full-bleed pozadie (čiernobielo) + text navrch */
+
+.cover {
+  position: relative;
+  min-height: 297mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.cover__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cover__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: grayscale(100%) contrast(1.06) brightness(1.02);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Oranžový akcent na fotke */
+.cover__orb {
+  position: absolute;
+  z-index: 1;
+  width: 78mm;
+  height: 78mm;
+  border-radius: 50%;
+  right: 9%;
+  bottom: 14%;
+  background: rgba(229, 160, 13, 0.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  pointer-events: none;
+}
+
+/* Závoj pre čitateľnosť textu v hornej časti */
+.cover__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.5) 38%,
+    rgba(255, 255, 255, 0.08) 58%,
+    transparent 75%
+  );
+}
+
+.cover__body {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  min-height: 297mm;
+  box-sizing: border-box;
+  padding: 16mm 24mm 18mm 18mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.cover__titleblock {
+  max-width: 138mm;
+  position: relative;
+}
+
+.cover__display {
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #141413;
+  margin: 0 0 10mm;
+  text-transform: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.cover__display .line {
+  display: block;
+}
+
+.cover__display .line--sm {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3c3c3b;
+  margin-bottom: 5mm;
+  line-height: 1.25;
+}
+
+.cover__meta {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #2a2a28;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.cover__meta p {
+  margin: 0 0 2.5mm;
+}
+
+.cover__meta-label {
+  font-weight: 600;
+  color: #4a4a48;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1mm;
+}
+
+/* Čiara + rok vpravo — tmavšie na svetlom nebi */
+.cover__side {
+  position: absolute;
+  right: 12mm;
+  top: 16mm;
+  bottom: 18mm;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0;
+  pointer-events: none;
+}
+
+.cover__rail-line {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(20, 20, 19, 0.28);
+}
+
+.cover__rail-date {
+  font-family: "Outfit", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.55);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  margin-left: 4mm;
+  padding-top: 1mm;
+}
