@@ -71,16 +71,10 @@
   position: relative;
 }
 
+/* Hlavný nadpis ako „RAPPORT DE STAGE“ — veľké kapitálky, tesné riadky */
 .cover__display {
   font-family: "Outfit", sans-serif;
-  font-weight: 800;
-  font-size: 40px;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  color: #141413;
   margin: 0 0 10mm;
-  text-transform: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .cover__display .line {
@@ -88,13 +82,27 @@
 }
 
 .cover__display .line--sm {
-  font-size: 0.42em;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: #3c3c3b;
-  margin-bottom: 5mm;
-  line-height: 1.25;
+  margin-bottom: 7mm;
+  line-height: 1.2;
+}
+
+.cover__display .line:not(.line--sm) {
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 0.88;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.cover__display .line:not(.line--sm) + .line:not(.line--sm) {
+  margin-top: -0.03em;
 }
 
 .cover__meta {
