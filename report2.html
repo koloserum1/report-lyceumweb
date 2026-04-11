@@ -661,6 +661,17 @@
       letter-spacing: -0.02em;
       margin-bottom: 0.15rem;
     }
+    .figure.figure--chart .figure-subtitle {
+      margin: 0.12rem 0 0.25rem;
+      padding: 0 0.25rem;
+      font-family: var(--font-sans);
+      font-size: 8.1pt;
+      font-weight: 500;
+      color: var(--brand-fg3);
+      line-height: 1.28;
+      text-align: center;
+      max-width: 42rem;
+    }
     .figure-hint {
       font-size: 8.5pt;
       color: var(--brand-fg3);
@@ -672,6 +683,14 @@
       height: auto;
       display: block;
       margin-top: 0.35rem;
+    }
+    .mvp2-landing-shot {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.45rem 0 0.4rem;
+      border-radius: 2px;
     }
     .figure.figure--wireframe-qr {
       align-items: stretch;
@@ -772,6 +791,178 @@
     .lv-chart__pie-svg {
       display: block;
       width: 100%;
+      height: auto;
+    }
+    .lv-chart__pie-takeaway {
+      margin: 0.4rem 0 0;
+      padding: 0;
+      max-width: min(100%, 280px);
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.28rem 0.35rem;
+      font-size: 8pt;
+      line-height: 1.35;
+      color: var(--brand-fg3);
+    }
+    .lv-chart__pie-takeaway-mark {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .lv-chart__pie-takeaway strong {
+      font-weight: 600;
+      color: var(--brand-fg1);
+    }
+    .lv-chart__takeaway--likert {
+      max-width: 100%;
+    }
+    .lv-chart--feedback {
+      width: 100%;
+      text-align: left;
+    }
+    .lv-chart__feedback-head {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 0.28rem;
+    }
+    .lv-chart__feedback-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem 0.65rem;
+      font-size: 6.75pt;
+      font-weight: 600;
+      color: #5c5c5c;
+    }
+    .lv-chart__feedback-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+    }
+    .lv-chart__feedback-legend-item--pos::before {
+      content: "";
+      width: 10px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--fb-pos, #5a6478);
+      flex-shrink: 0;
+    }
+    .lv-chart__feedback-legend-item--neg::before {
+      content: "";
+      width: 10px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--fb-neg, #b59aa3);
+      flex-shrink: 0;
+    }
+    .lv-chart__feedback-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      width: 100%;
+    }
+    .lv-chart__feedback-row {
+      display: grid;
+      grid-template-columns: minmax(6.5rem, 7.75rem) minmax(0, 1fr);
+      gap: 0.28rem 0.4rem;
+      align-items: center;
+    }
+    .lv-chart__feedback-label {
+      margin: 0;
+      font-size: 8pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1f1f1f;
+      letter-spacing: -0.02em;
+    }
+    .lv-chart__feedback-bar-pair {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      align-items: center;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    .lv-chart__feedback-seg {
+      flex: 1;
+      min-width: 0;
+    }
+    .lv-chart__feedback-track-wrap {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.22rem;
+      width: 100%;
+      min-width: 0;
+    }
+    .lv-chart__track--feedback {
+      flex: 1;
+      min-width: 0;
+      height: 5px;
+      background: #e8e8e8;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .lv-chart__fill--feedback-pos,
+    .lv-chart__fill--feedback-neg {
+      display: block;
+      height: 100%;
+      border-radius: 1px;
+      min-width: 0;
+    }
+    .lv-chart__feedback-val-inline {
+      font-size: 6.5pt;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #7a7a7a;
+      flex-shrink: 0;
+      min-width: 1rem;
+      text-align: right;
+      line-height: 1;
+    }
+    .lv-chart__feedback-notes {
+      margin: 0.4rem 0 0;
+      padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+      font-size: 7.25pt;
+      line-height: 1.38;
+      color: #5a5a5a;
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 2px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .lv-chart__feedback-notes li {
+      margin-bottom: 0.18rem;
+    }
+    .lv-chart__feedback-notes li:last-child {
+      margin-bottom: 0;
+    }
+    .lv-chart__foot--feedback {
+      margin-top: 0.35rem;
+      font-size: 7.35pt;
+      line-height: 1.4;
+      color: #5f5f5f;
+    }
+    .figure.figure--chart.figure--bubble .chart-surface {
+      background: #fafafa;
+      border: none;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+      padding: 3mm 4mm 5mm;
+    }
+    .lv-chart--bubble {
+      width: 100%;
+    }
+    .lv-bubble-svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
       height: auto;
     }
     .lv-chart__tab {
@@ -1356,12 +1547,20 @@
     <h3>Predstavenie druhej iterácie MVP</h3>
     <p>Druhé MVP stavia na <strong>webe ako hlavnom výstupe</strong>: špecifikácia, obsah, vizuál a implementácia (Next.js, Sanity, Netlify). Nasadenie môže ísť cez staging a schválenie vedením; vlastná doména a verejný launch sú často až <strong>ďalší krok</strong> pre školu.</p>
 
-    <div class="figure figure--tall">
-      <div class="figure-label">Screenshot webu - landing / staging</div>
-    </div>
-    <div class="figure" style="min-height:36mm;margin-top:6px">
-      <div class="figure-label">Výrez - špecifikácia alebo obsahový dokument</div>
-    </div>
+    <img
+      class="mvp2-landing-shot"
+      src="assets/landing-staging-screenshot.png"
+      alt="Úvodná stránka webu Lýcea C. S. Lewisa – hero, navigácia a výzvy na akciu"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      class="mvp2-landing-shot"
+      src="assets/lyceum-web-obsah-dokument.png"
+      alt="Google Docs: dokument Lýceum WEB obsah – štruktúra sekcií a textov pre web"
+      loading="lazy"
+      decoding="async"
+    />
     <p>Obsah druhej iterácie zahŕňa stránky podľa informačnej architektúry, schémy v CMS, komponenty a texty. Náročné bolo zladiť technické minimum s očakávaním školy (povinné informácie, práca s externistami).</p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
@@ -1373,12 +1572,25 @@
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h3>Výsledky user testingu a feedbacku (cca 2 grafy)</h3>
-    <div class="figure figure--pair">
-      <div class="cell">Graf 1 - úspešnosť úloh</div>
-      <div class="cell">Graf 2 - spokojnosť alebo SUS</div>
+    <h3>Výsledky user testingu a feedbacku</h3>
+    <div class="figure figure--chart figure--bubble" id="fig-bubble-old-web">
+      <div class="figure-label">Najväčšie problémy starého webu</div>
+      <div class="chart-surface" id="chart-bubble-old-web"></div>
     </div>
-    <p>Testovanie v tejto fáze (úlohové testy alebo dotazník - doplňte dátum, metódu a počet testerov) má ukázať, kde sa používatelia v navigácii strácajú a aká je celková použiteľnosť. Z výsledkov vyplýva, čo upraviť v menu alebo v hero sekcii; presné čísla a citáty doplníte podľa zberu dát.</p>
+    <script type="application/json" id="chart-data-bubble-old-web">
+{
+  "type": "bubbleProblems",
+  "title": "Najväčšie problémy starého webu",
+  "items": [
+    { "label": "Prehľadnosť", "percent": 28 },
+    { "label": "Tri piliere", "percent": 24 },
+    { "label": "Vizuál", "percent": 22 },
+    { "label": "Obsah", "percent": 16 },
+    { "label": "Dojem školy", "percent": 10 }
+  ]
+}
+    </script>
+    <p>V tejto fáze sme kombinovali úlohové testy alebo štruktúrovaný dotazník s voľnejšími odpoveďami (doplňte dátum, metódu a počet účastníkov podľa skutočného zberu). Zaujímalo nás, kde sa ľudia v starom webe strácajú a ktoré témy sa opakovane vracajú ako problematické. Vizualizácia vyššie sa vzťahuje výhradne na starý web Lýcea: percentá vyjadrujú relatívnu váhu tém v rámci tohto výberu, nie presný podiel populácie ani reprezentatívny výskum. Slúži ako jednoduché, prezentačné zhrnutie toho, čo z výskumu rezonovalo najsilnejšie pri vstupe do návrhu novej stránky.</p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
