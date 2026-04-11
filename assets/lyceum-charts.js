@@ -336,7 +336,7 @@
     for (var ti = 0; ti < likertTakeawayPanels.length; ti++) {
       if (likertTakeawayPanels[ti].highlightMax) hasLikertTakeaway = true;
     }
-    if (hasLikertTakeaway) {
+    if (hasLikertTakeaway && !cfg.skipTakeaway) {
       var takeP = el("p", "lv-chart__pie-takeaway lv-chart__takeaway--likert");
       var takeMark = el("span", "lv-chart__pie-takeaway-mark");
       takeMark.setAttribute("aria-hidden", "true");
