@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vonku ako vnútri — odborný report</title>
+  <title>Vonku ako vnútri - odborný report</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
@@ -20,9 +20,15 @@
       --brand-bg2: #faf9fc;
       --brand-fg1: #1d1d1f;
       --brand-fg3: #6e6e73;
+      /* Technický „výkres“ - zladené s mriežkou / grain na pozadí */
+      --technical-ink: #141414;
+      --technical-line: rgba(0, 0, 0, 0.09);
+      --technical-line-soft: rgba(0, 0, 0, 0.06);
+      --technical-surface: rgba(255, 255, 255, 0.52);
+      --technical-surface-strong: rgba(255, 255, 255, 0.72);
       --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
       --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-      /* Rozmerové čiary (šípky) — rovné čiary, bez filtra */
+      /* Rozmerové čiary (šípky) - rovné čiary, bez filtra */
       --page-dimension-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 297' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cmarker id='bpm' markerWidth='4' markerHeight='4' refX='0' refY='2' orient='auto' markerUnits='strokeWidth'%3E%3Cpath d='M0 0 L4 2 L0 4 Z' fill='%23333333'/%3E%3C/marker%3E%3C/defs%3E%3Cg stroke='%23333333' stroke-width='0.38' fill='none' stroke-linecap='butt' stroke-linejoin='miter' shape-rendering='crispEdges'%3E%3Cline x1='22' y1='9' x2='188' y2='9' marker-end='url(%23bpm)' marker-start='url(%23bpm)'/%3E%3Cline x1='22' y1='288' x2='188' y2='288' marker-end='url(%23bpm)' marker-start='url(%23bpm)'/%3E%3Cline x1='9' y1='22' x2='9' y2='275' marker-end='url(%23bpm)' marker-start='url(%23bpm)'/%3E%3Cline x1='201' y1='22' x2='201' y2='275' marker-end='url(%23bpm)' marker-start='url(%23bpm)'/%3E%3C/g%3E%3C/svg%3E");
     }
 
@@ -39,20 +45,24 @@
       color: var(--brand-fg1);
       background: linear-gradient(180deg, #ebe8f2 0%, #f5f3f9 40%, #faf9fc 100%);
       line-height: 1.55;
+      counter-reset: report-page 0;
+    }
+    section.page {
+      counter-increment: report-page;
     }
 
     .page {
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto 12px;
-      padding: 18mm 20mm 24mm;
+      padding: 16mm 18mm 20mm;
       background: var(--brand-bg1);
       position: relative;
       page-break-after: always;
       overflow: hidden;
       box-shadow: 0 4px 24px -8px rgba(86, 32, 130, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
     }
-    /* jemný ľavý pás — len strany bez technického pozadia (aktuálne všetky A4 ho majú) */
+    /* jemný ľavý pás - len strany bez technického pozadia (aktuálne všetky A4 ho majú) */
     .page:not(.page--tech-bg)::before {
       content: "";
       position: absolute;
@@ -78,9 +88,10 @@
       background-size: 100% 100%;
       background-position: center;
     }
-    .page > *:not(.page-footer):not(.cover-grain):not(.cover-grid):not(.cover-deco) {
+    /* Obsah nad vrstvou štvorcov (z-index 3); bunky musia byť pod textom, ale cez priehľadné vrstvy (screenshot) klik prejde */
+    .page > *:not(.page-footer):not(.cover-grain):not(.cover-grid):not(.cover-deco):not(.cover-grid-hitlayer) {
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
     @media print {
       body { background: #fff; }
@@ -134,7 +145,7 @@
       mix-blend-mode: soft-light;
       pointer-events: none;
     }
-    /* Riedka mriežka — „sketch“ čiary */
+    /* Riedka mriežka - „sketch“ čiary */
     .cover-grid {
       position: absolute;
       left: 0;
@@ -156,6 +167,48 @@
         calc(100% - 52mm) 100%,
         0 100%
       );
+    }
+    /* Klikateľné štvorce - pod obsahom (5), klik cez pointer-events:none na screenshot / okrajoch textu */
+    .cover-grid-hitlayer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 19mm;
+      bottom: 0;
+      z-index: 3;
+      display: grid;
+      /* Počet stĺpcov/riadkov doplní skript podľa skutočnej výšky/šírky mriežky */
+      grid-template-columns: repeat(11, 20mm);
+      grid-auto-rows: 20mm;
+      width: 100%;
+      max-width: 100%;
+      pointer-events: none;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - 46mm),
+        calc(100% - 52mm) 100%,
+        0 100%
+      );
+      overflow: hidden;
+    }
+    .cover-grid-cell {
+      pointer-events: auto;
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .cover-grid-cell.is-filled {
+      background: rgba(218, 218, 220, 0.72);
+    }
+    .cover-grid-cell:focus-visible {
+      outline: 2px solid rgba(86, 32, 130, 0.4);
+      outline-offset: -2px;
     }
     .page--tech-bg::before {
       content: "";
@@ -187,19 +240,54 @@
     }
     .page--cover .cover-inner {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
       padding: 9mm 4mm 0;
       box-sizing: border-box;
       text-align: left;
+      flex-shrink: 0;
+      /* Klik cez „prázdne“ okolo titulku ide na mriežku; text ostáva klikateľný */
+      pointer-events: none;
+    }
+    .page--cover .cover-inner .cover-title,
+    .page--cover .cover-inner .cover-meta {
+      pointer-events: auto;
+    }
+    /* Snímka webu - vycentrovaná; bez tieňa/okraja, aby PNG s alfa sedel na mriežku */
+    .page--cover .cover-screenshot {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 0;
+      padding: 4mm 6mm 14mm;
+      position: relative;
+      z-index: 5;
+      background: transparent;
+      /* Klik prejde na bunky mriežky pod obrázkom */
+      pointer-events: none;
+    }
+    .page--cover .cover-screenshot img {
+      max-width: min(158mm, 94%);
+      max-height: 118mm;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      pointer-events: none;
     }
     .page--cover .cover-title {
       text-align: left;
       font-family: var(--font-sans);
       font-weight: 900;
-      /* Horný ľavý titulok — výrazne väčší, stále v rámci šírky A4 */
+      /* Horný ľavý titulok - výrazne väčší, stále v rámci šírky A4 */
       font-size: clamp(3.75rem, 13vmin, min(11.25rem, 16cqi));
       line-height: 0.92;
       letter-spacing: -0.042em;
@@ -259,9 +347,6 @@
     .page--toc h2 {
       margin-bottom: 0.25rem;
     }
-    .page--toc h2::before {
-      background: linear-gradient(180deg, var(--brand-secondary) 0%, var(--brand-primary) 100%);
-    }
     .page--toc .toc-en {
       font-family: var(--font-sans);
       font-size: 9pt;
@@ -272,46 +357,126 @@
 
     .page-footer {
       position: absolute;
-      z-index: 4;
+      z-index: 6;
       left: 20mm;
       right: 20mm;
       bottom: 12mm;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      gap: 0.5rem;
       font-family: var(--font-sans);
       font-size: 8.5pt;
       color: var(--brand-fg3);
       padding-top: 0;
+      /* Klik prejde na mriežku; dátum a škola ostávajú označiteľné */
+      pointer-events: none;
+    }
+    .page-footer > span:first-child {
+      justify-self: start;
+    }
+    .page-footer__page {
+      justify-self: center;
+      font-weight: 600;
+      color: var(--technical-ink);
+      opacity: 0.55;
+      font-variant-numeric: tabular-nums;
+      min-width: 1.5em;
+      text-align: center;
+      pointer-events: none;
+    }
+    .page-footer__page::before {
+      content: counter(report-page);
+    }
+    .page-footer > span:last-child {
+      justify-self: end;
+    }
+    .page-footer span:not(.page-footer__page) {
+      pointer-events: auto;
+    }
+
+    /* Export / autoukladanie mriežky */
+    .grid-state-actions {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .grid-state-actions button {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid rgba(86, 32, 130, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--brand-fg3);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      opacity: 0.45;
+      transition: opacity 0.15s ease;
+    }
+    .grid-state-actions button:hover,
+    .grid-state-actions button:focus-visible {
+      opacity: 1;
+      outline: none;
+    }
+    .grid-state-actions .grid-state-link.is-linked {
+      opacity: 0.85;
+      border-color: rgba(34, 139, 34, 0.45);
+    }
+    @media print {
+      .grid-state-actions {
+        display: none !important;
+      }
+    }
+
+    /* Úzší hitbox textu - po stranách ostane klikateľná mriežka (okrem plných tabuliek) */
+    .page--tech-bg > p,
+    .page--tech-bg > h4,
+    .page--tech-bg > .meta,
+    .page--tech-bg > .scope,
+    .page--tech-bg > .toc-en,
+    .page--tech-bg > .footnotes {
+      width: fit-content;
+      max-width: 100%;
+    }
+    .page--tech-bg > nav.toc {
+      width: fit-content;
+      max-width: 100%;
     }
 
     h2 {
       font-family: var(--font-heading);
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin: 0 0 0.65rem;
-      color: var(--brand-fg1);
-      letter-spacing: -0.02em;
-      position: relative;
-      padding-left: 0.85rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0.25rem 0 0.75rem;
+      color: var(--technical-ink);
+      letter-spacing: -0.035em;
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding-left: 0;
+      line-height: 1.2;
     }
     h2::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.12em;
-      bottom: 0.12em;
-      width: 4px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, var(--brand-purple-deep), var(--brand-primary));
+      display: none;
     }
     h3 {
       font-family: var(--font-heading);
-      font-size: 0.98rem;
+      font-size: 1.07rem;
       font-weight: 700;
-      margin: 0.85rem 0 0.4rem;
-      color: var(--brand-fg1);
-      letter-spacing: -0.02em;
+      margin: 0.85rem 0 0.45rem;
+      color: var(--technical-ink);
+      letter-spacing: -0.025em;
+      text-align: center;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     h4 {
       font-family: var(--font-sans);
@@ -329,12 +494,14 @@
       font-size: 9.5pt;
       margin-bottom: 0.85rem;
       line-height: 1.55;
-      padding: 0.65rem 0.85rem;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(185, 160, 224, 0.12) 0%, rgba(242, 213, 110, 0.1) 100%);
-      border: 1px solid rgba(86, 32, 130, 0.08);
+      padding: 0.6rem 0.75rem 0.6rem 0.7rem;
+      border-radius: 2px;
+      background: var(--technical-surface);
+      border: 1px solid var(--technical-line);
+      border-left: 2px solid var(--technical-ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .meta strong { font-weight: 600; color: var(--brand-fg1); }
+    .meta strong { font-weight: 600; color: var(--technical-ink); }
 
     .toc {
       font-size: 10pt;
@@ -348,41 +515,53 @@
     }
     .toc li {
       counter-increment: toc;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       line-height: 1.4;
-      padding: 0.35rem 0 0.35rem 0.5rem;
-      border-radius: 10px;
-      transition: background 0.15s ease;
+      padding: 0.28rem 0 0.28rem 0.4rem;
+      border-radius: 2px;
+      border-left: 1px solid transparent;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
     .toc li::before {
       content: counter(toc) ".";
       display: inline-block;
-      width: 1.5rem;
+      width: 1.45rem;
       font-weight: 700;
       font-family: var(--font-heading);
-      color: var(--brand-purple-deep);
-      opacity: 0.85;
+      color: var(--technical-ink);
+      opacity: 0.45;
+      font-variant-numeric: tabular-nums;
     }
-    .toc li:hover { background: rgba(185, 160, 224, 0.08); }
+    .toc li:hover {
+      background: rgba(0, 0, 0, 0.035);
+      border-left-color: var(--technical-line);
+    }
     .toc a {
-      color: var(--brand-fg1);
+      color: var(--technical-ink);
       text-decoration: none;
       font-weight: 500;
     }
-    .toc a:hover { color: var(--brand-purple-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .toc a:hover {
+      color: var(--brand-purple-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(86, 32, 130, 0.35);
+    }
 
     .scope {
       font-family: var(--font-sans);
       font-size: 8pt;
       color: var(--brand-fg3);
-      font-style: italic;
+      font-style: normal;
+      letter-spacing: 0.01em;
       margin: -0.2rem 0 0.55rem;
+      opacity: 0.92;
     }
 
     .figure {
-      border: 1px dashed rgba(185, 160, 224, 0.65);
-      background: linear-gradient(145deg, rgba(250, 249, 252, 1) 0%, rgba(252, 236, 168, 0.15) 100%);
-      border-radius: 18px;
+      border: 1px solid var(--technical-line);
+      background: var(--technical-surface-strong);
+      border-radius: 2px;
       min-height: 48mm;
       margin: 0.45rem 0 0.4rem;
       display: flex;
@@ -392,9 +571,36 @@
       padding: 8mm 6mm;
       text-align: center;
       page-break-inside: avoid;
-      box-shadow: 0 12px 36px -28px rgba(86, 32, 130, 0.25), inset 0 1px 0 rgba(255,255,255,0.8);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 1px 0 rgba(0, 0, 0, 0.04);
     }
     .figure--tall { min-height: 62mm; }
+    .figure.figure--chart {
+      min-height: 0;
+      padding: 1.5mm 2.5mm;
+      margin: 0.28rem 0 0.3rem;
+      align-items: stretch;
+      justify-content: flex-start;
+      text-align: center;
+      border-width: 0.5px;
+      border-color: rgba(0, 0, 0, 0.09);
+      box-shadow:
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.45),
+        0 0.5px 0 rgba(0, 0, 0, 0.03);
+    }
+    .figure.figure--chart .figure-label {
+      font-size: 10.75pt;
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: 0.22rem;
+      align-self: center;
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      padding: 0 0.3rem;
+      box-sizing: border-box;
+    }
     .figure--wide-short { min-height: 38mm; }
     .figure--pair {
       display: grid;
@@ -407,9 +613,9 @@
       box-shadow: none;
     }
     .figure--pair .cell {
-      border: 1px dashed rgba(185, 160, 224, 0.55);
-      background: linear-gradient(160deg, var(--brand-bg2) 0%, rgba(216, 198, 240, 0.2) 100%);
-      border-radius: 16px;
+      border: 1px solid var(--technical-line);
+      background: var(--technical-surface);
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -417,13 +623,42 @@
       font-size: 9pt;
       color: var(--brand-fg3);
       font-family: var(--font-sans);
-      box-shadow: 0 8px 24px -20px rgba(86, 32, 130, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .figure--pair.figure--benchmark {
+      min-height: 0;
+      align-items: stretch;
+    }
+    .figure--pair .cell.cell--benchmark {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .figure--pair .cell.cell--benchmark .figure-label {
+      margin: 0;
+      padding: 0.35rem 0.45rem 0.25rem;
+      font-size: 8.25pt;
+      line-height: 1.25;
+      text-align: center;
+      background: rgba(250, 250, 250, 0.96);
+      border-bottom: 1px solid var(--technical-line);
+    }
+    .figure--pair .cell.cell--benchmark img {
+      margin: 0;
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: top;
     }
     .figure-label {
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 9pt;
-      color: var(--brand-purple-deep);
+      color: var(--technical-ink);
+      letter-spacing: -0.02em;
       margin-bottom: 0.15rem;
     }
     .figure-hint {
@@ -431,6 +666,230 @@
       color: var(--brand-fg3);
       max-width: 95%;
       font-family: var(--font-sans);
+    }
+    .figure img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin-top: 0.35rem;
+    }
+    .figure.figure--wireframe-qr {
+      align-items: stretch;
+      text-align: left;
+    }
+    .figure-wireframe-row {
+      display: grid;
+      grid-template-columns: 1fr minmax(72px, 108px);
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 0;
+      box-sizing: border-box;
+    }
+    .figure-wireframe-main img {
+      margin-top: 0;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+    .figure-wireframe-qr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 0.15rem;
+    }
+    .figure-wireframe-qr img {
+      margin-top: 0;
+      width: 100%;
+      max-width: 104px;
+      height: auto;
+    }
+    /* Grafy: kompaktné, aby sedeli na A4 */
+    .figure--chart .chart-surface {
+      width: 100%;
+      max-width: 100%;
+      margin-top: 0.1rem;
+      background: #fff;
+      border-radius: 2px;
+      padding: 2px 3px;
+      box-sizing: border-box;
+      border: 0.5px solid rgba(0, 0, 0, 0.08);
+    }
+    #fig1 .chart-surface {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .figure--chart .chart-surface svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: top;
+    }
+    .lv-chart {
+      font-family: var(--font-sans);
+      color: #171717;
+    }
+    .lv-chart__err {
+      margin: 0;
+      font-size: 8.5pt;
+      color: #b00020;
+    }
+    .lv-chart--compact .lv-chart__t {
+      margin: 0 0 0.28rem;
+      font-size: 8.75pt;
+    }
+    .lv-chart__t {
+      margin: 0 0 0.35rem;
+      font-size: 9pt;
+      font-weight: 600;
+      color: #171717;
+    }
+    .lv-chart__t--q {
+      font-weight: 500;
+      line-height: 1.28;
+      max-width: none;
+      margin-bottom: 0.25rem;
+    }
+    .lv-chart--pie-only {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .lv-chart__pie-wrap--large {
+      max-width: min(100%, 280px);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .lv-chart__pie-wrap {
+      margin: 0 auto;
+    }
+    .lv-chart__pie-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .lv-chart__tab {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.75pt;
+      border: 1px solid #e5e5e5;
+    }
+    .lv-chart__tab th,
+    .lv-chart__tab td {
+      padding: 0.18rem 0.32rem;
+      text-align: left;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .lv-chart__tab th {
+      font-weight: 600;
+      color: #525252;
+      background: #fafafa;
+      font-size: 7.5pt;
+    }
+    .lv-chart__tab td:nth-child(2),
+    .lv-chart__tab td:nth-child(3) {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .lv-chart__foot {
+      margin: 0.3rem 0 0;
+      font-size: 7.5pt;
+      color: #737373;
+      line-height: 1.35;
+    }
+    .lv-chart__hint {
+      margin: 0 0 0.32rem;
+      font-size: 7.5pt;
+      color: #737373;
+      line-height: 1.3;
+    }
+    .lv-chart__two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .lv-chart__two {
+        grid-template-columns: 1fr;
+      }
+    }
+    .lv-chart__blk {
+      border: 1px solid #e5e5e5;
+      border-radius: 2px;
+      padding: 5px 6px 6px;
+      background: #fafafa;
+    }
+    .lv-chart__sub {
+      margin: 0 0 0.28rem;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #171717;
+    }
+    .lv-chart__note {
+      margin: -0.1rem 0 0.28rem;
+      font-size: 7pt;
+      color: #737373;
+      line-height: 1.25;
+    }
+    .lv-chart__bars {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lv-chart__row {
+      display: grid;
+      grid-template-columns: 1rem 1fr 1.5rem;
+      gap: 4px;
+      align-items: center;
+    }
+    .lv-chart__k {
+      font-size: 8.25pt;
+      font-weight: 600;
+      text-align: center;
+      color: #404040;
+      font-variant-numeric: tabular-nums;
+    }
+    .lv-chart__track {
+      height: 7px;
+      background: #e5e5e5;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .lv-chart__fill {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: #404040;
+      border-radius: 1px;
+    }
+    .lv-chart__v {
+      font-size: 8pt;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: #171717;
+    }
+    /* Frekvencia (graf 3) – rovnaký jazyk ako Likert: šírka stĺpca pre text kategórie */
+    .lv-chart--freq .lv-chart__blk--freq {
+      max-width: 100%;
+    }
+    .lv-chart--freq .lv-chart__row--cat {
+      grid-template-columns: minmax(4.5rem, 6.2rem) 1fr 1.65rem;
+      gap: 5px;
+    }
+    .lv-chart--freq .lv-chart__k--cat {
+      font-size: 8.1pt;
+      font-weight: 600;
+      text-align: left;
+      color: #404040;
+      line-height: 1.2;
+      font-variant-numeric: normal;
     }
 
     ul.rubric {
@@ -457,32 +916,34 @@
       margin: 0.4rem 0 0.55rem;
       page-break-inside: avoid;
       font-family: var(--font-sans);
-      border-radius: 12px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 8px 28px -22px rgba(86, 32, 130, 0.12);
+      border: 1px solid var(--technical-line);
+      box-shadow: none;
     }
     th, td {
-      border: 0.5pt solid rgba(185, 160, 224, 0.35);
+      border: 0.5pt solid var(--technical-line-soft);
       padding: 0.4rem 0.5rem;
       text-align: left;
       vertical-align: top;
     }
     th {
-      background: linear-gradient(180deg, rgba(185, 160, 224, 0.35) 0%, rgba(216, 198, 240, 0.25) 100%);
+      background: rgba(0, 0, 0, 0.045);
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 8pt;
-      color: var(--brand-fg1);
+      color: var(--technical-ink);
+      letter-spacing: -0.02em;
     }
     tbody tr:nth-child(even) td {
-      background: rgba(250, 249, 252, 0.6);
+      background: rgba(0, 0, 0, 0.028);
     }
 
     .footnotes {
       font-size: 8.5pt;
       margin-top: 0.65rem;
       padding-top: 0.45rem;
-      border-top: 2px solid rgba(185, 160, 224, 0.35);
+      border-top: 1px solid var(--technical-line);
       font-family: var(--font-sans);
     }
     .footnotes p { margin-bottom: 0.32rem; text-align: left; }
@@ -503,7 +964,7 @@
     </defs>
   </svg>
 
-  <!-- 1 — Úvodná strana (grid / technický layout) -->
+  <!-- 1 - Úvodná strana (grid / technický layout) -->
   <section class="page page--tech-bg page--cover">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -521,9 +982,22 @@
         SOŠ Lýceum C. S. Lewisa
       </p>
     </div>
+    <div class="cover-screenshot">
+      <img
+        src="assets/mac2.png"
+        alt="Snímka obrazovky - úvodná stránka webu Lýcea C. S. Lewisa"
+        width="2850"
+        height="1654"
+      />
+    </div>
+    <footer class="page-footer">
+      <span>SOŠ Lýceum C. S. Lewisa</span>
+      <span class="page-footer__page" aria-label="Číslo strany"></span>
+      <span>12.4.2026</span>
+    </footer>
   </section>
 
-  <!-- 2 — Úvod — kontext projektu (0,5 strany); rovnaké pozadie ako titulná -->
+  <!-- 2 - Úvod - kontext projektu (0,5 strany); rovnaké pozadie ako titulná -->
   <section class="page page--tech-bg" id="uvod">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -538,23 +1012,25 @@
     </p>
 
     <h2>Úvod: kontext projektu</h2>
-    <p class="scope">Povinný rozsah: cca 0,5 strany</p>
 
-    <p><strong>Elevator pitch.</strong> Uchádzač alebo rodič má v priebehu pár sekúnd pochopiť, čo Lýceum ponúka, čím sa líši a kde nájde štúdium, prijímačky, podmienky a kontakt — bez blúdenia. Prvý kontakt je často web, nie brána; projekt spája <strong>obsah</strong>, <strong>identitu</strong> a <strong>technickú platformu</strong>, ktorú škola vie sama udržiavať.<sup>1</sup></p>
+    <p>Redizajn webovej prezentácie SOŠ Lýceum C. S. Lewisa vychádza z potreby zosúladiť prvý kontakt uchádzača alebo rodiča s tým, čo škola reálne ponúka. V tejto kapitole zhrnieme zmysel projektu, dôvod výberu témy, rámec spolupráce s konzultantmi a rozdelenie úloh v dvojici.</p>
 
-    <p><strong>Prečo sme si vybrali tento projekt a túto tému.</strong> Matej pokrýva vývoj a infraštruktúru, Hanka obsah a vizuál — vieme prejsť od výskumu v komunite až po funkčný web. Téma nie je abstraktná: škola potrebuje dôveryhodnú prezentáciu medzi konkurenciou stredných škôl.<sup>4</sup></p>
+    <h3>Cieľ a zmysel projektu</h3>
+    <p>Uchádzač alebo rodič má v priebehu niekoľkých sekúnd pochopiť, čo Lýceum ponúka, čím sa líši a kde nájde štúdium, prijímačky, podmienky a kontakt, bez zbytočného blúdenia. Prvý kontakt je často web, nie brána školy. Projekt spája <strong>obsah</strong>, <strong>identitu</strong> a <strong>technickú platformu</strong>, ktorú škola vie sama udržiavať.<sup>1</sup></p>
 
-    <p><strong>Projekt samostatne alebo s firmou?</strong> Ide o <strong>školský projekt</strong>, nie plnú zákazku pre externú agentúru. <strong>Calder</strong> — konzultácie k identite a spätnej väzbe k vizuálnym návrhom. <strong>PS:Digital</strong> — stáž, odborný pohľad z praxe v digitáli. Firma nepreberá vývoj ani rozhodovanie; <strong>výstupy, dokumentáciu a komunikáciu s vedením držíme my</strong> so školou.</p>
+    <h3>Výber témy a zosúladenie s tímom</h3>
+    <p>Matej pokrýva vývoj a infraštruktúru, Hanka obsah a vizuál; tím dokáže prejsť od výskumu v komunite až po funkčný web. Téma nie je abstraktná: škola potrebuje dôveryhodnú prezentáciu v konkurencii stredných škôl.<sup>4</sup></p>
 
-    <p><strong>Rozdelenie v dvojici a čo som ja vytvoril</strong></p>
-    <p><strong>Matej Hrica</strong> — moje výstupy: architektúra webu, výber a nastavenie CMS (Sanity), repozitár (GitHub), nasadenie (Netlify), špecifikácia pre vývoj, technická dokumentácia pre školu.</p>
-    <p><strong>Hanka Fialová</strong> — moje výstupy: copywriting, vizuál stránok a komponentov, práca s fotografiou, mockupy, súlad s identitou, podklady pre konzultácie Calder.</p>
-    <p><strong>Spoločne sme vytvorili:</strong> kvantitatívny výskum (dotazník), analýzu dát, podklady pre vedenie, iterácie podľa spätnej väzby.</p>
+    <h3>Rámec spolupráce so školou a konzultantmi</h3>
+    <p>Ide o <strong>školský projekt</strong>, nie plnú zákazku pre externú agentúru. <strong>Calder</strong> poskytuje konzultácie k identite a spätnej väzbe k vizuálnym návrhom. <strong>PS:Digital</strong> zabezpečuje odbornú stáž a pohľad z praxe v digitáli. Firma nepreberá vývoj ani rozhodovanie; <strong>výstupy, dokumentáciu a komunikáciu s vedením držíme my</strong> so školou.</p>
 
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <h3>Rozdelenie úloh v dvojici</h3>
+    <p><strong>Matej Hrica</strong> zodpovedá za architektúru webu, výber a nastavenie CMS (Sanity), repozitár (GitHub), nasadenie (Netlify), špecifikáciu pre vývoj a technickú dokumentáciu pre školu. <strong>Hanka Fialová</strong> za copywriting, vizuál stránok a komponentov, prácu s fotografiou, mockupy, súlad s identitou a podklady pre konzultácie Calder. <strong>Spoločne</strong> sme viedli kvantitatívny výskum (dotazník), analýzu dát, podklady pre vedenie a iterácie podľa spätnej väzby.</p>
+
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 3 — Table of contents — samostatná strana -->
+  <!-- 3 - Table of contents - samostatná strana -->
   <section class="page page--tech-bg page--toc" id="toc-page">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -565,7 +1041,7 @@
     <p class="toc-en">Table of contents</p>
     <nav class="toc" aria-label="Obsah dokumentu">
       <ol>
-        <li><a href="#uvod">Úvod — kontext projektu</a></li>
+        <li><a href="#uvod">Úvod - kontext projektu</a></li>
         <li><a href="#analyza">Analýza problému</a></li>
         <li><a href="#navrh">Návrh riešenia</a></li>
         <li><a href="#mvp1">MVP (do decembra)</a></li>
@@ -575,10 +1051,10 @@
         <li><a href="#zdroje">Zdroje</a></li>
       </ol>
     </nav>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 4 — Analýza problému (1,5 strany) — začiatok -->
+  <!-- 4 - Analýza problému (1,5 strany) - začiatok -->
   <section class="page page--tech-bg" id="analyza">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -586,72 +1062,69 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>Analýza problému</h2>
-    <p class="scope">Povinný rozsah: cca 1,5 strany vrátane grafov a tabuliek</p>
 
     <h3>Krátke predstavenie problematiky a oblasti</h3>
     <p>Lýceum je vnímané ako škola s praxou, technológiami a projektmi. Vonkajšia komunikácia (web, vizuál) ten obraz ešte nestihla držať pokope; identita sa ešte stabilizuje. Keď hodnoty nie sú na webe čitateľné, škola môže pôsobiť slabšie, než naozaj je.<sup>2</sup></p>
 
     <h3>Analýza vstupov od „klientov“ (komunita školy)</h3>
-    <p><strong>Prečo sme použili túto metódu.</strong> Kvantitatívny dotazník (Google Forms) — širšia vzorka ako pri pár rozhovoroch, porovnateľné odpovede, čísla ako podklad pre vedenie.<sup>3</sup></p>
-    <p><strong>Koľko ľudí a akým spôsobom.</strong> <strong>205 respondentov</strong> — študenti, učitelia, rodičia. Distribúcia: školský Google Chat a e-mail rodičom; aktívny zber dva týždne, potom mesiac pasívne.</p>
+    <p>Na zber podnetov od komunity školy sme zvolili kvantitatívny dotazník (Google Forms). Táto metóda umožňuje širšiu vzorku ako krátky rozhovor s pár ľuďmi, dáva porovnateľné odpovede a čísla, ktoré môže vedenie školy priamo používať ako podklad.<sup>3</sup> Do výskumu sa zapojilo <strong>205 respondentov</strong> medzi študentmi, učiteľmi a rodičmi. Dotazník sme šírili cez školský Google Chat a e-mail rodičom; aktívny zber trval dva týždne, potom ešte mesiac pasívne.</p>
 
-    <h3>Hlavná časť: 1–2 grafy a opis zistení</h3>
+    <h3>Opis zistení</h3>
 
-    <div class="figure figure--tall" id="fig1">
-      <div class="figure-label">Graf 1 — Respondenti podľa ročníka</div>
-      <div class="figure-hint">Vložte graf alebo tabuľku.</div>
+    <div class="figure figure--chart" id="fig1">
+      <div class="figure-label">Aký si ročník?</div>
+      <div class="chart-surface" id="chart-graf1"></div>
     </div>
-    <ul class="rubric">
-      <li>Čo sme robili: rozloženie odpovedí podľa ročníka.</li>
-      <li>Čo ukazuje graf: podiel prvákov až štvrtákov.</li>
-      <li>Čo musí čitateľ vedieť: zastúpenie nie je rovnomerné (najviac prváci, najmenej tretiaci).</li>
-      <li>Čo to znamená pre projekt: skew pri otvorených odpovediach; pri ďalšom výskume doplniť tretiakov.</li>
-    </ul>
+    <script type="application/json" id="chart-data-graf1">
+{"type":"grade","labels":["1. ročník","2. ročník","3. ročník","4. ročník"],"values":[36,25,19,30]}
+    </script>
+    <p>Graf znázorňuje rozloženie odpovedí podľa ročníka (110 odpovedí v tejto otázke). Zastúpenie nie je rovnomerné (najviac prváci, najmenej tretiaci), čo treba zohľadniť pri interpretácii otvorených odpovedí a pri ďalšom výskume.</p>
 
-    <div class="figure" id="fig2">
-      <div class="figure-label">Graf 2 — „Vystihuje vizuálna identita to, akí naozaj ste?“ (1–5)</div>
-      <div class="figure-hint">Stĺpcový alebo koláčový graf.</div>
+    <div class="figure figure--chart" id="fig2">
+      <div class="figure-label">Máš pocit, že súčasná vizuálna identita Lýcea vystihuje, akí naozaj sme?</div>
+      <div class="chart-surface" id="chart-graf2"></div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: rozloženie hodnotení zhody identity s realitou.</li>
-      <li>Kľúčové: väčšina 3–4, málo 5 — identita znášaná, nie silná.</li>
-      <li>Pre projekt: zmysel zmeny = zosúladiť vonkajší obraz so skúsenosťou zo školy.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <script type="application/json" id="chart-data-graf2">
+{"type":"likertDual","charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
+    </script>
+    <p>Graf rozdeľuje odpovede na študentov a učiteľov. U študentov sú najsilnejšie body 3 a 4 na škále; u učiteľov dominuje bod 3. Celkovo výsledok podporuje zámer zosúladiť vonkajší obraz so skúsenosťou zo školy.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 5 — Analýza — pokračovanie (doplnkový výstup + benchmark) -->
+  <!-- 5 - Analýza - pokračovanie (doplnkový výstup + benchmark) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h3>Doplnkový graf (voliteľný tretí výstup)</h3>
-    <div class="figure" id="fig3">
-      <div class="figure-label">Graf 3 — Ako často navštevujete web Lýcea?</div>
-      <div class="figure-hint">Frekvencia.</div>
+    <div class="figure figure--chart" id="fig3">
+      <div class="figure-label">Ako často navštevuješ webstránku Lýcea?</div>
+      <div class="chart-surface" id="chart-graf3"></div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: web väčšina nepoužíva ako bežný kanál.</li>
-      <li>Pre projekt: prvý kontakt musí stačiť; škola musí ľudí na web aktívne smerovať.</li>
-    </ul>
+    <script type="application/json" id="chart-data-graf3">
+{"type":"frequency","labels":["Denne","Týždenne","Mesačne","Zriedkavo","Nikdy"],"values":[1,1,4,45,19],"yMax":60}
+    </script>
+    <p>U študentov dominuje odpoveď <strong>zriedka</strong> (45 z 70 v tejto otázke); denne alebo týždenne web takmer nikto neuvádza. Pre projekt to znamená smerovať ľudí na web z interných kanálov a mať prvý kontakt prehľadný.</p>
 
-    <p>Z otvorených odpovedí: <strong>podnikanie</strong>, <strong>prax</strong>, <strong>digitalizácia</strong>, <strong>tímová práca</strong>; <strong>komunita</strong>, <strong>bezpečné prostredie</strong>, <strong>kreativita</strong>. Škola je vnímaná technologicko-prakticky aj ľudsky podporne — oba pásy musia byť na webe čitateľné naraz.</p>
+    <p>Z otvorených odpovedí: <strong>podnikanie</strong>, <strong>prax</strong>, <strong>digitalizácia</strong>, <strong>tímová práca</strong>; <strong>komunita</strong>, <strong>bezpečné prostredie</strong>, <strong>kreativita</strong>. Škola je vnímaná technologicko-prakticky aj ľudsky podporne - oba pásy musia byť na webe čitateľné naraz.</p>
 
-    <h3>Prehľad existujúcich riešení (benchmark)</h3>
-    <div class="figure figure--pair">
-      <div class="cell" id="fig4">Obrázok 4<br /><span style="font-weight:400;font-size:8.5pt">Iná škola A</span></div>
-      <div class="cell" id="fig5">Obrázok 5<br /><span style="font-weight:400;font-size:8.5pt">Iná škola B</span></div>
+    <h3>Prehľad existujúcich riešení</h3>
+    <div class="figure figure--pair figure--benchmark">
+      <div class="cell cell--benchmark" id="fig4">
+        <div class="figure-label">Skyro</div>
+        <img src="assets/benchmark-skyro.png" alt="Skyro: úvodná stránka so sloganom Stredná škola budúcnosti a maskotom" loading="lazy" decoding="async" />
+      </div>
+      <div class="cell cell--benchmark" id="fig5">
+        <div class="figure-label">Obchodná akadémia Dudova 4, Bratislava</div>
+        <img src="assets/benchmark-oadudova.png" alt="Obchodná akadémia Dudova 4: hlavička webu a úvodné karty" loading="lazy" decoding="async" />
+      </div>
     </div>
-    <ul class="rubric">
-      <li>Čo berieme: jasnú navigáciu, viditeľné termíny.</li>
-      <li>Čomu sa vyhneme: generická šablóna bez väzby na Lýceum.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p><strong>Skyro</strong> stavia prvý kontakt na výraznej fialovej palete, maskotovi a jednej hlavnej výzve k prijímaciemu konaniu – pôsobí to moderne a zreteľne „tech“ orientovane. <strong>Obchodná akadémia Dudova 4</strong> je typickejší školský web: hneď viditeľná kontaktná lišta, logo a horizontálna navigácia, pod ňou tri vstupné karty s obsahom školy. Pre Lýceum z toho vyplýva: prijímačky a kontakt musia byť nájditeľné hneď, štruktúra prehľadná ako u klasického školského webu, no zároveň potrebujeme vlastný, zrozumiteľný vizuálny a obsahový tón – nie anonymnú šablónu, v ktorej by sa Lýceum stratilo.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 6 — Návrh riešenia (2–3 strany) — strana 1 -->
+  <!-- 6 - Návrh riešenia (2–3 strany) - strana 1 -->
   <section class="page page--tech-bg" id="navrh">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -659,45 +1132,54 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>Návrh riešenia</h2>
-    <p class="scope">Povinný rozsah: cca 2–3 strany vrátane wireframu, plánu, KPI</p>
 
     <h3>Predstavenie riešenia</h3>
-    <p>Nový web: texty z výskumu, vizuál (mockupy, typografia, farby, komponenty), stack s <strong>CMS</strong> — škola upravuje obsah bez programátora pri každej zmene. Technicky: <strong>Next.js</strong>, <strong>Sanity</strong>, <strong>GitHub</strong>, <strong>Netlify</strong> (<code>*.netlify.app</code>, neskôr vlastná doména).</p>
+    <p>Dotazník, otvorené odpovede aj benchmark sme preniesli do jedného celku: <strong>nový web Lýcea</strong>. Texty vychádzajú z toho, čo o škole povedali respondenti; vizuál (mockupy, typografia, farby a komponenty) drží jednu líniu a má byť zrozumiteľný hneď na prvej obrazovke. Obsah vie škola meniť sama v <strong>CMS</strong> – pri bežných úpravách nepotrebuje programátora. Pod to idú <strong>Next.js</strong> ako frontend, <strong>Sanity</strong> ako headless CMS, kód na <strong>GitHub</strong>e a nasadenie na <strong>Netlify</strong> (zatiaľ <code>*.netlify.app</code>, po dokončení vlastná doména).</p>
 
-    <div class="figure figure--tall" id="fig6">
-      <div class="figure-label">Wireframe / Figma — hero a navigácia</div>
-      <div class="figure-hint">Export; voliteľne QR na náhľad.</div>
+    <div class="figure figure--tall figure--wireframe-qr" id="fig6">
+      <div class="figure-wireframe-row">
+        <div class="figure-wireframe-main">
+          <img
+            src="assets/riesenie.png"
+            alt="Návrh webu Lýcea: koláž sekcií (hero, piliere, referencie, kvíz, porovnanie týždňa)"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="figure-wireframe-qr">
+          <img src="assets/qr-prototype.svg" alt="QR kód na náhľad prototypu vo Figme alebo na stagingu" loading="lazy" decoding="async" />
+        </div>
+      </div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: hierarchia informácií.</li>
-      <li>Pre používateľa: kde je štúdium, prijímačky, kontakt.</li>
-      <li>Pre projekt: logika ide do webu a CMS schém.</li>
-    </ul>
+    <p>Wireframe zobrazuje hierarchiu informácií a to, kde používateľ nájde štúdium, prijímačky a kontakt. Táto logika sa priamo prenáša do štruktúry webu a schém v CMS.</p>
 
-    <p><strong>Projektový plán / časť marketingu smerom von.</strong> Po spustení bude škola musieť ľudí smerovať na web (nástenky, rodičovské, hodiny) — súčasť komunikačnej stratégie, nie len samotný web.</p>
+    <h3>Projektový plán a komunikácia smerom von</h3>
+    <p>Po spustení webu bude škola musieť ľudí naň aktívne smerovať (nástenky, rodičovské združenia, hodiny). Ide o súčasť širšej komunikačnej stratégie, nie len o samotný web.</p>
 
     <h3>Riešenie z pohľadu používateľa alebo klienta</h3>
-    <p>Študent: atmosféra, projekty — autentické fotky a texty. Rodič: podmienky, termíny, poplatky, kontakt. Uchádzač: odlíšenie, čo sa naučí.</p>
+    <p>Študent hľadá predovšetkým atmosféru a projekty, ktoré podporujú autentické fotky a texty. Rodič potrebuje prehľadne podmienky, termíny, poplatky a kontakt. Uchádzač očakáva jasné odlíšenie školy a to, čo sa naučí.</p>
 
     <div class="figure" id="fig7">
-      <div class="figure-label">Časový plán — Gantt alebo os</div>
-      <div class="figure-hint">Výskum → identita → špecifikácia → obsah → vývoj → odovzdanie.</div>
+      <div class="figure-label">Časový plán</div>
+      <img
+        src="assets/casovy-plan.png"
+        alt="Časový plán projektu – časová os a milníky"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
-    <ul class="rubric">
-      <li>Prvá polovica roka: dáta a identita.</li>
-      <li>Druhá: web, obsah, implementácia.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Časová os delí projekt približne na polovicu: v prvej ide o dáta a identitu, v druhej o web, obsah a implementáciu.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 7 — Návrh — KPI december + marec -->
+  <!-- 7 - Návrh - KPI december + marec -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h3>Tabuľka KPI — december a marec</h3>
+    <h3>Tabuľka KPI - december a marec</h3>
     <p style="font-size:9.5pt;margin-bottom:0.35rem">Údaje musia byť <strong>identické</strong> s dokumentom <em>Updated Project Proposal</em> v Google Classroom.</p>
     <table>
       <thead>
@@ -712,51 +1194,51 @@
         <tr>
           <td>Výskum komunity (min. 100 odpovedí)</td>
           <td>min. 100</td>
-          <td>—</td>
+          <td>-</td>
           <td>obaja</td>
         </tr>
         <tr>
           <td>Brand piliere + prvé vizuály identity</td>
           <td>podľa UPP</td>
-          <td>—</td>
+          <td>-</td>
           <td>Hanka (+ Calder)</td>
         </tr>
         <tr>
           <td>Workshop so školou</td>
           <td>podľa UPP</td>
-          <td>—</td>
+          <td>-</td>
           <td>obaja</td>
         </tr>
         <tr>
           <td>Špecifikácia webu</td>
-          <td>—</td>
+          <td>-</td>
           <td>podľa UPP</td>
           <td>Matej</td>
         </tr>
         <tr>
           <td>Obsah + mockupy</td>
-          <td>—</td>
+          <td>-</td>
           <td>podľa UPP</td>
           <td>Hanka</td>
         </tr>
         <tr>
           <td>Funkčný web / staging</td>
-          <td>—</td>
+          <td>-</td>
           <td>podľa UPP</td>
           <td>Matej</td>
         </tr>
         <tr>
           <td>Kvalitatívne doplnenie</td>
-          <td>—</td>
+          <td>-</td>
           <td>podľa UPP</td>
           <td>obaja</td>
         </tr>
       </tbody>
     </table>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 8 — MVP december — strana 1 z 3 -->
+  <!-- 8 - MVP december - strana 1 z 3 -->
   <section class="page page--tech-bg" id="mvp1">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -764,16 +1246,21 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>MVP (do decembra)</h2>
-    <p class="scope">Povinný rozsah: cca 3 strany vrátane vizuálov a grafov</p>
 
     <h3>Predstavenie MVP</h3>
-    <p>Prvé MVP: <strong>dôkaz problému a smer identite</strong> pred veľkou stavbou webu — nie finálny verejný launch na produkčnej doméne.</p>
+    <p>Prvé MVP: <strong>dôkaz problému a smer identite</strong> pred veľkou stavbou webu - nie finálny verejný launch na produkčnej doméne.</p>
 
     <div class="figure figure--wide-short">
-      <div class="figure-label">Diagram / vizuál — moodboard</div>
+      <div class="figure-label">Diagram / vizuál - moodboard</div>
+      <img
+        src="assets/moodboard.png"
+        alt="Moodboard – vizuálna inšpirácia a farby pre identitu Lýcea"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div class="figure figure--wide-short" style="margin-top:6px">
-      <div class="figure-label">Vizuál — varianty loga / prvky identity</div>
+      <div class="figure-label">Vizuál - varianty loga / prvky identity</div>
     </div>
 
     <h3>Z akých častí sa skladá naše riešenie (prvé MVP)</h3>
@@ -789,16 +1276,13 @@
     <p>Dáva škole <strong>čísla a smer</strong> namiesto pocitu „niečo treba zmeniť“; podklad pre druhý polrok (web a obsah).</p>
 
     <div class="figure" id="fig10">
-      <div class="figure-label">Graf — 205 odpovedí podľa skupiny (študent / učiteľ / rodič)</div>
+      <div class="figure-label">Graf - 205 odpovedí podľa skupiny (študent / učiteľ / rodič)</div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: váha študentských hlasov vo vzorke.</li>
-      <li>Pre interpretáciu: rodičia a učitelia menej početní, ale zastúpení.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Graf znázorňuje váhu študentských hlasov vo vzorke. Rodičia a učitelia sú menej početní, ale zastúpení, čo treba brať do úvahy pri interpretácii.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 9 — MVP december — strana 2 z 3: user testing -->
+  <!-- 9 - MVP december - strana 2 z 3: user testing -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -810,16 +1294,11 @@
       <div class="cell" id="fig11">Graf 1<br /><span style="font-weight:400;font-size:8.5pt">Názor na súčasný brand</span></div>
       <div class="cell" id="fig12">Graf 2<br /><span style="font-weight:400;font-size:8.5pt">Web / nájdenie informácií</span></div>
     </div>
-    <ul class="rubric">
-      <li>Čo sme robili: vyhodnotenie z dotazníka / interného hodnotenia.</li>
-      <li>Čo ukazujú: rozptyl názoru na brand; či web plní informačnú úlohu.</li>
-      <li>Čo ste sa dozvedeli od userov / klientov: komunita nie je jednotná ohľadom brandu; web väčšine nestačí alebo ho ľudia nenavštevujú.</li>
-      <li>Prečo to dôležité: potvrdzuje investíciu do redizajnu.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Vyhodnotenie vychádza z dotazníka a interného hodnotenia. Grafy ukazujú rozptyl názoru na brand a to, či web plní informačnú úlohu. Komunita nie je jednotná v hodnotení brandu; web väčšine nestačí alebo ho ľudia nenavštevujú tak často. Tieto zistenia podporujú investíciu do redizajnu.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 10 — MVP december — strana 3 z 3: KPI Demo Day -->
+  <!-- 10 - MVP december - strana 3 z 3: KPI Demo Day -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -846,11 +1325,11 @@
         </tr>
         <tr>
           <td>Workshop</td>
-          <td>ak neprebehol — dôvod (kapacity/čas) podľa UPP</td>
+          <td>ak neprebehol - dôvod (kapacity/čas) podľa UPP</td>
         </tr>
         <tr>
           <td>Kvalitatívne rozhovory</td>
-          <td>ak obmedzené — nahradené dotazníkom; skew ročníka</td>
+          <td>ak obmedzené - nahradené dotazníkom; skew ročníka</td>
         </tr>
         <tr>
           <td>% spokojnosti s hotovým webom</td>
@@ -858,12 +1337,11 @@
         </tr>
       </tbody>
     </table>
-    <p><strong>Ktoré KPI sme naplnili alebo prekonali?</strong> Minimálne počet respondentov (205 oproti min. 100); ďalej podľa presného znenia v UPP.</p>
-    <p><strong>Ktoré KPI sa nám nepodarilo naplniť a prečo?</strong> Podľa UPP (napr. workshop) — doplňte finálnu formuláciu z Demo Day.</p>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Minimálne sme splnili a prekonali počet respondentov (205 oproti požadovaným 100); ostatné položky treba podľa presného znenia v UPP doplniť z Demo Day. Ak sa niektoré KPI (napr. workshop) nepodarilo naplniť, v texte uveďte dôvod v súlade s finálnou formuláciou z prezentácie.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 11 — Druhá iterácia MVP — strana 1 z 3 -->
+  <!-- 11 - Druhá iterácia MVP - strana 1 z 3 -->
   <section class="page page--tech-bg" id="mvp2">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -871,39 +1349,24 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>Druhá iterácia MVP (do marca)</h2>
-    <p class="scope">Povinný rozsah: cca 3 strany</p>
 
     <h3>Lessons learned z prvého MVP</h3>
-    <p><strong>Čo sa nám na prvom MVP podarilo?</strong></p>
-    <ul class="rubric">
-      <li>Potvrdenie problému, 205 odpovedí, piliere, prvé vizuály.</li>
-    </ul>
-    <p><strong>Čo sme robili, no už s tým nebudeme pokračovať?</strong></p>
-    <ul class="rubric">
-      <li>Veľké kolo čistého výskumu bez paralelnej stavby webu; nekonečné varianty identity bez väzby na obrazovky.</li>
-    </ul>
-    <p><strong>Čo sme nerobili, ale mali by sme?</strong></p>
-    <ul class="rubric">
-      <li>Viac krátkych kvalitatívnych rozhovorov (napr. tretiaci) — kapacita išla na web.</li>
-    </ul>
+    <p>Z prvého MVP máme potvrdenie problému, 205 odpovedí z dotazníka, brand piliere a prvé vizuály identity. Zároveň sme zistili, že dlhé kolo čistého výskumu bez paralelnej stavby webu a nekonečné varianty identity bez väzby na konkrétne obrazovky už nechceme opakovať. Chýbali nám najmä krátke kvalitatívne rozhovory (napríklad s tretiakmi), pretože kapacita tímu išla prednostne do vývoja webu.</p>
 
-    <h3>Predstavenie druhej iterácie MVP (rovnako ako sekcia MVP do decembra)</h3>
-    <p>Druhé MVP = <strong>web ako výstup</strong>: špecifikácia, obsah, vizuál, implementácia (Next.js, Sanity, Netlify). Môže ísť o staging a schválenie vedením; doména a verejný launch = často <strong>next steps</strong> pre školu.</p>
+    <h3>Predstavenie druhej iterácie MVP</h3>
+    <p>Druhé MVP stavia na <strong>webe ako hlavnom výstupe</strong>: špecifikácia, obsah, vizuál a implementácia (Next.js, Sanity, Netlify). Nasadenie môže ísť cez staging a schválenie vedením; vlastná doména a verejný launch sú často až <strong>ďalší krok</strong> pre školu.</p>
 
     <div class="figure figure--tall">
-      <div class="figure-label">Screenshot webu — landing / staging</div>
+      <div class="figure-label">Screenshot webu - landing / staging</div>
     </div>
     <div class="figure" style="min-height:36mm;margin-top:6px">
-      <div class="figure-label">Výrez — špecifikácia alebo obsahový dokument</div>
+      <div class="figure-label">Výrez - špecifikácia alebo obsahový dokument</div>
     </div>
-    <ul class="rubric">
-      <li>Z časti: stránky podľa IA, CMS schémy, komponenty, texty.</li>
-      <li>Náročné: zladiť technické minimum s očakávaním školy (povinné info, externisti).</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Obsah druhej iterácie zahŕňa stránky podľa informačnej architektúry, schémy v CMS, komponenty a texty. Náročné bolo zladiť technické minimum s očakávaním školy (povinné informácie, práca s externistami).</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 12 — Druhá iterácia — strana 2: user testing -->
+  <!-- 12 - Druhá iterácia - strana 2: user testing -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -912,34 +1375,29 @@
     </div>
     <h3>Výsledky user testingu a feedbacku (cca 2 grafy)</h3>
     <div class="figure figure--pair">
-      <div class="cell">Graf 1 — úspešnosť úloh</div>
-      <div class="cell">Graf 2 — spokojnosť alebo SUS</div>
+      <div class="cell">Graf 1 - úspešnosť úloh</div>
+      <div class="cell">Graf 2 - spokojnosť alebo SUS</div>
     </div>
-    <ul class="rubric">
-      <li>Čo sme robili: úlohové testy / dotazník (doplňte dátum, metódu, počet testerov).</li>
-      <li>Čo ukazujú: kde sa ľudia strácajú v navigácii; celková použiteľnosť.</li>
-      <li>Čo ste sa dozvedeli od userov / klientov: doplniť podľa výsledkov.</li>
-      <li>Pre projekt: podklad na úpravu menu alebo hero.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Testovanie v tejto fáze (úlohové testy alebo dotazník - doplňte dátum, metódu a počet testerov) má ukázať, kde sa používatelia v navigácii strácajú a aká je celková použiteľnosť. Z výsledkov vyplýva, čo upraviť v menu alebo v hero sekcii; presné čísla a citáty doplníte podľa zberu dát.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 13 — Druhá iterácia — strana 3: KPI marec -->
+  <!-- 13 - Druhá iterácia - strana 3: KPI marec -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h3>Vyhodnotenie KPI — marec</h3>
+    <h3>Vyhodnotenie KPI - marec</h3>
     <p style="font-size:9.5pt">Tabuľka <strong>identická</strong> s UPP a s prezentáciou. Položky závislé od školy (doména, dátum launchu) = <strong>next steps</strong>, nie „nesplnené“ bez vysvetlenia.</p>
     <div class="figure figure--tall">
       <div class="figure-label">Miesto na tabuľku KPI marec (text z UPP alebo export ako obrázok)</div>
     </div>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 14 — Výsledky projektu — strana 1 z 3 (KPI marec) -->
+  <!-- 14 - Výsledky projektu - strana 1 z 3 (KPI marec) -->
   <section class="page page--tech-bg" id="vysledky">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -947,23 +1405,19 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>Výsledky projektu</h2>
-    <p class="scope">Povinný rozsah: cca 3 strany (táto sekcia = 3 strany: KPI marec + lessons + doplnenie)</p>
 
     <h3>Vyhodnotenie KPI v marci (rovnako ako v sekcii MVP december)</h3>
     <p>Finálny stav voči KPI z <em>Updated Project Proposal</em>: čo je hotové, čo rozpracované, čo v odovzdávacom balíku (kód, dokumentácia, návod na obsah, checklist pre administratívu). Tabuľka a opis podľa skutočného stavu k termínu odovzdania a podľa Demo Day / prezentácie.</p>
 
     <div class="figure figure--tall">
-      <div class="figure-label">Tabuľka KPI marec (zhodná s UPP — vložte export alebo prepíšte bunky)</div>
+      <div class="figure-label">Tabuľka KPI marec (zhodná s UPP - vložte export alebo prepíšte bunky)</div>
       <div class="figure-hint">Ak máte tabuľku len v dokumente, skopírujte ju sem alebo vložte ako obrázok.</div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: stav výstupov voči plánu v marci.</li>
-      <li>Pre projekt: čo ostáva na školu (doména, schválenie textov, role redaktorov).</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Tabuľka zobrazuje stav výstupov voči plánu v marci. Z textu má byť zrejmé, čo ostáva na školu (doména, schválenie textov, role redaktorov).</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 15 — Výsledky projektu — strana 2 z 3 (lessons learned celkové) -->
+  <!-- 15 - Výsledky projektu - strana 2 z 3 (lessons learned celkové) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -972,27 +1426,12 @@
     </div>
     <h2>Výsledky projektu <span style="font-weight:400;color:#7a7770;font-size:10pt">(pokračovanie)</span></h2>
 
-    <h3>Lessons learned — celkové</h3>
-    <p><strong>Čo sa nám na druhom MVP podarilo?</strong></p>
-    <ul class="rubric">
-      <li>Presun k hmotnému webu, čitateľná štruktúra, udržateľná správa obsahu v CMS.</li>
-    </ul>
-    <p><strong>Čo sme robili, no už by sme s tým nepokračovali?</strong></p>
-    <ul class="rubric">
-      <li>Spoliehať sa, že komunita sama začne chodiť na web bez komunikácie zvnútra.</li>
-    </ul>
-    <p><strong>Čo sme nerobili, ale mali sme?</strong></p>
-    <ul class="rubric">
-      <li>Viac študentských rozhovorov, skoršie formálne úlohové testovanie.</li>
-    </ul>
-    <p><strong>Čo by sme spravili inak pri viac času alebo zdrojov?</strong></p>
-    <ul class="rubric">
-      <li>Ťažisko na webe posunúť skôr v roku — viac iterácií podľa testov.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <h3>Lessons learned - celkové</h3>
+    <p>Z druhého MVP máme konkrétny web s čitateľnou štruktúrou a udržateľnou správou obsahu v CMS. Už by sme sa nespoliehali na to, že komunita sama začne pravidelne chodiť na web bez komunikácie smerom zvnútra školy. Chýbali nám najmä ďalšie študentské rozhovory a skoršie formálne úlohové testovanie. Pri väčšom časovom a ľudskom priestore by sme ťažisko na webe posunuli skôr v školskom roku a urobili viac iterácií podľa testov.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 16 — Výsledky projektu — strana 3 z 3 (vizuál / diagram / zhrnutie) -->
+  <!-- 16 - Výsledky projektu - strana 3 z 3 (vizuál / diagram / zhrnutie) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -1001,18 +1440,15 @@
     </div>
     <h2>Výsledky projektu <span style="font-weight:400;color:#7a7770;font-size:10pt">(pokračovanie)</span></h2>
     <h3>Voliteľný vizuál k výsledku projektu</h3>
-    <p style="font-size:9.5pt">Miesto na diagram architektúry, screenshot finálneho stagingu alebo prehľad odovzdávaných súborov — podľa toho, čo chcete vizuálne zdôrazniť pri hodnotení.</p>
+    <p style="font-size:9.5pt">Miesto na diagram architektúry, screenshot finálneho stagingu alebo prehľad odovzdávaných súborov - podľa toho, čo chcete vizuálne zdôrazniť pri hodnotení.</p>
     <div class="figure figure--tall">
-      <div class="figure-label">Obrázok — diagram / screenshot / prehľad výstupov (voliteľné)</div>
+      <div class="figure-label">Obrázok - diagram / screenshot / prehľad výstupov (voliteľné)</div>
     </div>
-    <ul class="rubric">
-      <li>Čo ukazuje: stav riešenia na konci projektu.</li>
-      <li>Pre učiteľa Y4P: rýchla orientácia v tom, čo konkrétne odovdzávate.</li>
-    </ul>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Obrázok má znázorniť stav riešenia na konci projektu a umožniť rýchlu orientáciu v tom, čo presne odovzdávate.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 16 — Záver (0,5 strany) -->
+  <!-- 16 - Záver (0,5 strany) -->
   <section class="page page--tech-bg" id="zaver">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -1020,21 +1456,17 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
     <h2>Záver</h2>
-    <p class="scope">Povinný rozsah: cca 0,5 strany — dve vety o každej sekcii + next steps</p>
 
-    <p><strong>Úvod</strong> — Projekt spája techniku a kreatívu s potrebou školy; cieľom je web zodpovedajúci Lýceu pri prvom kontakte.</p>
-    <p><strong>Analýza problému</strong> — 205 respondentov potvrdilo medzeru medzi vnútorným a vonkajším obrazom a slabé využívanie webu; určili sme piliere obsahu.</p>
-    <p><strong>Návrh riešenia</strong> — Next.js, Sanity, Netlify a jasná architektúra; KPI v súlade s Updated Project Proposal.</p>
-    <p><strong>MVP (december)</strong> — dáta, piliere, prvé vizuály; niektoré KPI podľa UPP nemuseli byť splnené (napr. workshop); respondentov sme výrazne prekročili.</p>
-    <p><strong>Druhá iterácia (marec)</strong> — špecifikácia, obsah, funkčný smer webu, spätná väzba vedenia; dokončenie závisí aj od školy.</p>
-    <p><strong>Výsledky projektu</strong> — odovzdanie kódu, dokumentácie a next steps; prínosom sú aj proces a nástroje pre školu.</p>
+    <p>Report spája technickú a obsahovú stránku s reálnou potrebou školy: cieľom je web, ktorý pri prvom kontakte verne reprezentuje Lýceum. Analýza na vzorke 205 respondentov potvrdila medzeru medzi vnútorným a vonkajším obrazom a slabé využívanie súčasného webu; stanovili sme piliere obsahu. Návrh riešenia stojí na stacku Next.js, Sanity a Netlify a na jasnej architektúre; čísla KPI sledujeme v súlade s dokumentom Updated Project Proposal.</p>
 
-    <p><strong>Roadmap / next steps</strong> (ak na projekte budete ďalej pracovať): prevádzkové nasadenie (doména, účty Netlify/Sanity/GitHub), schválenie textov vedením, komunikácia spustenia k rodičom a uchádzačom — detaily v dokumente pre administratívu.</p>
+    <p>Prvé MVP prinieslo dáta, piliere a prvé vizuály; niektoré KPI podľa UPP nemuseli byť splnené (napríklad workshop), počet respondentov sme však výrazne prekročili. Druhá iterácia doplnila špecifikáciu, obsah a funkčný smer webu vrátane spätnej väzby vedenia; dokončenie niektorých krokov závisí aj od školy. Celkové výsledky zahŕňajú odovzdanie kódu, dokumentácie a návrh ďalších krokov; prínosom sú aj zavedené procesy a nástroje pre budúcu správu.</p>
 
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <p>Ak na projekte budete pokračovať, odporúčaný postup zahŕňa prevádzkové nasadenie (doména, účty Netlify, Sanity, GitHub), schválenie textov vedením a komunikáciu spustenia smerom k rodičom a uchádzačom; podrobnosti sú v dokumente pre administratívu školy.</p>
+
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 17 — Zdroje -->
+  <!-- 17 - Zdroje -->
   <section class="page page--tech-bg" id="zdroje">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -1046,11 +1478,421 @@
     <div class="footnotes">
       <p><sup>1</sup> Krug, S.: <em>Don’t Make Me Think, Revisited</em>, New Riders, 2014.</p>
       <p><sup>2</sup> Norman, D. A.: <em>The Design of Everyday Things</em> (rev. vyd.), Basic Books, 2013.</p>
-      <p><sup>3</sup> Nielsen Norman Group: <em>Which UX Research Methods When?</em> — [online], cit. [doplňte dátum a URL].</p>
+      <p><sup>3</sup> Nielsen Norman Group: <em>Which UX Research Methods When?</em> - [online], cit. [doplňte dátum a URL].</p>
       <p><sup>4</sup> Kasíková, M. a kol.: <em>Školská pedagogika</em>. Bratislava: IRIS, 2008.</p>
     </div>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span>12.4.2026</span></footer>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
+  <div class="grid-state-actions" id="grid-state-actions">
+    <button type="button" class="grid-state-link" id="grid-state-link" title="Chrome/Edge: vyber assets/grid-state.json - potom sa pri každom kliknutí štvorca uloží do tohto súboru">
+      Prepojiť súbor (autoukladanie)
+    </button>
+    <button type="button" id="grid-state-unlink" hidden title="Vypnúť zápis do súboru (localStorage ostane)">
+      Odpojiť autoukladanie
+    </button>
+    <button type="button" id="grid-state-export" title="Stiahnuť grid-state.json (kamkoľvek) - nahraď súbor v assets/ pred pushom">
+      Stiahnuť mriežku (JSON)
+    </button>
+  </div>
+
+  <script src="assets/lyceum-charts.js" defer></script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "lyceum-report2-grid-v2";
+      var REMOTE_URL = "assets/grid-state.json";
+      var IDB_NAME = "lyceum-grid-file";
+      var IDB_STORE = "handles";
+      var IDB_KEY = "grid-state-json";
+
+      function measure20mmPx() {
+        var el = document.createElement("div");
+        el.style.cssText = "position:absolute;left:-9999px;top:0;width:20mm;height:20mm;visibility:hidden";
+        document.body.appendChild(el);
+        var w = el.offsetWidth;
+        document.body.removeChild(el);
+        return w > 0 ? w : 75;
+      }
+
+      function collectStateFromDOM() {
+        var pages = [];
+        document.querySelectorAll(".page.page--tech-bg").forEach(function (page) {
+          var layer = page.querySelector(".cover-grid-hitlayer");
+          var filled = [];
+          if (layer) {
+            layer.querySelectorAll(".cover-grid-cell.is-filled").forEach(function (btn) {
+              var r = parseInt(btn.getAttribute("data-row"), 10);
+              var c = parseInt(btn.getAttribute("data-col"), 10);
+              if (!isNaN(r) && !isNaN(c)) {
+                filled.push([r, c]);
+              }
+            });
+          }
+          pages.push(filled);
+        });
+        return { v: 2, pages: pages };
+      }
+
+      function idbOpen() {
+        return new Promise(function (resolve, reject) {
+          var req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = function () {
+            resolve(req.result);
+          };
+          req.onerror = function () {
+            reject(req.error);
+          };
+        });
+      }
+
+      function idbGetHandle() {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(IDB_STORE, "readonly");
+              var r = tx.objectStore(IDB_STORE).get(IDB_KEY);
+              r.onsuccess = function () {
+                resolve(r.result || null);
+              };
+              r.onerror = function () {
+                resolve(null);
+              };
+            } catch (e) {
+              resolve(null);
+            }
+          });
+        });
+      }
+
+      function idbSetHandle(handle) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            try {
+              var tx = db.transaction(IDB_STORE, "readwrite");
+              tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
+              tx.oncomplete = function () {
+                resolve();
+              };
+              tx.onerror = function () {
+                reject(tx.error);
+              };
+            } catch (e) {
+              reject(e);
+            }
+          });
+        });
+      }
+
+      function idbClearHandle() {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(IDB_STORE, "readwrite");
+              tx.objectStore(IDB_STORE).delete(IDB_KEY);
+              tx.oncomplete = function () {
+                resolve();
+              };
+            } catch (e) {
+              resolve();
+            }
+          });
+        });
+      }
+
+      function writeStateToFileHandle(handle) {
+        if (!handle || typeof handle.createWritable !== "function") {
+          return Promise.resolve();
+        }
+        var state = collectStateFromDOM();
+        var json = JSON.stringify(state, null, 2);
+        var permPromise =
+          handle.queryPermission && typeof handle.queryPermission === "function"
+            ? handle.queryPermission({ mode: "readwrite" }).then(function (perm) {
+                if (perm === "granted") {
+                  return "granted";
+                }
+                return handle.requestPermission && typeof handle.requestPermission === "function"
+                  ? handle.requestPermission({ mode: "readwrite" })
+                  : Promise.resolve("denied");
+              })
+            : Promise.resolve("granted");
+        return permPromise.then(function (perm) {
+          if (perm !== "granted") {
+            return;
+          }
+          return handle.createWritable().then(function (writable) {
+            return writable.write(json).then(function () {
+              return writable.close();
+            });
+          });
+        });
+      }
+
+      function writeToLinkedFile() {
+        if (typeof window.showOpenFilePicker !== "function") {
+          return Promise.resolve();
+        }
+        return idbGetHandle().then(function (handle) {
+          if (!handle) {
+            return;
+          }
+          return writeStateToFileHandle(handle);
+        }).catch(function (e) {
+          console.warn("Autozápis grid-state.json:", e);
+        });
+      }
+
+      function persistFromDOM() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectStateFromDOM()));
+        } catch (e) {}
+        writeToLinkedFile();
+      }
+
+      function updateFileLinkUI(linked) {
+        var linkBtn = document.getElementById("grid-state-link");
+        var unlinkBtn = document.getElementById("grid-state-unlink");
+        if (!linkBtn) {
+          return;
+        }
+        if (linked) {
+          linkBtn.textContent = "✓ Autoukladanie do súboru";
+          linkBtn.classList.add("is-linked");
+          linkBtn.title = "Zmeny sa ukladajú do vybraného grid-state.json";
+          if (unlinkBtn) {
+            unlinkBtn.hidden = false;
+          }
+        } else {
+          linkBtn.textContent = "Prepojiť súbor (autoukladanie)";
+          linkBtn.classList.remove("is-linked");
+          linkBtn.title =
+            "Chrome/Edge: vyber assets/grid-state.json - potom sa pri každom kliknutí štvorca uloží do tohto súboru";
+          if (unlinkBtn) {
+            unlinkBtn.hidden = true;
+          }
+        }
+      }
+
+      function initFileLinkButton() {
+        var linkBtn = document.getElementById("grid-state-link");
+        var unlinkBtn = document.getElementById("grid-state-unlink");
+        if (!linkBtn) {
+          return;
+        }
+
+        if (typeof window.showOpenFilePicker !== "function") {
+          linkBtn.disabled = true;
+          linkBtn.title = "Autoukladanie do súboru je len v Chrome alebo Edge (desktop)";
+          linkBtn.textContent = "Autoukladanie (nie je v tomto prehliadači)";
+          return;
+        }
+
+        idbGetHandle().then(function (h) {
+          if (h) {
+            updateFileLinkUI(true);
+          }
+        });
+
+        linkBtn.addEventListener("click", function () {
+          window.showOpenFilePicker({
+            types: [
+              {
+                description: "JSON",
+                accept: { "application/json": [".json"] },
+              },
+            ],
+            multiple: false,
+          }).then(function (handles) {
+            if (!handles || !handles.length) {
+              return;
+            }
+            return idbSetHandle(handles[0]).then(function () {
+              updateFileLinkUI(true);
+              return writeStateToFileHandle(handles[0]);
+            });
+          }).catch(function (e) {
+            if (e && e.name !== "AbortError") {
+              console.warn(e);
+            }
+          });
+        });
+
+        if (unlinkBtn) {
+          unlinkBtn.addEventListener("click", function () {
+            idbClearHandle().then(function () {
+              updateFileLinkUI(false);
+            });
+          });
+        }
+      }
+
+      function applyState(state) {
+        if (!state || state.v !== 2 || !Array.isArray(state.pages)) {
+          return;
+        }
+        document.querySelectorAll(".page.page--tech-bg").forEach(function (page, pageIndex) {
+          var pageData = state.pages[pageIndex];
+          if (!pageData || !pageData.length) {
+            return;
+          }
+          var layer = page.querySelector(".cover-grid-hitlayer");
+          if (!layer) {
+            return;
+          }
+          var coords = {};
+          pageData.forEach(function (pair) {
+            if (pair && pair.length === 2) {
+              coords[pair[0] + "," + pair[1]] = true;
+            }
+          });
+          layer.querySelectorAll(".cover-grid-cell").forEach(function (btn) {
+            var r = parseInt(btn.getAttribute("data-row"), 10);
+            var c = parseInt(btn.getAttribute("data-col"), 10);
+            if (coords[r + "," + c]) {
+              btn.classList.add("is-filled");
+              btn.setAttribute("aria-pressed", "true");
+            }
+          });
+        });
+      }
+
+      function loadMergedState() {
+        var fromLocal = null;
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            fromLocal = JSON.parse(raw);
+          }
+        } catch (e) {}
+
+        if (fromLocal && fromLocal.v === 2 && Array.isArray(fromLocal.pages)) {
+          return Promise.resolve(fromLocal);
+        }
+
+        return fetch(REMOTE_URL, { cache: "no-store" })
+          .then(function (r) {
+            return r.ok ? r.json() : { v: 2, pages: [] };
+          })
+          .catch(function () {
+            return { v: 2, pages: [] };
+          });
+      }
+
+      function wireCell(btn) {
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Štvorec mriežky");
+        btn.addEventListener("click", function () {
+          btn.classList.toggle("is-filled");
+          btn.setAttribute("aria-pressed", btn.classList.contains("is-filled") ? "true" : "false");
+          persistFromDOM();
+        });
+      }
+
+      function buildHitLayerForGrid(grid, pageIndex) {
+        var cellPx = measure20mmPx();
+        var rect = grid.getBoundingClientRect();
+        var cols = Math.max(1, Math.min(42, Math.ceil(rect.width / cellPx)));
+        var rows = Math.max(1, Math.min(52, Math.ceil(rect.height / cellPx)));
+        if (rect.width < 8 || rect.height < 8) {
+          cols = 11;
+          rows = 16;
+        }
+
+        var layer = document.createElement("div");
+        layer.className = "cover-grid-hitlayer";
+        layer.setAttribute("aria-hidden", "true");
+        layer.style.gridTemplateColumns = "repeat(" + cols + ", 20mm)";
+        layer.style.gridAutoRows = "20mm";
+
+        var total = cols * rows;
+        var i;
+        for (i = 0; i < total; i++) {
+          var row = Math.floor(i / cols);
+          var col = i % cols;
+          var cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cover-grid-cell";
+          cell.setAttribute("data-page-index", String(pageIndex));
+          cell.setAttribute("data-row", String(row));
+          cell.setAttribute("data-col", String(col));
+          wireCell(cell);
+          layer.appendChild(cell);
+        }
+        return layer;
+      }
+
+      function buildAllGridHitLayers(options) {
+        options = options || {};
+        var preserve = options.preserve === true;
+        var saved = preserve ? collectStateFromDOM() : null;
+
+        document.querySelectorAll(".cover-grid-hitlayer").forEach(function (el) {
+          el.remove();
+        });
+        document.querySelectorAll(".page.page--tech-bg .cover-grid").forEach(function (grid, idx) {
+          grid.parentNode.insertBefore(buildHitLayerForGrid(grid, idx), grid.nextSibling);
+        });
+
+        if (saved && saved.pages) {
+          applyState(saved);
+        } else if (options.initialState) {
+          applyState(options.initialState);
+        }
+      }
+
+      function init() {
+        loadMergedState().then(function (merged) {
+          buildAllGridHitLayers({ preserve: false, initialState: merged });
+          requestAnimationFrame(function () {
+            buildAllGridHitLayers({ preserve: true });
+          });
+          setTimeout(function () {
+            buildAllGridHitLayers({ preserve: true });
+          }, 120);
+        });
+      }
+
+      var resizeTimer;
+      function onResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          buildAllGridHitLayers({ preserve: true });
+        }, 150);
+      }
+
+      function exportGridStateFile() {
+        var state = collectStateFromDOM();
+        var json = JSON.stringify(state, null, 2);
+        var blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "grid-state.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+      }
+
+      var exportBtn = document.getElementById("grid-state-export");
+      if (exportBtn) {
+        exportBtn.addEventListener("click", exportGridStateFile);
+      }
+
+      initFileLinkButton();
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      window.addEventListener("resize", onResize);
+    })();
+  </script>
 </body>
 </html>
