@@ -1142,7 +1142,176 @@
     a { color: var(--brand-purple-deep); font-weight: 500; }
     strong { font-weight: 600; }
 
-  </style>
+  
+
+    /* --- Lokálne úpravy (úvod, obsah, analýza str. 4–5) --- */
+
+    .page--toc {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 22mm;
+    }
+
+    .page--toc h2 {
+      margin-bottom: 1rem;
+    }
+
+    .page--toc nav.toc {
+      margin-top: 2.25rem;
+    }
+
+    .page--toc .toc {
+      font-size: 12.5pt;
+    }
+
+    .page--toc .toc li {
+      margin-bottom: 0.22rem;
+      padding: 0.18rem 0 0.18rem 0.45rem;
+      line-height: 1.22;
+    }
+
+    .page--toc .toc li::before {
+      width: 1.7rem;
+      font-size: 0.98em;
+    }
+
+    .page--toc .toc a {
+      font-weight: 600;
+      font-size: 1.04em;
+    }
+
+    .page--toc .toc .toc-page {
+      font-size: 11.35pt;
+      font-weight: 700;
+    }
+
+    .page--tech-bg > nav.toc {
+      width: fit-content;
+      max-width: 100%;
+    }
+
+
+    /* Úvod – väčší text, čitateľná typografia, zvýraznené kľúčové slová */
+    .page--intro > p {
+      font-size: 1.08rem;
+      line-height: 1.68;
+      margin-bottom: 0.62rem;
+      letter-spacing: -0.012em;
+      color: var(--brand-fg1);
+    }
+
+    .page--intro > p:last-of-type {
+      margin-bottom: 0.35rem;
+    }
+
+    .page--intro strong {
+      font-weight: 700;
+      color: var(--technical-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .page--intro h2 {
+      font-size: 1.68rem;
+      margin-bottom: 0.95rem;
+    }
+
+    /* Frekvencia návštevy webu – odsek o „zriedkavo / nikdy“ */
+    #analyza .analyza-frekvencia-lead {
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.65;
+    }
+
+    #analyza .analyza-frekvencia-chart {
+      margin-top: 0.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Pokračovanie analýzy str. 5 – otvorené odpovede: začiatok nižšie pod horným okrajom */
+    .analyza-otvorene-lead {
+      margin-top: 1.35rem;
+    }
+
+    .meta strong { font-weight: 600; color: var(--technical-ink); }
+
+    .toc {
+      font-size: 10pt;
+      margin: 0;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      margin-bottom: 0.45rem;
+      line-height: 1.4;
+      padding: 0.28rem 0 0.28rem 0.4rem;
+      border-radius: 2px;
+      border-left: 1px solid transparent;
+      transition: background 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .toc li::before {
+      content: counter(toc) ".";
+      display: inline-block;
+      width: 1.45rem;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      color: var(--technical-ink);
+      opacity: 0.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc .toc-page {
+      flex-shrink: 0;
+      font-size: 9.25pt;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--brand-fg3);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .toc li:hover {
+      background: rgba(0, 0, 0, 0.035);
+      border-left-color: var(--technical-line);
+    }
+
+    .toc a {
+      flex: 1;
+      min-width: 0;
+      color: var(--technical-ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      color: var(--brand-purple-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(86, 32, 130, 0.35);
+    }
+
+    .figure-label.figure-label--benchmark-heading {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      margin: 0.4rem 0 0.35rem;
+      font-size: 9.25pt;
+      line-height: 1.3;
+    }</style>
 </head>
 <body>
   <!-- SVG filter: mriežka ako náčrt / mierne rozkolísané čiary -->
@@ -1171,6 +1340,7 @@
       <p class="cover-meta">
         <span class="cover-meta__names">Matej Hrica, Hanka Fialová</span><br />
         SOŠ Lýceum C. S. Lewisa
+        <span class="cover-meta__konz">Konzultanti: Calder (vizuál a identita), PS:Digital (odborná stáž)</span>
       </p>
     </div>
     <div class="cover-screenshot">
@@ -1188,35 +1358,22 @@
     </footer>
   </section>
 
-  <!-- 2 - Úvod - kontext projektu (0,5 strany); rovnaké pozadie ako titulná -->
-  <section class="page page--tech-bg" id="uvod">
+  <!-- 2 - Úvod; rovnaké pozadie ako titulná -->
+  <section class="page page--tech-bg page--intro" id="uvod">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <p class="meta">
-      <strong>Autori:</strong> Matej Hrica, Hanka Fialová<br />
-      <strong>Škola:</strong> SOŠ Lýceum C. S. Lewisa<br />
-      <strong>Školský rok:</strong> 2025/2026<br />
-      <strong>Konzultanti:</strong> Calder (vizuál a identita), PS:Digital (odborná stáž)
-    </p>
+    <h2>Úvod</h2>
 
-    <h2>Úvod: kontext projektu</h2>
+    <p>Mnohé školy sú v realite kvalitnejšie, než ako pôsobia navonok, a <strong>Lýceum</strong> nie je výnimkou. Súčasný web nedokáže dostatočne komunikovať to, čo školu reálne definuje – <strong>prax, projekty a silnú komunitu</strong> – a preto oslabuje prvý kontakt uchádzača a rodiča so školou. Naším riešením je <strong>redizajn webu</strong>, ktorý stojí na <strong>kvantitatívnom prieskume</strong> medzi študentmi, učiteľmi a rodičmi a na <strong>kvalitatívnom spracovaní</strong> týchto zistení do novej obsahovej a vizuálnej stratégie. Výsledkom je moderný, prehľadný a udržateľný web, ktorý lepšie reprezentuje <strong>identitu školy</strong>, zlepšuje orientáciu používateľa a zároveň umožňuje škole samostatnú správu obsahu cez <strong>CMS</strong>.</p>
 
-    <p>Redizajn webovej prezentácie SOŠ Lýceum C. S. Lewisa vychádza z potreby zosúladiť prvý kontakt uchádzača alebo rodiča s tým, čo škola reálne ponúka. V tejto kapitole zhrnieme zmysel projektu, dôvod výberu témy, rámec spolupráce s konzultantmi a rozdelenie úloh v dvojici.</p>
+    <p>Túto tému sme si vybrali preto, že reaguje na <strong>reálnu potrebu školy</strong> a zároveň má konkrétny <strong>praktický výstup</strong>. Chceli sme pracovať na niečom, čo nebude len teoretické, ale bude sa dať používať aj po odovzdaní. <strong>Redizajn webu</strong> nám preto dával zmysel ako téma, v ktorej sa prepája <strong>výskum, návrh a finálne spracovanie</strong> do jedného funkčného celku.</p>
 
-    <h3>Cieľ a zmysel projektu</h3>
-    <p>Uchádzač alebo rodič má v priebehu niekoľkých sekúnd pochopiť, čo Lýceum ponúka, čím sa líši a kde nájde štúdium, prijímačky, podmienky a kontakt, bez zbytočného blúdenia. Prvý kontakt je často web, nie brána školy. Projekt spája <strong>obsah</strong>, <strong>identitu</strong> a <strong>technickú platformu</strong>, ktorú škola vie sama udržiavať.<sup>1</sup></p>
+    <p>V prvom polroku sme spolupracovali najmä s <strong>Calderom</strong>, ktorý nám pomáhal pri tvorbe vizuálnej identity a dával spätnú väzbu k smerovaniu vizuálu. V druhom polroku sa spolupráca posunula viac k webu, kde sme mali podporu od <strong>PS:Digital</strong> a získavali odborný pohľad na digitálne riešenie z praxe. Externí partneri nám tak pomáhali formou <strong>konzultácií a spätnej väzby</strong>, no samotný výskum, návrh, spracovanie výstupov aj odovzdanie sme realizovali my.</p>
 
-    <h3>Výber témy a zosúladenie s tímom</h3>
-    <p>Matej pokrýva vývoj a infraštruktúru, Hanka obsah a vizuál; tím dokáže prejsť od výskumu v komunite až po funkčný web. Téma nie je abstraktná: škola potrebuje dôveryhodnú prezentáciu v konkurencii stredných škôl.<sup>4</sup></p>
-
-    <h3>Rámec spolupráce so školou a konzultantmi</h3>
-    <p>Ide o <strong>školský projekt</strong>, nie plnú zákazku pre externú agentúru. <strong>Calder</strong> poskytuje konzultácie k identite a spätnej väzbe k vizuálnym návrhom. <strong>PS:Digital</strong> zabezpečuje odbornú stáž a pohľad z praxe v digitáli. Firma nepreberá vývoj ani rozhodovanie; <strong>výstupy, dokumentáciu a komunikáciu s vedením držíme my</strong> so školou.</p>
-
-    <h3>Rozdelenie úloh v dvojici</h3>
-    <p><strong>Matej Hrica</strong> zodpovedá za architektúru webu, výber a nastavenie CMS (Sanity), repozitár (GitHub), nasadenie (Netlify), špecifikáciu pre vývoj a technickú dokumentáciu pre školu. <strong>Hanka Fialová</strong> za copywriting, vizuál stránok a komponentov, prácu s fotografiou, mockupy, súlad s identitou a podklady pre konzultácie Calder. <strong>Spoločne</strong> sme viedli kvantitatívny výskum (dotazník), analýzu dát, podklady pre vedenie a iterácie podľa spätnej väzby.</p>
+    <p>V prvej polovici práce sme obaja vo veľkej miere robili podobné typy úloh – pripravovali sme prieskumy, zbierali podklady, podieľali sa na smerovaní vizuálnej identity a nastavovaní základného konceptu. V druhej polovici sa naše zodpovednosti rozdelili jasnejšie podľa charakteru práce. <strong>Matej Hrica</strong> mal na starosti <strong>technickú časť</strong>, najmä architektúru webu, <strong>CMS</strong> a implementáciu riešenia. <strong>Hanka Fialová</strong> mala na starosti <strong>obsahovú a vizuálnu časť</strong>, teda copywriting, návrh obsahu, vizuál stránok a komponentov, mockupy a celkovú koordináciu tejto línie. Spoločnými výstupmi zostali <strong>výskum, analýza dát</strong>, podklady pre vedenie školy a ďalšie úpravy podľa spätnej väzby.</p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
@@ -1228,18 +1385,17 @@
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h2 id="toc">Obsah</h2>
-    <p class="toc-en">Table of contents</p>
-    <nav class="toc" aria-label="Obsah dokumentu">
+    <h2 id="toc">Table of contents</h2>
+    <nav class="toc" aria-label="Table of contents">
       <ol>
-        <li><a href="#uvod">Úvod - kontext projektu</a></li>
-        <li><a href="#analyza">Analýza problému</a></li>
-        <li><a href="#navrh">Návrh riešenia</a></li>
-        <li><a href="#mvp1">MVP (do decembra)</a></li>
-        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a></li>
-        <li><a href="#vysledky">Výsledky projektu</a></li>
-        <li><a href="#zaver">Záver</a></li>
-        <li><a href="#zdroje">Zdroje</a></li>
+        <li><a href="#uvod">Úvod</a><span class="toc-page">s. 2</span></li>
+        <li><a href="#analyza">Analýza problému</a><span class="toc-page">s. 4–5</span></li>
+        <li><a href="#navrh">Návrh riešenia</a><span class="toc-page">s. 6–7</span></li>
+        <li><a href="#mvp1">MVP (do decembra)</a><span class="toc-page">s. 8–10</span></li>
+        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a><span class="toc-page">s. 11–13</span></li>
+        <li><a href="#vysledky">Výsledky projektu</a><span class="toc-page">s. 14–16</span></li>
+        <li><a href="#zaver">Záver</a><span class="toc-page">s. 17</span></li>
+        <li><a href="#zdroje">Zdroje</a><span class="toc-page">s. 18</span></li>
       </ol>
     </nav>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
@@ -1254,22 +1410,13 @@
     </div>
     <h2>Analýza problému</h2>
 
-    <h3>Krátke predstavenie problematiky a oblasti</h3>
-    <p>Lýceum je vnímané ako škola s praxou, technológiami a projektmi. Vonkajšia komunikácia (web, vizuál) ten obraz ešte nestihla držať pokope; identita sa ešte stabilizuje. Keď hodnoty nie sú na webe čitateľné, škola môže pôsobiť slabšie, než naozaj je.<sup>2</sup></p>
+    <p>Lýceum je vo vnútri vnímané ako praktická, projektovo orientovaná škola so silnou komunitou. Tento obraz sa však doteraz nepremietal dostatočne jasne do jej vonkajšej komunikácie, najmä do webu. Web ako jeden z hlavných kontaktných bodov nekomunikoval zrozumiteľne to, čo školu reálne definuje, a neponúkal dostatočne presvedčivý prvý dojem pre uchádzača alebo rodiča. Našou úlohou preto bolo najskôr pomenovať, ako školu vníma jej vlastná komunita, a následne tieto zistenia premeniť na podklad pre nový web a vizuálnu komunikáciu.</p>
 
-    <h3>Analýza vstupov od „klientov“ (komunita školy)</h3>
-    <p>Na zber podnetov od komunity školy sme zvolili kvantitatívny dotazník (Google Forms). Táto metóda umožňuje širšiu vzorku ako krátky rozhovor s pár ľuďmi, dáva porovnateľné odpovede a čísla, ktoré môže vedenie školy priamo používať ako podklad.<sup>3</sup> Do výskumu sa zapojilo <strong>205 respondentov</strong> medzi študentmi, učiteľmi a rodičmi. Dotazník sme šírili cez školský Google Chat a e-mail rodičom; aktívny zber trval dva týždne, potom ešte mesiac pasívne.</p>
+    <h3>Vstupy od komunity školy</h3>
+    <p>Ako hlavnú metódu zberu vstupov sme zvolili kvantitatívny dotazník. Túto metódu sme si vybrali preto, že nám umožnila osloviť väčší počet respondentov v krátkom čase a porovnať odpovede medzi jednotlivými skupinami. Dotazník sme distribuovali cez školský Google Chat a e-mail rodičom. Do prieskumu sa zapojilo 205 respondentov zo skupín študentov, učiteľov a rodičov. Popri uzavretých otázkach sme pracovali aj s otvorenými odpoveďami, ktoré sme kvalitatívne vyhodnocovali.</p>
 
-    <h3>Opis zistení</h3>
-
-    <div class="figure figure--chart" id="fig1">
-      <div class="figure-label">Aký si ročník?</div>
-      <div class="chart-surface" id="chart-graf1"></div>
-    </div>
-    <script type="application/json" id="chart-data-graf1">
-{"type":"grade","labels":["1. ročník","2. ročník","3. ročník","4. ročník"],"values":[36,25,19,30]}
-    </script>
-    <p>Graf znázorňuje rozloženie odpovedí podľa ročníka (110 odpovedí v tejto otázke). Zastúpenie nie je rovnomerné (najviac prváci, najmenej tretiaci), čo treba zohľadniť pri interpretácii otvorených odpovedí a pri ďalšom výskume.</p>
+    <h3>Čo sme zistili</h3>
+    <p>Otázka o tom, či súčasná vizuálna identita Lýcea vystihuje, aká škola naozaj je, ukázala skôr strednú mieru zhody. U študentov dominovali odpovede 3 a 4, u učiteľov prevládala hodnota 3. Výsledok naznačuje, že súčasná identita nie je vnímaná negatívne, ale ani ako úplne presné vyjadrenie charakteru školy.</p>
 
     <div class="figure figure--chart" id="fig2">
       <div class="figure-label">Máš pocit, že súčasná vizuálna identita Lýcea vystihuje, akí naozaj sme?</div>
@@ -1278,29 +1425,32 @@
     <script type="application/json" id="chart-data-graf2">
 {"type":"likertDual","charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
     </script>
-    <p>Graf rozdeľuje odpovede na študentov a učiteľov. U študentov sú najsilnejšie body 3 a 4 na škále; u učiteľov dominuje bod 3. Celkovo výsledok podporuje zámer zosúladiť vonkajší obraz so skúsenosťou zo školy.</p>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
-  </section>
 
-  <!-- 5 - Analýza - pokračovanie (doplnkový výstup + benchmark) -->
-  <section class="page page--tech-bg">
-    <div class="cover-grain" aria-hidden="true"></div>
-    <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
-    <div class="figure figure--chart" id="fig3">
+    <p class="analyza-frekvencia-lead">Zo študentských odpovedí zároveň vyplynulo, že súčasný web nie je pravidelne navštevovaným informačným kanálom. Najčastejšou odpoveďou bolo „zriedkavo“, nasledovanou možnosťou „nikdy“. To potvrdilo potrebu vytvoriť web, ktorý bude zrozumiteľný už pri prvom kontakte.</p>
+
+    <div class="figure figure--chart analyza-frekvencia-chart" id="fig3">
       <div class="figure-label">Ako často navštevuješ webstránku Lýcea?</div>
       <div class="chart-surface" id="chart-graf3"></div>
     </div>
     <script type="application/json" id="chart-data-graf3">
 {"type":"frequency","labels":["Denne","Týždenne","Mesačne","Zriedkavo","Nikdy"],"values":[1,1,4,45,19],"yMax":60}
     </script>
-    <p>U študentov dominuje odpoveď <strong>zriedka</strong> (45 z 70 v tejto otázke); denne alebo týždenne web takmer nikto neuvádza. Pre projekt to znamená smerovať ľudí na web z interných kanálov a mať prvý kontakt prehľadný.</p>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
 
-    <p>Z otvorených odpovedí: <strong>podnikanie</strong>, <strong>prax</strong>, <strong>digitalizácia</strong>, <strong>tímová práca</strong>; <strong>komunita</strong>, <strong>bezpečné prostredie</strong>, <strong>kreativita</strong>. Škola je vnímaná technologicko-prakticky aj ľudsky podporne - oba pásy musia byť na webe čitateľné naraz.</p>
+  <!-- 5 - Analýza - pokračovanie (benchmark) -->
+  <section class="page page--tech-bg">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
+    <p class="analyza-otvorene-lead">V otvorených odpovediach sa opakovali najmä pojmy ako prax, podnikanie, digitalizácia, tímová práca, komunita, bezpečné prostredie a kreativita. Z toho vyplynulo, že škola je vnímaná zároveň ako prakticky a technologicky orientovaná, ale aj ako podporné a komunitné prostredie.</p>
 
-    <h3>Prehľad existujúcich riešení</h3>
+    <h3>Existujúce riešenia</h3>
+    <p>Ako referenčné príklady sme si vybrali web školy Skyro a web Obchodnej akadémie Dudova 4 v Bratislave. Skyro pracuje s výraznou vizuálnou identitou a jasným komunikačným tónom, zatiaľ čo Obchodná akadémia Dudova 4 stavia na prehľadnej štruktúre a rýchlej orientácii v informáciách.</p>
+
+    <div class="figure-label figure-label--benchmark-heading">Porovnanie referenčných riešení: Skyro a Obchodná akadémia Dudova 4</div>
     <div class="figure figure--pair figure--benchmark">
       <div class="cell cell--benchmark" id="fig4">
         <div class="figure-label">Skyro</div>
@@ -1311,7 +1461,7 @@
         <img src="assets/benchmark-oadudova.png" alt="Obchodná akadémia Dudova 4: hlavička webu a úvodné karty" loading="lazy" decoding="async" />
       </div>
     </div>
-    <p><strong>Skyro</strong> stavia prvý kontakt na výraznej fialovej palete, maskotovi a jednej hlavnej výzve k prijímaciemu konaniu – pôsobí to moderne a zreteľne „tech“ orientovane. <strong>Obchodná akadémia Dudova 4</strong> je typickejší školský web: hneď viditeľná kontaktná lišta, logo a horizontálna navigácia, pod ňou tri vstupné karty s obsahom školy. Pre Lýceum z toho vyplýva: prijímačky a kontakt musia byť nájditeľné hneď, štruktúra prehľadná ako u klasického školského webu, no zároveň potrebujeme vlastný, zrozumiteľný vizuálny a obsahový tón – nie anonymnú šablónu, v ktorej by sa Lýceum stratilo.</p>
+    <p>Z porovnania týchto riešení pre nás vyplynula potreba spojiť prehľadnú informačnú architektúru s vlastným vizuálnym a obsahovým tónom, aby web Lýcea nepôsobil ako generická školská šablóna.</p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
