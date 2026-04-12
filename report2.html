@@ -686,6 +686,93 @@
       line-height: 1.25;
     }
 
+    /* MVP (do decembra), str. 1: moodboard – väčší obrázok, popis zarovnaný s rozmerovým rámom (22–188 mm, spodná hrana y≈275 mm) */
+    #mvp1.page {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 22mm;
+    }
+    #mvp1 .mvp1-moodboard-wrap {
+      margin-top: auto;
+      flex: 0 0 auto;
+      width: 100%;
+    }
+    #mvp1 .mvp1-moodboard-wrap .figure.figure--wide-short {
+      margin-top: 0.28rem;
+      margin-bottom: 0.05rem;
+      min-height: 0;
+      padding: 3mm 4mm 2mm;
+    }
+    #mvp1 .mvp1-moodboard-wrap .figure.figure--wide-short .figure-label {
+      margin-bottom: 0.18rem;
+    }
+    #mvp1 .mvp1-moodboard-wrap .figure.figure--wide-short img {
+      max-height: 90mm;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      margin-top: 0.12rem;
+    }
+    #mvp1 .mvp1-moodboard-wrap .figure-caption {
+      margin-top: 0.14rem;
+      margin-bottom: 0;
+      margin-left: 4mm;
+      margin-right: 4mm;
+      max-width: none;
+      width: auto;
+      box-sizing: border-box;
+    }
+
+    /* MVP (do decembra), str. 2: grafy hneď pod textom, väčšie SVG, spodný okraj strany 22 mm, šírka 22–188 mm */
+    #mvp1-strana2.page {
+      padding-bottom: 22mm;
+    }
+    #mvp1-strana2 h3:nth-of-type(2) + p {
+      margin-bottom: 0.18rem;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap {
+      margin-top: 0.1rem;
+      width: 100%;
+      padding: 0 4mm;
+      box-sizing: border-box;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure.figure--chart.figure--chart-compact {
+      margin: 0.18rem 0 0.1rem;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure.figure--chart.figure--chart-compact:first-of-type {
+      margin-top: 0;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure.figure--chart:first-of-type .chart-surface svg {
+      min-height: 58mm;
+      width: 100%;
+      height: auto;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure.figure--chart:last-of-type .chart-surface svg {
+      min-height: 52mm;
+      width: 100%;
+      height: auto;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure-caption {
+      margin-left: 0;
+      margin-right: 0;
+      max-width: none;
+      width: auto;
+      box-sizing: border-box;
+    }
+    /* Popis pod grafom 1: odstup od grafu aj od nasledujúceho grafu 2 */
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure-caption:first-of-type {
+      margin-top: 0.32rem;
+      margin-bottom: 0.55rem;
+    }
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure-caption + .figure.figure--chart.figure--chart-compact {
+      margin-top: 0.4rem;
+    }
+    /* Popis pod grafom 2 */
+    #mvp1-strana2 .mvp1-strana2-charts-wrap .figure-caption:last-of-type {
+      margin-top: 0.32rem;
+      margin-bottom: 0;
+    }
+
     .page--mvp-kpi .mvp-kpi-lead {
       margin: 0.25rem 0 0.45rem;
       max-width: 48rem;
@@ -2077,18 +2164,20 @@
       Pri tvorbe prvého MVP sme vychádzali z potreby najprv porozumieť tomu, ako školu vníma jej vlastná komunita. Cez dotazník sme získavali nielen číselné odpovede, ale aj slovné pomenovania toho, čo ľudia považujú na Lýceu za dôležité. Po spracovaní odpovedí sa začali opakovať tri výrazné línie: komunita a charakter, biznis a praktickosť, a inovatívnosť spolu s digitálnym zameraním. Tieto zistenia sa následne premietli do prvých moodboardov a vizuálnych experimentov, ktoré slúžili ako základ pre ďalšie smerovanie projektu.
     </p>
 
-    <div class="figure figure--wide-short">
-      <div class="figure-label">Procesná nástenka a prvé vizuálne smerovanie identity</div>
-      <img
-        src="assets/moodboard.png"
-        alt="Procesná nástenka a prvé vizuálne smerovanie identity na základe výskumu komunity školy"
-        loading="lazy"
-        decoding="async"
-      />
+    <div class="mvp1-moodboard-wrap">
+      <div class="figure figure--wide-short">
+        <div class="figure-label">Procesná nástenka a prvé vizuálne smerovanie identity</div>
+        <img
+          src="assets/moodboard.png"
+          alt="Procesná nástenka a prvé vizuálne smerovanie identity na základe výskumu komunity školy"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <p class="figure-caption">
+        Procesná nástenka a prvé vizuálne smerovanie identity vytvorené na základe výskumu a analýzy odpovedí komunity školy.
+      </p>
     </div>
-    <p class="figure-caption">
-      Procesná nástenka a prvé vizuálne smerovanie identity vytvorené na základe výskumu a analýzy odpovedí komunity školy.
-    </p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
@@ -2110,27 +2199,40 @@
       Dôležitou časťou prvého MVP bolo aj overenie, od koho sa nám podarilo získať spätnú väzbu a ako veľmi sa súčasná identita školy zhoduje s tým, ako ju komunita reálne vníma. Pri interpretácii výsledkov bolo podstatné sledovať nielen samotné odpovede, ale aj to, ktoré skupiny respondentov boli vo vzorke zastúpené najviac. Zároveň sa ukázalo, že súčasná vizuálna identita školy nie je vnímaná negatívne, ale ani ako úplne presné vyjadrenie toho, aká škola Lýceum v skutočnosti je. Táto medzera medzi vnútorným obrazom školy a jej vonkajšou komunikáciou potvrdila potrebu ďalšej práce na brandingu a webe.
     </p>
 
-    <div class="figure figure--chart figure--chart-compact">
-      <div class="figure-label">Zastúpenie respondentov podľa skupiny</div>
-      <div class="chart-surface" id="chart-mvp-respondenti"></div>
-    </div>
-    <script type="application/json" id="chart-data-mvp-respondenti">
+    <div class="mvp1-strana2-charts-wrap">
+      <div class="figure figure--chart figure--chart-compact">
+        <div class="figure-label">Zastúpenie respondentov podľa skupiny</div>
+        <div class="chart-surface" id="chart-mvp-respondenti"></div>
+      </div>
+      <script type="application/json" id="chart-data-mvp-respondenti">
 {"labels":["Študenti","Učitelia","Rodičia"],"values":[122,29,52],"yMax":130,"yTickStep":20}
-    </script>
-    <p class="figure-caption">
-      Graf 1: Zastúpenie respondentov podľa skupiny v dotazníkovom prieskume. Najpočetnejšiu skupinu tvorili študenti, menšie zastúpenie mali učitelia a rodičia. Spolu 203 respondentov.
-    </p>
+      </script>
+      <p class="figure-caption">
+        Graf 1: Zastúpenie respondentov podľa skupiny v dotazníkovom prieskume. Najpočetnejšiu skupinu tvorili študenti, menšie zastúpenie mali učitelia a rodičia. Spolu 203 respondentov.
+      </p>
 
-    <div class="figure figure--chart figure--chart-compact">
-      <div class="figure-label">Máš pocit, že súčasná vizuálna identita Lýcea vystihuje, akí naozaj sme?</div>
-      <div class="chart-surface" id="chart-mvp-likert-identity"></div>
+      <div class="figure figure--chart figure--chart-compact">
+        <div class="figure-label">Máš pocit, že súčasná vizuálna identita Lýcea vystihuje, akí naozaj sme?</div>
+        <div class="chart-surface" id="chart-mvp-likert-identity"></div>
+      </div>
+      <script type="application/json" id="chart-data-mvp-likert-identity">
+{"type":"likertDual","skipTakeaway":true,"charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
+      </script>
+      <p class="figure-caption">
+        Graf 2: Hodnotenie miery zhody medzi súčasnou vizuálnou identitou školy a tým, ako komunita vníma Lýceum v realite. Výsledky naznačili skôr strednú mieru zhody, čo potvrdilo potrebu ďalšej práce na identite a webovej komunikácii.
+      </p>
     </div>
-    <script type="application/json" id="chart-data-mvp-likert-identity">
-{"type":"likertDual","charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
-    </script>
-    <p class="figure-caption">
-      Graf 2: Hodnotenie miery zhody medzi súčasnou vizuálnou identitou školy a tým, ako komunita vníma Lýceum v realite. Výsledky naznačili skôr strednú mieru zhody, čo potvrdilo potrebu ďalšej práce na identite a webovej komunikácii.
-    </p>
+
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
+
+  <!-- 10 - MVP december - strana 3 z 3: náročnosti MVP, Vyhodnotenie KPI, záver -->
+  <section class="page page--tech-bg page--mvp-kpi" id="mvp1-strana3">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
 
     <h3>Čo bolo pri tvorbe MVP náročné</h3>
     <p>
@@ -2141,16 +2243,6 @@
     <p>
       Prvé MVP pomohlo premeniť všeobecný pocit, že súčasný web a identita školy nekomunikujú Lýceum dostatočne presne, na konkrétne zistenia a pomenované témy. Namiesto abstraktného tvrdenia, že „web neukazuje školu takú, aká je“, sme získali podklad, z ktorého bolo možné ďalej vychádzať pri návrhu nového vizuálneho smeru a neskôr aj samotného webu. MVP tak splnilo svoju úlohu ako prvý krok, ktorý prepojil vnímanie komunity s návrhovým procesom.
     </p>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
-  </section>
-
-  <!-- 10 - MVP december - strana 3 z 3: KPI Demo Day -->
-  <section class="page page--tech-bg page--mvp-kpi" id="mvp1-strana3">
-    <div class="cover-grain" aria-hidden="true"></div>
-    <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
 
     <h3>Vyhodnotenie KPI</h3>
     <p class="mvp-kpi-lead">
