@@ -34,6 +34,17 @@
 
     @page { size: A4; margin: 0; }
     * { box-sizing: border-box; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     html {
       font-size: 10.5pt;
       -webkit-print-color-adjust: exact;
@@ -51,15 +62,21 @@
       counter-increment: report-page;
     }
 
+    /* Presný formát A4 (210×297 mm); obsah čo nezmestí treba dať do ďalšej .page */
     .page {
       width: 210mm;
+      min-width: 210mm;
+      max-width: 210mm;
+      height: 297mm;
       min-height: 297mm;
+      max-height: 297mm;
       margin: 0 auto 12px;
       padding: 16mm 18mm 20mm;
       background: var(--brand-bg1);
       position: relative;
       page-break-after: always;
       overflow: hidden;
+      box-sizing: border-box;
       box-shadow: 0 4px 24px -8px rgba(86, 32, 130, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
     }
     /* jemný ľavý pás - len strany bez technického pozadia (aktuálne všetky A4 ho majú) */
@@ -95,7 +112,14 @@
     }
     @media print {
       body { background: #fff; }
-      .page { margin: 0; box-shadow: none; page-break-after: always; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        width: 210mm;
+        height: 297mm;
+        max-height: 297mm;
+      }
       .page::after {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -336,6 +360,15 @@
     .page--cover .cover-meta .cover-meta__names {
       font-weight: 700;
       font-size: 1.12em;
+    }
+    .page--cover .cover-meta .cover-meta__konz {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.4em;
+      font-weight: 500;
+      color: #3d3d42;
+      line-height: 1.35;
+      max-width: 38rem;
     }
 
     .page--toc {
@@ -766,6 +799,132 @@
       height: auto;
       display: block;
       margin-top: 0.35rem;
+    }
+    /* Veľké PNG na A4 – škálovanie v rámci strany (bez orezania textu) */
+    /* Návrh: hlavný obrázok + QR v jednom ráme (ľavý hlavný, pravý úzky stĺpec) */
+    .figure-split-navrh {
+      display: grid;
+      grid-template-columns: 1fr minmax(72px, 30mm);
+      gap: 10px;
+      align-items: start;
+      width: 100%;
+      margin-top: 0.35rem;
+    }
+    .figure-split-navrh__main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .figure-split-navrh__main img {
+      max-height: 152mm;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin-top: 0;
+    }
+    .figure-split-navrh__qr {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .figure-split-navrh__qr img {
+      max-width: 88px;
+      width: 88px;
+      height: auto;
+      margin: 0;
+      display: block;
+    }
+    @media print {
+      .figure-split-navrh {
+        gap: 8px;
+      }
+    }
+    @media (max-width: 520px) {
+      .figure-split-navrh {
+        grid-template-columns: 1fr;
+      }
+      .figure-split-navrh__qr {
+        max-width: 160px;
+        margin: 0 auto;
+      }
+    }
+    #navrh #fig6.figure--with-qr {
+      margin-top: 0.08rem;
+      padding-top: 4mm;
+      padding-bottom: 5mm;
+    }
+    #navrh #fig6 .figure-label {
+      margin-top: -0.5mm;
+      margin-bottom: 0.2rem;
+    }
+    /* Text pod obrázkom / blok Plán projektu – kompaktná typografia */
+    #navrh .navrh-follow,
+    #navrh-casovy-plan .navrh-follow {
+      margin-top: 0.3rem;
+      text-align: left;
+      width: 100%;
+      align-self: stretch;
+    }
+    #navrh-casovy-plan .navrh-follow {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+    #navrh .navrh-follow h3,
+    #navrh-casovy-plan .navrh-follow h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0.38rem 0 0.18rem;
+      color: var(--technical-ink);
+      letter-spacing: -0.02em;
+    }
+    #navrh .navrh-follow h3:first-of-type {
+      margin-top: 0.28rem;
+    }
+    #navrh-casovy-plan .navrh-follow h3 {
+      margin-top: 0;
+    }
+    #navrh .navrh-follow p,
+    #navrh-casovy-plan .navrh-follow p {
+      font-size: 9.5pt;
+      line-height: 1.46;
+      margin: 0 0 0.3rem;
+      color: var(--brand-fg1);
+    }
+    #navrh #fig6 .figure-split-navrh__main img {
+      max-height: 118mm;
+    }
+    #navrh #fig6.figure--wide-short {
+      min-height: 0;
+    }
+    #navrh > h2 {
+      margin-bottom: 0.52rem;
+    }
+    #navrh > h3 {
+      margin-top: 0.32rem;
+      margin-bottom: 0.3rem;
+    }
+    #navrh > p {
+      margin-bottom: 0.42rem;
+    }
+    #navrh-casovy-plan .figure {
+      min-height: 0;
+    }
+    #navrh-casovy-plan .figure img {
+      max-height: 228mm;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
     }
     .mvp2-landing-shot {
       max-width: 100%;
@@ -1299,16 +1458,37 @@
       margin-bottom: 0.95rem;
     }
 
+    /* Úvod: štyri odstavce na jednej strane A4 */
+    #uvod.page--intro h2 {
+      font-size: 1.52rem;
+      margin-bottom: 0.7rem;
+    }
+    #uvod.page--intro > p {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      margin-bottom: 0.4rem;
+    }
+    #uvod.page--intro > p:last-of-type {
+      margin-bottom: 0.3rem;
+    }
+
     /* Frekvencia návštevy webu – odsek o „zriedkavo / nikdy“ */
-    #analyza .analyza-frekvencia-lead {
-      margin-top: 1rem;
+    .page--analyza .analyza-frekvencia-lead {
+      margin-top: 0.35rem;
       margin-bottom: 0.75rem;
       line-height: 1.65;
     }
 
-    #analyza .analyza-frekvencia-chart {
+    .page--analyza .analyza-frekvencia-chart {
       margin-top: 0.25rem;
       margin-bottom: 0.3rem;
+    }
+    /* Dva grafy na jednej strane analýzy – kompaktnejšie medzery */
+    #analyza #fig2.figure--chart {
+      margin-bottom: 0.18rem;
+    }
+    #analyza .analyza-frekvencia-lead {
+      margin-top: 0.5rem;
     }
 
     /* Pokračovanie analýzy str. 5 – otvorené odpovede: začiatok nižšie pod horným okrajom */
@@ -1422,7 +1602,7 @@
       </h1>
       <p class="cover-meta">
         <span class="cover-meta__names">Matej Hrica, Hanka Fialová</span><br />
-        SOŠ Lýceum C. S. Lewisa
+        SOŠ Lýceum C. S. Lewisa<br />
         <span class="cover-meta__konz">Konzultanti: Calder (vizuál a identita), PS:Digital (odborná stáž)</span>
       </p>
     </div>
@@ -1441,22 +1621,19 @@
     </footer>
   </section>
 
-  <!-- 2 - Úvod; rovnaké pozadie ako titulná -->
+  <!-- 2 - Úvod – celý text na jednej strane (po titulke) -->
   <section class="page page--tech-bg page--intro" id="uvod">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Úvod</h2>
 
-    <p>Mnohé školy sú v realite kvalitnejšie, než ako pôsobia navonok, a <strong>Lýceum</strong> nie je výnimkou. Súčasný web nedokáže dostatočne komunikovať to, čo školu reálne definuje – <strong>prax, projekty a silnú komunitu</strong> – a preto oslabuje prvý kontakt uchádzača a rodiča so školou. Naším riešením je <strong>redizajn webu</strong>, ktorý stojí na <strong>kvantitatívnom prieskume</strong> medzi študentmi, učiteľmi a rodičmi a na <strong>kvalitatívnom spracovaní</strong> týchto zistení do novej obsahovej a vizuálnej stratégie. Výsledkom je moderný, prehľadný a udržateľný web, ktorý lepšie reprezentuje <strong>identitu školy</strong>, zlepšuje orientáciu používateľa a zároveň umožňuje škole samostatnú správu obsahu cez <strong>CMS</strong>.</p>
+    <p><strong>Mnohé školy sú kvalitnejšie, než ako pôsobia navonok, a Lýceum nie je výnimkou.</strong> Súčasný web nedokáže dostatočne komunikovať <strong>prax, projekty a silnú komunitu</strong>, a preto oslabuje prvý kontakt uchádzača a rodiča so školou. Naším riešením je <strong>redizajn webu</strong>, ktorý vychádza z <strong>kvantitatívneho prieskumu</strong> medzi študentmi, učiteľmi a rodičmi a z <strong>kvalitatívneho spracovania zistení</strong> do novej obsahovej a vizuálnej stratégie. Výsledkom je <strong>moderný, prehľadný a udržateľný web</strong> so samostatnou správou obsahu cez CMS.</p>
 
-    <p>Túto tému sme si vybrali preto, že reaguje na <strong>reálnu potrebu školy</strong> a zároveň má konkrétny <strong>praktický výstup</strong>. Chceli sme pracovať na niečom, čo nebude len teoretické, ale bude sa dať používať aj po odovzdaní. <strong>Redizajn webu</strong> nám preto dával zmysel ako téma, v ktorej sa prepája <strong>výskum, návrh a finálne spracovanie</strong> do jedného funkčného celku.</p>
+    <p>Túto tému sme si vybrali preto, že reaguje na <strong>reálnu potrebu školy</strong>. Chceli sme pracovať na projekte, ktorý nebude len teoretický, ale bude sa dať používať aj po odovzdaní. Redizajn webu nám preto dával zmysel ako téma, v ktorej sa prepája <strong>výskum, návrh a finálne spracovanie</strong> do jedného funkčného celku.</p>
 
-    <p>V prvom polroku sme spolupracovali najmä s <strong>Calderom</strong>, ktorý nám pomáhal pri tvorbe vizuálnej identity a dával spätnú väzbu k smerovaniu vizuálu. V druhom polroku sa spolupráca posunula viac k webu, kde sme mali podporu od <strong>PS:Digital</strong> a získavali odborný pohľad na digitálne riešenie z praxe. Externí partneri nám tak pomáhali formou <strong>konzultácií a spätnej väzby</strong>, no samotný výskum, návrh, spracovanie výstupov aj odovzdanie sme realizovali my.</p>
+    <p>V prvom polroku sme spolupracovali najmä s <strong>Calderom</strong>, ktorý nám pomáhal pri tvorbe vizuálnej identity a smerovaní vizuálu. V druhom polroku sa spolupráca posunula viac k webu, kde sme mali podporu od <strong>PS:Digital</strong> a získavali odborný pohľad z praxe. Externí partneri nám pomáhali formou <strong>konzultácií a spätnej väzby</strong>, no samotný výskum, návrh aj odovzdanie projektu sme realizovali my.</p>
 
-    <p>V prvej polovici práce sme obaja vo veľkej miere robili podobné typy úloh – pripravovali sme prieskumy, zbierali podklady, podieľali sa na smerovaní vizuálnej identity a nastavovaní základného konceptu. V druhej polovici sa naše zodpovednosti rozdelili jasnejšie podľa charakteru práce. <strong>Matej Hrica</strong> mal na starosti <strong>technickú časť</strong>, najmä architektúru webu, <strong>CMS</strong> a implementáciu riešenia. <strong>Hanka Fialová</strong> mala na starosti <strong>obsahovú a vizuálnu časť</strong>, teda copywriting, návrh obsahu, vizuál stránok a komponentov, mockupy a celkovú koordináciu tejto línie. Spoločnými výstupmi zostali <strong>výskum, analýza dát</strong>, podklady pre vedenie školy a ďalšie úpravy podľa spätnej väzby.</p>
+    <p>V prvej polovici práce sme sa obaja venovali podobným úlohám – pripravovali sme prieskumy, zbierali podklady a podieľali sa na smerovaní projektu. V druhej polovici sa naše zodpovednosti rozdelili jasnejšie. <strong>Matej Hrica</strong> mal na starosti <strong>technickú časť</strong> – architektúru webu, CMS a implementáciu. <strong>Hanka Fialová</strong> mala na starosti <strong>obsahovú a vizuálnu časť</strong> – copywriting, návrh obsahu, vizuál stránok, komponenty a mockupy. Spoločnými výstupmi zostali <strong>výskum, analýza dát, podklady pre vedenie školy a úpravy podľa spätnej väzby</strong>.</p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
@@ -1465,32 +1642,26 @@
   <section class="page page--tech-bg page--toc" id="toc-page">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2 id="toc">Table of contents</h2>
     <nav class="toc" aria-label="Table of contents">
       <ol>
         <li><a href="#uvod">Úvod</a><span class="toc-page">s. 2</span></li>
         <li><a href="#analyza">Analýza problému</a><span class="toc-page">s. 4–5</span></li>
-        <li><a href="#navrh">Návrh riešenia</a><span class="toc-page">s. 6–7</span></li>
-        <li><a href="#mvp1">MVP (do decembra)</a><span class="toc-page">s. 8–10</span></li>
-        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a><span class="toc-page">s. 11–13</span></li>
-        <li><a href="#vysledky">Výsledky projektu</a><span class="toc-page">s. 14–16</span></li>
-        <li><a href="#zaver">Záver</a><span class="toc-page">s. 17</span></li>
-        <li><a href="#zdroje">Zdroje</a><span class="toc-page">s. 18</span></li>
+        <li><a href="#navrh">Návrh riešenia</a><span class="toc-page">s. 6–8</span></li>
+        <li><a href="#mvp1">MVP (do decembra)</a><span class="toc-page">s. 9–12</span></li>
+        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a><span class="toc-page">s. 13–16</span></li>
+        <li><a href="#vysledky">Výsledky projektu</a><span class="toc-page">s. 17–19</span></li>
+        <li><a href="#zaver">Záver</a><span class="toc-page">s. 20</span></li>
+        <li><a href="#zdroje">Zdroje</a><span class="toc-page">s. 21</span></li>
       </ol>
     </nav>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 4 - Analýza problému (1,5 strany) - začiatok -->
-  <section class="page page--tech-bg" id="analyza">
+  <!-- 4 - Analýza problému – graf identita -->
+  <section class="page page--tech-bg page--analyza" id="analyza">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Analýza problému</h2>
 
     <p>Lýceum je vo vnútri vnímané ako praktická, projektovo orientovaná škola so silnou komunitou. Tento obraz sa však doteraz nepremietal dostatočne jasne do jej vonkajšej komunikácie, najmä do webu. Web ako jeden z hlavných kontaktných bodov nekomunikoval zrozumiteľne to, čo školu reálne definuje, a neponúkal dostatočne presvedčivý prvý dojem pre uchádzača alebo rodiča. Našou úlohou preto bolo najskôr pomenovať, ako školu vníma jej vlastná komunita, a následne tieto zistenia premeniť na podklad pre nový web a vizuálnu komunikáciu.</p>
@@ -1525,9 +1696,6 @@
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <p class="analyza-otvorene-lead">V otvorených odpovediach sa opakovali najmä pojmy ako prax, podnikanie, digitalizácia, tímová práca, komunita, bezpečné prostredie a kreativita. Z toho vyplynulo, že škola je vnímaná zároveň ako prakticky a technologicky orientovaná, ale aj ako podporné a komunitné prostredie.</p>
 
     <h3>Existujúce riešenia</h3>
@@ -1548,63 +1716,77 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 6 - Návrh riešenia (2–3 strany) - strana 1 -->
+  <!-- 7 - Návrh riešenia – úvod a hlavný vizuál -->
   <section class="page page--tech-bg" id="navrh">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Návrh riešenia</h2>
 
     <h3>Predstavenie riešenia</h3>
-    <p>Dotazník, otvorené odpovede aj benchmark sme preniesli do jedného celku: <strong>nový web Lýcea</strong>. Texty vychádzajú z toho, čo o škole povedali respondenti; vizuál (mockupy, typografia, farby a komponenty) drží jednu líniu a má byť zrozumiteľný hneď na prvej obrazovke. Obsah vie škola meniť sama v <strong>CMS</strong> – pri bežných úpravách nepotrebuje programátora. Pod to idú <strong>Next.js</strong> ako frontend, <strong>Sanity</strong> ako headless CMS, kód na <strong>GitHub</strong>e a nasadenie na <strong>Netlify</strong> (zatiaľ <code>*.netlify.app</code>, po dokončení vlastná doména).</p>
+    <p>Na základe dotazníka, otvorených odpovedí a analýzy existujúcich riešení sme navrhli nový web Lýcea. Jeho cieľom je zrozumiteľne komunikovať charakter školy, uľahčiť orientáciu v dôležitých informáciách a vytvoriť presvedčivejší prvý kontakt pre uchádzača aj rodiča. Návrh prepája obsah, vizuálnu identitu a technické riešenie do jedného celku.</p>
+    <p>Texty a štruktúra webu vychádzajú zo zistení o tom, ako školu vníma jej komunita. Vizuál stránok, typografia, farby a komponenty držia jednotnú líniu a sú navrhnuté tak, aby bol web čitateľný už na prvej obrazovke. Zároveň sme riešenie postavili tak, aby si škola vedela obsah upravovať sama bez potreby programátora. Web je postavený na frontende v Next.js a headless CMS Sanity, pričom kód je uložený na GitHube a nasadenie prebieha cez Netlify.</p>
 
-    <div class="figure figure--tall figure--wireframe-qr" id="fig6">
-      <div class="figure-wireframe-row">
-        <div class="figure-wireframe-main">
+    <div class="figure figure--wide-short figure--visual-block figure--with-qr" id="fig6">
+      <div class="figure-label">Nový web Lýcea</div>
+      <div class="figure-split-navrh">
+        <div class="figure-split-navrh__main">
           <img
             src="assets/riesenie.png"
-            alt="Návrh webu Lýcea: koláž sekcií (hero, piliere, referencie, kvíz, porovnanie týždňa)"
+            alt="Nový web Lýcea – návrh hlavných sekcií a obrazoviek"
             loading="lazy"
             decoding="async"
           />
         </div>
-        <div class="figure-wireframe-qr">
-          <img src="assets/qr-prototype.svg" alt="QR kód na náhľad prototypu vo Figme alebo na stagingu" loading="lazy" decoding="async" />
+        <div class="figure-split-navrh__qr">
+          <img
+            src="assets/qr-prototype.svg"
+            alt="QR kód na náhľad prototypu vo Figme alebo na stagingu"
+            loading="lazy"
+            decoding="async"
+            width="88"
+            height="88"
+          />
         </div>
       </div>
     </div>
-    <p>Wireframe zobrazuje hierarchiu informácií a to, kde používateľ nájde štúdium, prijímačky a kontakt. Táto logika sa priamo prenáša do štruktúry webu a schém v CMS.</p>
 
-    <h3>Projektový plán a komunikácia smerom von</h3>
-    <p>Po spustení webu bude škola musieť ľudí naň aktívne smerovať (nástenky, rodičovské združenia, hodiny). Ide o súčasť širšej komunikačnej stratégie, nie len o samotný web.</p>
+    <div class="navrh-follow">
+      <p>Koláž obrazoviek predstavuje návrh nového webu Lýcea a ukazuje, ako sa zistenia z výskumu premietli do konkrétneho obsahu a vizuálu. Zámerom bolo vytvoriť web, ktorý na jednej strane sprostredkuje praktické informácie, a na druhej strane čitateľne komunikuje atmosféru, hodnoty a odlišnosť školy.</p>
 
-    <h3>Riešenie z pohľadu používateľa alebo klienta</h3>
-    <p>Študent hľadá predovšetkým atmosféru a projekty, ktoré podporujú autentické fotky a texty. Rodič potrebuje prehľadne podmienky, termíny, poplatky a kontakt. Uchádzač očakáva jasné odlíšenie školy a to, čo sa naučí.</p>
+      <h3>Riešenie z pohľadu používateľa</h3>
+      <p>Pri návrhu sme sa nesnažili ukázať len „peknú školu“, ale dať rôznym ľuďom rýchlo to, čo na webe naozaj potrebujú. Uchádzač má hneď pochopiť, čím je Lýceum iné, rodič sa má bez hľadania dostať k prijímačkám, podmienkam a kontaktu a študent má vo webe spoznať atmosféru školy, projekty aj reálny život na Lýceu. Preto sme návrh postavili tak, aby spájal jasnú orientáciu v informáciách s obsahom, ktorý ukazuje praktický aj komunitný charakter školy.</p>
+    </div>
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
 
+  <!-- 8 - Časový plán (samostatná strana) -->
+  <section class="page page--tech-bg" id="navrh-casovy-plan">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <h2 class="visually-hidden">Výrez časového plánu projektu</h2>
+    <div class="navrh-follow">
+      <h3>Plán projektu</h3>
+      <p>Projekt sme rozdelili na dve hlavné fázy. V prvej fáze sme sa zamerali na výskum, zber dát a smerovanie vizuálnej identity. V druhej fáze sme tieto výstupy preniesli do návrhu webu, obsahu, mockupov a technickej implementácie. Súčasťou riešenia je aj odovzdávací dokument, ktorý škole slúži ako step-by-step návod na implementáciu a správu webu. Obsahuje postup na nasadenie webu na doménu, správu CMS a ďalšie praktické kroky potrebné na to, aby škola vedela riešenie samostatne používať a rozvíjať aj po odovzdaní projektu.</p>
+    </div>
     <div class="figure" id="fig7">
-      <div class="figure-label">Časový plán</div>
+      <div class="figure-label">Výrez časového plánu projektu</div>
       <img
         src="assets/casovy-plan.png"
-        alt="Časový plán projektu – časová os a milníky"
+        alt="Výrez časového plánu projektu"
         loading="lazy"
         decoding="async"
       />
     </div>
-    <p>Časová os delí projekt približne na polovicu: v prvej ide o dáta a identitu, v druhej o web, obsah a implementáciu.</p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 7 - Návrh - KPI december + marec -->
+  <!-- 10 - Návrh - KPI december + marec -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
-    <h3>Tabuľka KPI - december a marec</h3>
-    <p style="font-size:9.5pt;margin-bottom:0.35rem">Údaje musia byť <strong>identické</strong> s dokumentom <em>Updated Project Proposal</em> v Google Classroom.</p>
+    <h3>KPI v decembri a marci</h3>
+    <p style="font-size: 9.5pt; margin-bottom: 0.35rem">Nasledujúca tabuľka uvádza plánované výstupy a míľniky projektu v decembri a marci. Údaje musia byť zhodné s dokumentom <em>Updated Project Proposal</em>.</p>
+    <div class="figure-label" style="margin: 0.5rem 0 0.35rem">Tabuľka KPI podľa Updated Project Proposal</div>
     <table>
       <thead>
         <tr>
@@ -1662,13 +1844,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 8 - MVP december - strana 1 z 3 -->
+  <!-- 10 - MVP december – úvod, moodboard, texty -->
   <section class="page page--tech-bg" id="mvp1">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>MVP (do decembra)</h2>
 
     <h3>Predstavenie prvého MVP</h3>
@@ -1818,13 +1997,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 11 - Druhá iterácia MVP - strana 1 z 3 -->
+  <!-- 14 - Druhá iterácia MVP – text a prvý screenshot -->
   <section class="page page--tech-bg" id="mvp2">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Druhá iterácia MVP (do marca)</h2>
 
     <h3>Lessons learned z prvého MVP</h3>
@@ -1840,6 +2016,14 @@
       loading="lazy"
       decoding="async"
     />
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
+
+  <!-- 15 - Druhá iterácia MVP – druhý screenshot a záver sekcie -->
+  <section class="page page--tech-bg" id="mvp2-pokracovanie">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <h2 class="visually-hidden">Druhá iterácia MVP (pokračovanie)</h2>
     <img
       class="mvp2-landing-shot"
       src="assets/lyceum-web-obsah-dokument.png"
@@ -1851,13 +2035,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 12 - Druhá iterácia - strana 2: user testing -->
+  <!-- 16 - Druhá iterácia - user testing (graf) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h3>Výsledky user testingu a feedbacku</h3>
     <div class="figure figure--chart figure--bubble" id="fig-bubble-old-web">
       <div class="figure-label">Najväčšie problémy starého webu</div>
@@ -1880,13 +2061,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 13 - Druhá iterácia - strana 3: KPI marec -->
+  <!-- 17 - Druhá iterácia - KPI marec -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h3>Vyhodnotenie KPI - marec</h3>
     <p style="font-size:9.5pt">Tabuľka <strong>identická</strong> s UPP a s prezentáciou. Položky závislé od školy (doména, dátum launchu) = <strong>next steps</strong>, nie „nesplnené“ bez vysvetlenia.</p>
     <div class="figure figure--tall">
@@ -1895,13 +2073,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 14 - Výsledky projektu - strana 1 z 3 (KPI marec) -->
+  <!-- 18 - Výsledky projektu - strana 1 z 3 (KPI marec) -->
   <section class="page page--tech-bg" id="vysledky">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Výsledky projektu</h2>
 
     <h3>Vyhodnotenie KPI v marci (rovnako ako v sekcii MVP december)</h3>
@@ -1915,13 +2090,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 15 - Výsledky projektu - strana 2 z 3 (lessons learned celkové) -->
+  <!-- 19 - Výsledky projektu - strana 2 z 3 (lessons learned celkové) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Výsledky projektu <span style="font-weight:400;color:#7a7770;font-size:10pt">(pokračovanie)</span></h2>
 
     <h3>Lessons learned - celkové</h3>
@@ -1929,13 +2101,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 16 - Výsledky projektu - strana 3 z 3 (vizuál / diagram / zhrnutie) -->
+  <!-- 20 - Výsledky projektu - strana 3 z 3 (vizuál / diagram / zhrnutie) -->
   <section class="page page--tech-bg">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Výsledky projektu <span style="font-weight:400;color:#7a7770;font-size:10pt">(pokračovanie)</span></h2>
     <h3>Voliteľný vizuál k výsledku projektu</h3>
     <p style="font-size:9.5pt">Miesto na diagram architektúry, screenshot finálneho stagingu alebo prehľad odovzdávaných súborov - podľa toho, čo chcete vizuálne zdôrazniť pri hodnotení.</p>
@@ -1946,13 +2115,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 16 - Záver (0,5 strany) -->
+  <!-- 21 - Záver -->
   <section class="page page--tech-bg" id="zaver">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Záver</h2>
 
     <p>Report spája technickú a obsahovú stránku s reálnou potrebou školy: cieľom je web, ktorý pri prvom kontakte verne reprezentuje Lýceum. Analýza na vzorke 203 respondentov potvrdila medzeru medzi vnútorným a vonkajším obrazom a slabé využívanie súčasného webu; stanovili sme piliere obsahu. Návrh riešenia stojí na stacku Next.js, Sanity a Netlify a na jasnej architektúre; čísla KPI sledujeme v súlade s dokumentom Updated Project Proposal.</p>
@@ -1964,13 +2130,10 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 17 - Zdroje -->
+  <!-- 22 - Zdroje -->
   <section class="page page--tech-bg" id="zdroje">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
     <h2>Zdroje</h2>
     <p style="font-size:9.5pt">V Google Docs použite poznámky pod čiarou; čísla generuje dokument.</p>
     <div class="footnotes">
