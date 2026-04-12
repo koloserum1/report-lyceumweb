@@ -282,7 +282,6 @@
     if (cfg.title) root.appendChild(el("p", "lv-chart__t lv-chart__t--q", cfg.title));
 
     var two = el("div", "lv-chart__two");
-    var likertTakeawayPanels = [];
 
     for (var p = 0; p < charts.length; p++) {
       var block = charts[p];
@@ -300,18 +299,6 @@
       }
       var scaleMax = block.yMax && block.yMax >= maxVal ? block.yMax : maxVal;
       if (scaleMax <= 0) scaleMax = 1;
-      var highlightMax = maxVal > minVal;
-
-      var maxLabelParts = [];
-      for (var mj = 0; mj < nn; mj++) {
-        if (highlightMax && values[mj] === maxVal) maxLabelParts.push(String(labels[mj]));
-      }
-      likertTakeawayPanels.push({
-        title: String(block.panelTitle || "").trim(),
-        highlightMax: highlightMax,
-        maxLabel: maxLabelParts.join(", "),
-        maxVal: maxVal
-      });
 
       var rows = el("div", "lv-chart__bars");
       for (var r = 0; r < nn; r++) {
@@ -332,30 +319,17 @@
 
     root.appendChild(two);
 
-    var hasLikertTakeaway = false;
-    for (var ti = 0; ti < likertTakeawayPanels.length; ti++) {
-      if (likertTakeawayPanels[ti].highlightMax) hasLikertTakeaway = true;
-    }
-    if (hasLikertTakeaway && !cfg.skipTakeaway) {
+    if (!cfg.skipTakeaway) {
       var takeP = el("p", "lv-chart__pie-takeaway lv-chart__takeaway--likert");
       var takeMark = el("span", "lv-chart__pie-takeaway-mark");
       takeMark.setAttribute("aria-hidden", "true");
       takeMark.style.backgroundColor = PIE_MAX;
       takeP.appendChild(takeMark);
-      takeP.appendChild(document.createTextNode(" Najviac odpovedí: "));
-      var firstT = true;
-      for (var tk = 0; tk < likertTakeawayPanels.length; tk++) {
-        var pan = likertTakeawayPanels[tk];
-        if (!pan.highlightMax) continue;
-        if (!firstT) takeP.appendChild(document.createTextNode(" · "));
-        firstT = false;
-        var st = document.createElement("strong");
-        st.textContent = pan.title || "Panel";
-        takeP.appendChild(st);
-        takeP.appendChild(
-          document.createTextNode(" bod " + pan.maxLabel + " (" + pan.maxVal + ")")
-        );
-      }
+      takeP.appendChild(
+        document.createTextNode(
+          " Škála 1–5: 1 = najmenej súhlasu, 5 = najviac súhlasu."
+        )
+      );
       root.appendChild(takeP);
     }
 

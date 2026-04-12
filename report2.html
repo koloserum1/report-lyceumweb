@@ -46,7 +46,7 @@
       border: 0;
     }
     html {
-      font-size: 10.5pt;
+      font-size: 11pt;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -142,11 +142,12 @@
       container-name: cover;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       align-items: stretch;
-      text-align: left;
-      padding: 12mm 12mm 16mm;
-      padding-bottom: 18mm;
+      text-align: center;
+      /* rovnaké ľavé/pravé okraje ako .page → presný stred A4 */
+      padding: 14mm 18mm 18mm;
+      box-sizing: border-box;
     }
     /* Filmový šum */
     .cover-grain {
@@ -262,36 +263,38 @@
       right: 24mm;
       top: 26mm;
     }
-    .page--cover .cover-inner {
+    .page--cover .cover-stack {
       position: relative;
       z-index: 5;
       width: 100%;
       max-width: 100%;
-      margin: 0 auto;
-      padding: 9mm 4mm 0;
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       flex-shrink: 0;
-      /* Klik cez „prázdne“ okolo titulku ide na mriežku; text ostáva klikateľný */
       pointer-events: none;
     }
-    .page--cover .cover-inner .cover-title,
-    .page--cover .cover-inner .cover-meta {
+    .page--cover .cover-stack .cover-report-type,
+    .page--cover .cover-stack .cover-title,
+    .page--cover .cover-stack .cover-meta {
       pointer-events: auto;
     }
     /* Snímka webu - vycentrovaná; bez tieňa/okraja, aby PNG s alfa sedel na mriežku */
     .page--cover .cover-screenshot {
-      flex: 1 1 auto;
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       min-height: 0;
-      padding: 4mm 6mm 14mm;
+      padding: 1mm 0 5mm;
       position: relative;
       z-index: 5;
       background: transparent;
-      /* Klik prejde na bunky mriežky pod obrázkom */
       pointer-events: none;
     }
     .page--cover .cover-screenshot img {
@@ -307,66 +310,101 @@
       border-radius: 0;
       pointer-events: none;
     }
-    .page--cover .cover-title {
-      text-align: left;
-      font-family: var(--font-sans);
-      font-weight: 900;
-      /* Horný ľavý titulok - výrazne väčší, stále v rámci šírky A4 */
-      font-size: clamp(3.75rem, 13vmin, min(11.25rem, 16cqi));
-      line-height: 0.92;
-      letter-spacing: -0.042em;
-      text-transform: none;
-      color: #141414;
-      margin: 0 0 1.75rem;
+    /* Typ dokumentu – jeden riadok (MATURITNÝ REPORT), veľké písmo; posun nižšie na stránke */
+    .page--cover .cover-report-type {
+      position: relative;
+      left: -4.5mm;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 8.5vmin, min(4.85rem, 13.5cqi));
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--technical-ink);
+      margin: 10mm 0 0.85rem;
       max-width: 100%;
-      overflow-wrap: break-word;
-      hyphens: manual;
+      width: 100%;
+      white-space: nowrap;
+    }
+    @supports not (font-size: 1cqi) {
+      .page--cover .cover-report-type {
+        font-size: clamp(2.35rem, 8.5vmin, 4.85rem);
+      }
+    }
+    @media print {
+      .page--cover .cover-report-type {
+        font-size: min(32mm, 14.5cqw);
+        line-height: 1.05;
+      }
+    }
+    @media print {
+      @supports not (font-size: 1cqw) {
+        .page--cover .cover-report-type {
+          font-size: 30mm;
+        }
+      }
+    }
+    /* Názov témy – nad obrázkom, jeden riadok */
+    .page--cover .cover-title {
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 5.2vmin, min(2.85rem, 9.5cqi));
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      text-transform: none;
+      color: var(--technical-ink);
+      margin: 0 0 0.65rem;
+      max-width: 100%;
+      width: 100%;
+      white-space: nowrap;
     }
     @supports not (font-size: 1cqi) {
       .page--cover .cover-title {
-        font-size: clamp(3.75rem, 13vmin, 10.5rem);
+        font-size: clamp(1.65rem, 5.2vmin, 2.85rem);
       }
     }
     @media print {
       .page--cover .cover-title {
-        font-size: min(31mm, 14cqw);
-        line-height: 0.88;
+        font-size: min(17mm, 9.5cqw);
+        line-height: 1.08;
       }
     }
     @media print {
       @supports not (font-size: 1cqw) {
         .page--cover .cover-title {
-          font-size: 28mm;
+          font-size: 15mm;
         }
       }
     }
-    .page--cover .cover-title__line {
-      display: block;
-    }
-    .page--cover .cover-title__line + .cover-title__line {
-      margin-top: 0.035em;
+    /* Jemný posun doľava (optické centrovanie) */
+    .page--cover .cover-title {
+      position: relative;
+      left: -2.5mm;
     }
     .page--cover .cover-meta {
       font-family: var(--font-sans);
-      font-size: clamp(1.45rem, 4.2vw, 2.05rem);
-      font-weight: 500;
+      font-size: 11pt;
+      font-weight: 400;
       font-style: normal;
-      color: #2a2a2c;
-      line-height: 1.45;
-      margin: 0;
+      color: var(--brand-fg1);
+      line-height: 1.55;
+      margin: 0.35rem 0 0;
       max-width: 100%;
-      text-align: left;
+      width: 100%;
+      text-align: center;
     }
     .page--cover .cover-meta .cover-meta__names {
-      font-weight: 700;
-      font-size: 1.12em;
+      font-weight: 600;
+      font-size: 1em;
     }
     .page--cover .cover-meta .cover-meta__konz {
       display: block;
       margin-top: 0.2rem;
-      font-size: 0.4em;
+      font-size: 9.5pt;
       font-weight: 500;
-      color: #3d3d42;
+      color: var(--brand-fg3);
       line-height: 1.35;
       max-width: 38rem;
     }
@@ -375,6 +413,8 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      align-items: center;
+      text-align: center;
       padding-top: 22mm;
     }
     .page--toc h2 {
@@ -484,7 +524,7 @@
 
     h2 {
       font-family: var(--font-heading);
-      font-size: 1.45rem;
+      font-size: 2rem;
       font-weight: 800;
       margin: 0.25rem 0 0.75rem;
       color: var(--technical-ink);
@@ -501,7 +541,7 @@
     }
     h3 {
       font-family: var(--font-heading);
-      font-size: 1.07rem;
+      font-size: 14pt;
       font-weight: 700;
       margin: 0.85rem 0 0.45rem;
       color: var(--technical-ink);
@@ -623,7 +663,7 @@
         0 0.5px 0 rgba(0, 0, 0, 0.03);
     }
     .figure.figure--chart .figure-label {
-      font-size: 10.75pt;
+      font-size: 14pt;
       font-weight: 700;
       line-height: 1.28;
       margin-bottom: 0.22rem;
@@ -1548,6 +1588,8 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      align-items: center;
+      text-align: center;
       padding-top: 22mm;
     }
 
@@ -1557,6 +1599,8 @@
 
     .page--toc nav.toc {
       margin-top: 2.25rem;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .page--toc .toc {
@@ -1747,28 +1791,22 @@
   <section class="page page--tech-bg page--cover">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
-    <div class="cover-deco" aria-hidden="true">
-      <span class="cover-sq cover-sq--tr"></span>
-    </div>
-    <div class="cover-inner">
-      <h1 class="cover-title">
-        <span class="cover-title__line">Redizajn</span>
-        <span class="cover-title__line">webstránky</span>
-        <span class="cover-title__line">Lýcea</span>
-      </h1>
+    <div class="cover-stack">
+      <p class="cover-report-type">Maturitný report</p>
+      <h1 class="cover-title">Redizajn webstránky Lýcea</h1>
+      <div class="cover-screenshot">
+        <img
+          src="assets/mac2.png"
+          alt="Snímka obrazovky - úvodná stránka webu Lýcea C. S. Lewisa"
+          width="2850"
+          height="1654"
+        />
+      </div>
       <p class="cover-meta">
         <span class="cover-meta__names">Matej Hrica, Hanka Fialová</span><br />
         SOŠ Lýceum C. S. Lewisa<br />
         <span class="cover-meta__konz">Konzultanti: Calder (vizuál a identita), PS:Digital (odborná stáž)</span>
       </p>
-    </div>
-    <div class="cover-screenshot">
-      <img
-        src="assets/mac2.png"
-        alt="Snímka obrazovky - úvodná stránka webu Lýcea C. S. Lewisa"
-        width="2850"
-        height="1654"
-      />
     </div>
     <footer class="page-footer">
       <span>SOŠ Lýceum C. S. Lewisa</span>
@@ -2070,7 +2108,7 @@
       <div class="chart-surface" id="chart-mvp-likert-identity"></div>
     </div>
     <script type="application/json" id="chart-data-mvp-likert-identity">
-{"type":"likertDual","skipTakeaway":true,"charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
+{"type":"likertDual","charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
     </script>
     <p class="figure-caption">
       Graf 2: Hodnotenie miery zhody medzi súčasnou vizuálnou identitou školy a tým, ako komunita vníma Lýceum v realite. Výsledky naznačili skôr strednú mieru zhody, čo potvrdilo potrebu ďalšej práce na identite a webovej komunikácii.
