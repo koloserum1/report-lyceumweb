@@ -990,6 +990,12 @@
       display: block;
       vertical-align: top;
     }
+    /* Výsledky – dvojica obrázkov na jednej strane A4 */
+    #vysledky .vysledky-viz-pair.figure--pair .cell.cell--benchmark img {
+      max-height: 58mm;
+      object-fit: contain;
+      object-position: top center;
+    }
     .figure-label {
       font-family: var(--font-heading);
       font-weight: 700;
@@ -2668,11 +2674,26 @@
       Výstupom nie je iba samotný web, ale aj širší odovzdávací balík. Ten zahŕňa špecifikáciu webu, obsahový dokument, vizuálne návrhy hlavných obrazoviek, staging webu, technický základ riešenia a dokument Next steps, ktorý popisuje ďalší postup pri doméne, hostingu, prístupoch, publikovaní obsahu a základnej prevádzke. Projekt tak škole odovzdáva nielen návrh, ale aj rámec pre jeho zavedenie do praxe.
     </p>
 
-    <div class="figure figure--tall">
-      <div class="figure-label">Vizuál 2 – Finálny staging / screenshot nového webu</div>
-    </div>
-    <div class="figure figure--tall">
-      <div class="figure-label">Vizuál 3 – Vizualizácia špecifikácie webu alebo odovzdávacieho balíka</div>
+    <div class="figure-label figure-label--benchmark-heading">Vizuál 2 a 3 – web a CMS</div>
+    <div class="figure figure--pair figure--benchmark vysledky-viz-pair">
+      <div class="cell cell--benchmark">
+        <div class="figure-label">Finálny staging / screenshot nového webu</div>
+        <img
+          src="assets/mac2.png"
+          alt="Snímka obrazovky – úvodná stránka webu Lýcea C. S. Lewisa (rovnaký výrez ako na obálke reportu)"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="cell cell--benchmark">
+        <div class="figure-label">Vizualizácia špecifikácie webu alebo odovzdávacieho balíka</div>
+        <img
+          src="assets/Screenshot 2026-04-12 at 18.56.38.png"
+          alt="Sanity CMS – rozhranie pre správu obsahu webu"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
