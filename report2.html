@@ -836,23 +836,74 @@
       max-width: 48rem;
       color: var(--brand-fg1);
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col,
-    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col {
       table-layout: fixed;
       font-size: 7.45pt;
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col thead th,
-    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col thead th {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col thead th {
       font-size: 7.05pt;
       padding: 0.32rem 0.26rem;
       vertical-align: bottom;
       line-height: 1.22;
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col tbody td,
-    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col tbody td {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col tbody td {
       padding: 0.32rem 0.26rem;
       font-size: 7.35pt;
       line-height: 1.35;
+    }
+    /* Výsledky – panel ako pri MVP KPI (sekcia nemá .page--mvp-kpi) */
+    #vysledky .kpi-table-panel {
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 2px;
+      overflow: hidden;
+      background: #fff;
+    }
+    #vysledky .kpi-table-panel .table-kpi {
+      width: 100%;
+      margin: 0;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      color: #000;
+    }
+    #vysledky .kpi-table-panel .table-kpi thead th {
+      background: #ececec;
+      color: #000;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      border-color: rgba(0, 0, 0, 0.12);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+    }
+    #vysledky .kpi-table-panel .table-kpi tbody td {
+      color: #000;
+      border-color: rgba(0, 0, 0, 0.1);
+      hyphens: auto;
+      word-break: break-word;
+    }
+    #vysledky .kpi-table-panel .table-kpi tbody tr:nth-child(even) td {
+      background: #f7f7f7;
+    }
+    #vysledky .kpi-table-panel .table-kpi tbody tr:nth-child(odd) td {
+      background: #fff;
+    }
+    #vysledky .kpi-table-panel .table-kpi td:first-child {
+      font-weight: 600;
+    }
+    /* Výsledky – KPI marec len 3 stĺpce (bez decembra) */
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--3col-marec {
+      table-layout: fixed;
+      font-size: 8.15pt;
+    }
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--3col-marec thead th {
+      font-size: 7.75pt;
+      padding: 0.38rem 0.4rem;
+      vertical-align: bottom;
+      line-height: 1.25;
+    }
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--3col-marec tbody td {
+      padding: 0.38rem 0.4rem;
+      font-size: 8pt;
+      line-height: 1.38;
     }
     #vysledky .vysledky-kpi-marec-wrap {
       margin-top: 0.35rem;
@@ -2555,14 +2606,12 @@
       <div class="figure-label">Vizuál 1 – KPI tabuľka: plán a realita v marci</div>
       <div class="kpi-table-wrap kpi-table-panel">
         <table
-          class="table-kpi table-kpi--5col"
+          class="table-kpi table-kpi--3col-marec"
           aria-label="KPI marec: plán a realita (výstupy druhej fázy)"
         >
           <thead>
             <tr>
               <th scope="col">Výstup (čo vytvorím)</th>
-              <th scope="col">Merateľný ukazovateľ do decembra</th>
-              <th scope="col">Realita v decembri</th>
               <th scope="col">Merateľný ukazovateľ do marca</th>
               <th scope="col">Realita v marci</th>
             </tr>
@@ -2570,43 +2619,31 @@
           <tbody>
             <tr>
               <td>Špecifikácia webu</td>
-              <td>-</td>
-              <td>-</td>
               <td>1 finálny dokument</td>
               <td>áno, finálny dokument hotový</td>
             </tr>
             <tr>
               <td>Nový obsah na web</td>
-              <td>-</td>
-              <td>-</td>
               <td>1 dokument s obsahom na web + implementácia</td>
               <td>áno, obsahový dokument aj implementácia</td>
             </tr>
             <tr>
               <td>Vizuál webu</td>
-              <td>-</td>
-              <td>-</td>
               <td>mockupy hlavných landing pages + dizajn zadanie</td>
               <td>áno, mockupy aj dizajn zadanie</td>
             </tr>
             <tr>
               <td>MVP web</td>
-              <td>-</td>
-              <td>-</td>
               <td>MVP web</td>
               <td>áno</td>
             </tr>
             <tr>
               <td>Finálny web</td>
-              <td>-</td>
-              <td>-</td>
               <td>finálny web pripravený na schválenie</td>
               <td>hotový web, pripomienkovaný ZMF</td>
             </tr>
             <tr>
               <td>Web – next steps</td>
-              <td>-</td>
-              <td>-</td>
               <td>Dokument s next steps</td>
               <td>áno, dokument s next steps hotový</td>
             </tr>
