@@ -836,20 +836,29 @@
       max-width: 48rem;
       color: var(--brand-fg1);
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col,
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col {
       table-layout: fixed;
       font-size: 7.45pt;
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col thead th {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col thead th,
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col thead th {
       font-size: 7.05pt;
       padding: 0.32rem 0.26rem;
       vertical-align: bottom;
       line-height: 1.22;
     }
-    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col tbody td {
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col tbody td,
+    #vysledky .kpi-table-panel .table-kpi.table-kpi--5col tbody td {
       padding: 0.32rem 0.26rem;
       font-size: 7.35pt;
       line-height: 1.35;
+    }
+    #vysledky .vysledky-kpi-marec-wrap {
+      margin-top: 0.35rem;
+    }
+    #vysledky .vysledky-kpi-marec-wrap .kpi-table-wrap {
+      margin-top: 0.25rem;
     }
     .page--mvp2-ll h3 {
       margin-top: 1rem;
@@ -2542,9 +2551,68 @@
       Z technického hľadiska je riešenie postavené na Next.js ako frontende a Sanity ako headless CMS. Kód je spravovaný cez GitHub, nasadenie prebieha cez Netlify a redakčné rozhranie pre správu obsahu funguje v Sanity Studio. Projekt tak neostal len na úrovni vizuálneho návrhu, ale vytvoril základ pre reálnu prevádzku a dlhodobejšiu správu webu školou.
     </p>
 
-    <div class="figure figure--tall">
+    <div class="vysledky-kpi-marec-wrap">
       <div class="figure-label">Vizuál 1 – KPI tabuľka: plán a realita v marci</div>
-      <div class="figure-hint">Vložte export tabuľky alebo obrázok podľa UPP / prezentácie.</div>
+      <div class="kpi-table-wrap kpi-table-panel">
+        <table
+          class="table-kpi table-kpi--5col"
+          aria-label="KPI marec: plán a realita (výstupy druhej fázy)"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Výstup (čo vytvorím)</th>
+              <th scope="col">Merateľný ukazovateľ do decembra</th>
+              <th scope="col">Realita v decembri</th>
+              <th scope="col">Merateľný ukazovateľ do marca</th>
+              <th scope="col">Realita v marci</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Špecifikácia webu</td>
+              <td>-</td>
+              <td>-</td>
+              <td>1 finálny dokument</td>
+              <td>áno, finálny dokument hotový</td>
+            </tr>
+            <tr>
+              <td>Nový obsah na web</td>
+              <td>-</td>
+              <td>-</td>
+              <td>1 dokument s obsahom na web + implementácia</td>
+              <td>áno, obsahový dokument aj implementácia</td>
+            </tr>
+            <tr>
+              <td>Vizuál webu</td>
+              <td>-</td>
+              <td>-</td>
+              <td>mockupy hlavných landing pages + dizajn zadanie</td>
+              <td>áno, mockupy aj dizajn zadanie</td>
+            </tr>
+            <tr>
+              <td>MVP web</td>
+              <td>-</td>
+              <td>-</td>
+              <td>MVP web</td>
+              <td>áno</td>
+            </tr>
+            <tr>
+              <td>Finálny web</td>
+              <td>-</td>
+              <td>-</td>
+              <td>finálny web pripravený na schválenie</td>
+              <td>hotový web, pripomienkovaný ZMF</td>
+            </tr>
+            <tr>
+              <td>Web – next steps</td>
+              <td>-</td>
+              <td>-</td>
+              <td>Dokument s next steps</td>
+              <td>áno, dokument s next steps hotový</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
