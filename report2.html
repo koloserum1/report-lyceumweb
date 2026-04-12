@@ -1005,10 +1005,20 @@
       vertical-align: top;
     }
     /* Výsledky – dvojica obrázkov na jednej strane A4 (väčší výrez ako benchmark) */
-    #vysledky .vysledky-viz-pair.figure--pair .cell.cell--benchmark img {
-      max-height: 78mm;
+    .vysledky-viz-pair.figure--pair .cell.cell--benchmark img {
+      max-height: 62mm;
       object-fit: contain;
       object-position: top center;
+    }
+    .vysledky-viz-pair .cell.cell--benchmark .vysledky-viz-cell-text {
+      margin: 0;
+      padding: 0.32rem 0.45rem 0.38rem;
+      font-size: 8pt;
+      line-height: 1.34;
+      text-align: justify;
+      color: var(--brand-fg1);
+      border-bottom: 1px solid var(--technical-line);
+      background: rgba(252, 252, 252, 0.96);
     }
     .figure-label {
       font-family: var(--font-heading);
@@ -2684,9 +2694,17 @@
     <div class="cover-grid" aria-hidden="true"></div>
     <h2 class="visually-hidden">Výsledky projektu (pokračovanie)</h2>
 
-    <div class="figure-label figure-label--benchmark-heading">Nový web + Sanity CMS</div>
+    <h3>Čo sa nám na druhom MVP podarilo</h3>
+    <p>
+      Na druhom MVP sa nám podarilo najmä to, že sa projekt posunul od pomenovania problému ku konkrétnemu a technicky realizovateľnému riešeniu. Podarilo sa nám prepojiť výskumné zistenia, obsahový návrh, vizuálny smer a technickú implementáciu do jedného funkčného celku. Výsledkom už nebol len návrhový smer, ale web, ktorý má jasnú štruktúru, obsahovú logiku a základ pre ďalšiu prevádzku.
+    </p>
+
     <div class="figure figure--pair figure--benchmark vysledky-viz-pair">
       <div class="cell cell--benchmark">
+        <div class="figure-label">Nový web</div>
+        <p class="vysledky-viz-cell-text">
+          Dôležité bolo aj to, že sme web nepostavili iba ako vizuálny výstup, ale ako systém, ktorý vie škola ďalej používať.
+        </p>
         <img
           src="assets/mac2.png"
           alt="Snímka obrazovky – úvodná stránka webu Lýcea C. S. Lewisa (rovnaký výrez ako na obálke reportu)"
@@ -2695,6 +2713,10 @@
         />
       </div>
       <div class="cell cell--benchmark">
+        <div class="figure-label">Sanity CMS</div>
+        <p class="vysledky-viz-cell-text">
+          Správa obsahu cez Sanity CMS, technické nasadenie cez Netlify a odovzdávací dokument s next steps posúvajú projekt od školského zadania k reálne použiteľnému riešeniu.
+        </p>
         <img
           src="assets/Screenshot 2026-04-12 at 18.56.38.png"
           alt="Sanity CMS – rozhranie pre správu obsahu webu"
