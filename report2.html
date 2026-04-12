@@ -702,6 +702,34 @@
       max-width: 48rem;
       line-height: 1.42;
     }
+    .page--mvp2-ll h3 {
+      margin-top: 1rem;
+    }
+    .page--mvp2-ll h2 + h3 {
+      margin-top: 0.5rem;
+    }
+    .page--mvp2-ll p {
+      line-height: 1.48;
+      margin-bottom: 0.55rem;
+    }
+    /* Druhá iterácia MVP – dve strany: vyvážený rozostup, bez zmeny veľkosti písma a štýlu nadpisov */
+    .page--mvp2-chapter.page--mvp2-ll h3 {
+      margin-top: 0.62rem;
+    }
+    .page--mvp2-chapter.page--mvp2-ll h2 + h3 {
+      margin-top: 0.42rem;
+    }
+    .page--mvp2-chapter.page--mvp2-ll p {
+      margin-bottom: 0.4rem;
+      line-height: 1.46;
+    }
+    .mvp2-intra-rule {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.09);
+      margin: 0.15rem auto 0.42rem;
+      max-width: 64%;
+      height: 0;
+    }
     .figure--pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -933,6 +961,134 @@
       display: block;
       margin: 0.45rem 0 0.4rem;
       border-radius: 2px;
+    }
+    .page--mvp2-viz .mvp2-img-slot {
+      margin: 0.22rem 0 0.12rem;
+    }
+    .page--mvp2-viz .mvp2-img-slot .mvp2-landing-shot {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 50mm;
+      height: auto;
+      object-fit: contain;
+      margin: 0.15rem auto 0.1rem;
+      border-radius: 2px;
+    }
+    #mvp2-pokracovanie .mvp2-img-slot .mvp2-landing-shot {
+      max-height: 58mm;
+      margin: 0.1rem auto 0.06rem;
+    }
+    #mvp2-pokracovanie .mvp2-img-slot {
+      margin: 0.16rem 0 0.08rem;
+    }
+    .page--mvp2-viz .mvp2-img-slot > .figure-label {
+      margin: 0 0 0.12rem;
+    }
+    .page--mvp2-viz .mvp2-img-note {
+      margin: 0.18rem 0 0;
+      padding: 0;
+      font-size: 8.35pt;
+      line-height: 1.38;
+      font-style: italic;
+      color: var(--brand-fg3);
+      font-family: var(--font-sans);
+      text-align: left;
+    }
+    .page--mvp2-fb.page--mvp2-chapter h3 {
+      margin-top: 0.52rem;
+    }
+    .page--mvp2-fb.page--mvp2-chapter h3:first-of-type {
+      margin-top: 0.12rem;
+    }
+    .page--mvp2-fb .mvp2-fb-hint {
+      margin: 0.2rem 0 0.28rem;
+      font-size: 8.65pt;
+      line-height: 1.38;
+      font-style: italic;
+      color: var(--brand-fg3);
+      font-family: var(--font-sans);
+    }
+    .page--mvp2-fb .mvp2-fb-viz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      margin: 0.22rem 0 0.32rem;
+    }
+    .page--mvp2-fb .mvp2-fb-viz-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .page--mvp2-fb .mvp2-fb-viz-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 8.5pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand-fg3);
+      margin: 0 0 0.14rem;
+    }
+    .page--mvp2-fb .mvp2-fb-analysis {
+      margin: 0.2rem 0 0;
+      font-size: 8.55pt;
+      line-height: 1.38;
+      color: var(--technical-ink);
+      font-family: var(--font-sans);
+    }
+    .page--mvp2-fb.page--mvp2-chapter .mvp2-fb-viz-stack + h3 {
+      margin-top: 0.38rem;
+    }
+    .page--mvp2-fb .mvp2-fb-card {
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 0.38rem 0.5rem 0.34rem;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+    .page--mvp2-fb .mvp2-fb-card__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 9.1pt;
+      color: var(--technical-ink);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.26rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .page--mvp2-fb .mvp2-fb-card__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 8.85pt;
+      line-height: 1.45;
+      color: var(--technical-ink);
+    }
+    .page--mvp2-fb .mvp2-fb-card__list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.18rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .page--mvp2-fb .mvp2-fb-card__list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .page--mvp2-fb .mvp2-fb-k {
+      flex: 1;
+      min-width: 0;
+    }
+    .page--mvp2-fb .mvp2-fb-dots {
+      flex-shrink: 0;
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 9pt;
+      letter-spacing: 0.12em;
+      color: var(--brand-purple-deep);
+      opacity: 0.88;
+      user-select: none;
     }
     .figure.figure--wireframe-qr {
       align-items: stretch;
@@ -1997,67 +2153,150 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 14 - Druhá iterácia MVP – text a prvý screenshot -->
-  <section class="page page--tech-bg" id="mvp2">
+  <!-- 14 - Druhá iterácia MVP – strana 1: lessons learned (všetky tri časti) -->
+  <section class="page page--tech-bg page--mvp2-ll page--mvp2-chapter" id="mvp2">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
     <h2>Druhá iterácia MVP (do marca)</h2>
 
-    <h3>Lessons learned z prvého MVP</h3>
-    <p>Z prvého MVP máme potvrdenie problému, 203 odpovedí z dotazníka, brand piliere a prvé vizuály identity. Zároveň sme zistili, že dlhé kolo čistého výskumu bez paralelnej stavby webu a nekonečné varianty identity bez väzby na konkrétne obrazovky už nechceme opakovať. Chýbali nám najmä krátke kvalitatívne rozhovory (napríklad s tretiakmi), pretože kapacita tímu išla prednostne do vývoja webu.</p>
+    <h3>Čo sa nám na prvom MVP podarilo</h3>
+    <p>
+      Prvé MVP splnilo svoju hlavnú úlohu: pomohlo nám presnejšie pomenovať problém, ktorý sme v projekte riešili, a vytvoriť základ pre ďalšie rozhodnutia. Podarilo sa nám získať dostatočný počet odpovedí od komunity školy, spracovať ich a identifikovať témy, ktoré sa vo vnímaní Lýcea opakovali najčastejšie. Vďaka tomu sme vedeli jasnejšie pomenovať, čo má nový web komunikovať a na akých pilieroch má stáť. Dôležitým výsledkom bolo aj to, že sa nám podarilo prepojiť výskumnú časť s prvými návrhovými výstupmi, takže projekt nezostal iba pri analýze, ale mal aj konkrétny smer ďalšieho rozvoja.
+    </p>
+
+    <h3>Čo sme robili, no už s tým nebudeme pokračovať</h3>
+    <p>
+      V prvej fáze projektu sme sa venovali aj rozvíjaniu vizuálnej identity školy vo väčšom rozsahu, než sa neskôr ukázalo ako udržateľné. Postupne sa ukázalo, že ďalšie rozpracovávanie identity v pôvodnom režime nie je pre ďalší posun projektu najdôležitejšie. Po ukončení spolupráce s externým partnerom Calder sme sa rozhodli, že už nebudeme pokračovať v širšie poňatej brandingovej línii, ale sústredíme sa na konkrétnejší a realizovateľnejší cieľ, ktorým bol samotný web. Druhá fáza projektu sa preto už neopierala o ďalšie rozvíjanie identity ako samostatnej témy, ale o jej využitie v rámci webového riešenia.
+    </p>
+
+    <h3>Čo sme nerobili, ale mali by sme</h3>
+    <p>
+      Spätne sa ukázalo, že by bolo prínosné zaradiť viac priameho testovania a konzultácií už skôr v procese. Hoci prvé MVP prinieslo dôležité výskumné zistenia, chýbal mu väčší dôraz na priebežné overovanie konkrétnych návrhov so používateľmi a so školou. Už v tejto fáze by pomohlo skôr testovať, ako ľudia rozumejú navrhovanej štruktúre webu, ktoré informácie očakávajú ako prvé a v čom sa pri orientácii strácajú. Tento nedostatok sa stal jedným z dôvodov, prečo sme v druhej iterácii pristúpili k webu praktickejšie a viac sa zamerali na konkrétne obrazovky, obsah a používateľské overovanie.
+    </p>
+
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
+
+  <!-- 15 - Druhá iterácia MVP – strana 2: druhá iterácia + vizuály -->
+  <section class="page page--tech-bg page--mvp2-viz page--mvp2-ll page--mvp2-chapter" id="mvp2-pokracovanie">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
+    <h2 class="visually-hidden">Druhá iterácia MVP (pokračovanie)</h2>
+
+    <hr class="mvp2-intra-rule" aria-hidden="true" />
 
     <h3>Predstavenie druhej iterácie MVP</h3>
-    <p>Druhé MVP stavia na <strong>webe ako hlavnom výstupe</strong>: špecifikácia, obsah, vizuál a implementácia (Next.js, Sanity, Netlify). Nasadenie môže ísť cez staging a schválenie vedením; vlastná doména a verejný launch sú často až <strong>ďalší krok</strong> pre školu.</p>
+    <p>
+      Druhú iteráciu MVP sme chápali ako konkrétnejší návrh webového riešenia. Po úvodnej fáze zameranej na výskum a hľadanie smerovania sme sa v tejto etape sústredili už priamo na web a na to, ako preniesť zistenia z prvej iterácie do podoby, ktorá bude zrozumiteľná, funkčná a použiteľná pre budúcich návštevníkov stránky. Druhé MVP tak predstavovalo posun od pomenovania problému k návrhu konkrétneho riešenia.
+    </p>
 
-    <img
-      class="mvp2-landing-shot"
-      src="assets/landing-staging-screenshot.png"
-      alt="Úvodná stránka webu Lýcea C. S. Lewisa – hero, navigácia a výzvy na akciu"
-      loading="lazy"
-      decoding="async"
-    />
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
-  </section>
+    <h3>Z čoho sa druhé MVP skladalo</h3>
+    <p>
+      Základ druhej iterácie tvorila obsahová štruktúra webu, ktorá vychádzala zo zistení z prvej fázy projektu a z potrieb jednotlivých cieľových skupín. Na ňu nadväzoval vizuálny návrh obrazoviek, práca s informačnou architektúrou a technické riešenie webu. Cieľom bolo vytvoriť návrh, ktorý nebude iba vizuálny, ale bude mať aj jasnú obsahovú logiku a reálny základ pre ďalšie spracovanie.
+    </p>
 
-  <!-- 15 - Druhá iterácia MVP – druhý screenshot a záver sekcie -->
-  <section class="page page--tech-bg" id="mvp2-pokracovanie">
-    <div class="cover-grain" aria-hidden="true"></div>
-    <div class="cover-grid" aria-hidden="true"></div>
-    <h2 class="visually-hidden">Druhá iterácia MVP (pokračovanie)</h2>
-    <img
-      class="mvp2-landing-shot"
-      src="assets/lyceum-web-obsah-dokument.png"
-      alt="Google Docs: dokument Lýceum WEB obsah – štruktúra sekcií a textov pre web"
-      loading="lazy"
-      decoding="async"
-    />
-    <p>Obsah druhej iterácie zahŕňa stránky podľa informačnej architektúry, schémy v CMS, komponenty a texty. Náročné bolo zladiť technické minimum s očakávaním školy (povinné informácie, práca s externistami).</p>
-    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
-  </section>
+    <h3>Čo bolo pri druhej iterácii náročné</h3>
+    <p>
+      Náročné bolo najmä zosúladiť obsah, vizuálnu stránku a technické uvažovanie do jedného funkčného celku. Nestačilo navrhnúť, aby web pôsobil presvedčivo, ale bolo potrebné rozhodnúť aj to, ktoré informácie budú prioritné, ako budú usporiadané a ako sa v nich bude používateľ orientovať. Druhá iterácia tak už nebola len návrhovou fázou, ale praktickým hľadaním podoby webu ako reálneho výstupu projektu.
+    </p>
 
-  <!-- 16 - Druhá iterácia - user testing (graf) -->
-  <section class="page page--tech-bg">
-    <div class="cover-grain" aria-hidden="true"></div>
-    <div class="cover-grid" aria-hidden="true"></div>
-    <h3>Výsledky user testingu a feedbacku</h3>
-    <div class="figure figure--chart figure--bubble" id="fig-bubble-old-web">
-      <div class="figure-label">Najväčšie problémy starého webu</div>
-      <div class="chart-surface" id="chart-bubble-old-web"></div>
+    <div class="mvp2-img-slot">
+      <div class="figure-label">Úvodná stránka webu – hero, navigácia a výzvy na akciu (návrh v Loveable)</div>
+      <img
+        class="mvp2-landing-shot"
+        src="assets/mvp2-hero-landing.png"
+        alt="Úvodná stránka webu Lýcea C. S. Lewisa – hero s hlavným posolstvom, navigácia a výzvy na akciu"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="mvp2-img-note">
+        Prvý návrh webu vytvorený v nástroji Loveable, ktorý slúžil ako úvodný vizuálny smer druhej iterácie MVP.
+      </p>
     </div>
-    <script type="application/json" id="chart-data-bubble-old-web">
-{
-  "type": "bubbleProblems",
-  "title": "Najväčšie problémy starého webu",
-  "items": [
-    { "label": "Prehľadnosť", "percent": 28 },
-    { "label": "Tri piliere", "percent": 24 },
-    { "label": "Vizuál", "percent": 22 },
-    { "label": "Obsah", "percent": 16 },
-    { "label": "Dojem školy", "percent": 10 }
-  ]
-}
-    </script>
-    <p>V tejto fáze sme kombinovali úlohové testy alebo štruktúrovaný dotazník s voľnejšími odpoveďami (doplňte dátum, metódu a počet účastníkov podľa skutočného zberu). Zaujímalo nás, kde sa ľudia v starom webe strácajú a ktoré témy sa opakovane vracajú ako problematické. Vizualizácia vyššie sa vzťahuje výhradne na starý web Lýcea: percentá vyjadrujú relatívnu váhu tém v rámci tohto výberu, nie presný podiel populácie ani reprezentatívny výskum. Slúži ako jednoduché, prezentačné zhrnutie toho, čo z výskumu rezonovalo najsilnejšie pri vstupe do návrhu novej stránky.</p>
+
+    <div class="mvp2-img-slot">
+      <div class="figure-label">Dokument Google Docs – štruktúra sekcií a textov pre web</div>
+      <img
+        class="mvp2-landing-shot"
+        src="assets/mvp2-web-obsah-dokument.png"
+        alt="Dokument Google Docs: Lýceum WEB obsah – štruktúra sekcií a textov pre web"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="mvp2-img-note">
+        Prvý obsahový náčrt webu pripravený v Google Docs, ktorý slúžil ako základ pre štruktúru a rozloženie obsahu jednotlivých sekcií.
+      </p>
+    </div>
+
+    <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
+  </section>
+
+  <!-- 16 - Druhá iterácia MVP – strana 3: kvalitatívne vyhodnotenie spätnej väzby (2. iterácia) -->
+  <section class="page page--tech-bg page--mvp2-fb page--mvp2-chapter" id="mvp2-strana3">
+    <div class="cover-grain" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
+    <h2 class="visually-hidden">Druhá iterácia MVP (spätná väzba)</h2>
+
+    <h3>Výsledky user testingu a spätnej väzby</h3>
+    <p>
+      Spätnú väzbu k druhej iterácii MVP sme zbierali neformálne formou rozhovorov a konzultácií so študentmi a učiteľmi. Keďže nešlo o štandardizovaný dotazník, zistenia sme vyhodnotili kvalitatívne a zoskupili do opakujúcich sa tém. Samostatne sa ukázali pozitívne reakcie na vizuálny smer návrhu aj konkrétne odporúčania na jeho ďalšie dopracovanie.
+    </p>
+    <p class="mvp2-fb-hint">Intenzita výskytu jednotlivých tém je znázornená počtom bodiek.</p>
+
+    <div class="mvp2-fb-viz-stack">
+      <div class="mvp2-fb-viz-block">
+        <div class="mvp2-fb-viz-label">Vizuálne vyhodnotenie 1</div>
+        <div class="mvp2-fb-card">
+          <div class="mvp2-fb-card__title">Najčastejšie pozitívne reakcie</div>
+          <ul class="mvp2-fb-card__list">
+            <li><span class="mvp2-fb-k">fresh vizuál</span><span class="mvp2-fb-dots">••••</span></li>
+            <li><span class="mvp2-fb-k">hero page</span><span class="mvp2-fb-dots">••••</span></li>
+            <li><span class="mvp2-fb-k">vizuálne prvky</span><span class="mvp2-fb-dots">••••</span></li>
+            <li><span class="mvp2-fb-k">videá a interakcia</span><span class="mvp2-fb-dots">•••</span></li>
+            <li><span class="mvp2-fb-k">prehľadnosť</span><span class="mvp2-fb-dots">•••</span></li>
+          </ul>
+        </div>
+        <p class="mvp2-fb-analysis">
+          Najpozitívnejšie bol hodnotený vizuálny smer návrhu, najmä jeho fresh charakter, hlavná stránka a použité vizuálne prvky. Pozitívne boli vnímané aj videá študentov a interaktívne časti webu, ktoré pomáhali vytvoriť modernejší a bližší dojem.
+        </p>
+      </div>
+      <div class="mvp2-fb-viz-block">
+        <div class="mvp2-fb-viz-label">Vizuálne vyhodnotenie 2</div>
+        <div class="mvp2-fb-card">
+          <div class="mvp2-fb-card__title">Najčastejšie odporúčania na úpravu</div>
+          <ul class="mvp2-fb-card__list">
+            <li><span class="mvp2-fb-k">zjednotiť podstránky</span><span class="mvp2-fb-dots">••••</span></li>
+            <li><span class="mvp2-fb-k">typografia</span><span class="mvp2-fb-dots">••••</span></li>
+            <li><span class="mvp2-fb-k">doplniť texty</span><span class="mvp2-fb-dots">•••</span></li>
+            <li><span class="mvp2-fb-k">tón komunikácie</span><span class="mvp2-fb-dots">•••</span></li>
+            <li><span class="mvp2-fb-k">fotky a detaily</span><span class="mvp2-fb-dots">•••</span></li>
+          </ul>
+        </div>
+        <p class="mvp2-fb-analysis">
+          Najčastejšie sa objavovala potreba väčšej konzistentnosti medzi hlavnou stránkou a podstránkami. Opakovane zaznievali aj pripomienky k typografii, rozsahu textov, tónu komunikácie a k výberu fotografií či praktickým detailom jednotlivých sekcií.
+        </p>
+      </div>
+    </div>
+
+    <h3>Čo sme sa dozvedeli o svojom MVP od userov a učiteľov</h3>
+    <p>
+      Zo spätnej väzby vyplynulo, že druhá iterácia MVP bola vnímaná ako výrazný posun oproti pôvodnému stavu, najmä vo vizuálnej stránke a v celkovom prvom dojme. Zároveň sa ukázalo, že používateľsky presvedčivý web nestačí postaviť len na silnej homepage. Rovnako dôležité je, aby boli jednotne spracované aj podstránky, textová hierarchia a tón komunikácie v jednotlivých sekciách.
+    </p>
+
+    <h3>Čo feedback ovplyvnil</h3>
+    <p>
+      Spätná väzba od študentov aj učiteľov potvrdila, že druhá iterácia projektu sa vizuálne posunula správnym smerom. Zároveň nám pomohla pomenovať konkrétne oblasti, ktoré bolo potrebné ďalej upraviť, najmä v konzistentnosti podstránok, typografii a dopracovaní obsahu.
+    </p>
+
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 

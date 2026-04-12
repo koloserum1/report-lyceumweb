@@ -407,7 +407,7 @@
     blk.appendChild(rows);
     root.appendChild(blk);
 
-    if (highlightMax) {
+    if (!cfg.skipTakeaway && highlightMax) {
       var maxCats = [];
       for (var ri = 0; ri < n; ri++) {
         if (values[ri] === maxVal) maxCats.push(String(labels[ri]));
