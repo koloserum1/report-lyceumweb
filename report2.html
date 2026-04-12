@@ -764,6 +764,13 @@
       font-size: 7.35pt;
       line-height: 1.35;
     }
+    /* MVP december – KPI tabuľka 2 stĺpce (verzia z merge vetvy) */
+    #mvp1-strana3 .kpi-table-panel .table-kpi.table-kpi--kpi2col thead th {
+      font-size: 8pt;
+    }
+    #mvp1-strana3 .kpi-table-panel .table-kpi.table-kpi--kpi2col tbody td {
+      font-size: 8.25pt;
+    }
     .page--mvp2-ll h3 {
       margin-top: 1rem;
     }
@@ -2124,43 +2131,47 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 10 - MVP december – úvod, moodboard, texty -->
+  <!-- s. 9 – MVP december (obsah z vetvy merge/user-analyza-hanka-mvp) -->
   <section class="page page--tech-bg" id="mvp1">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-deco" aria-hidden="true">
+      <span class="cover-sq cover-sq--tr"></span>
+    </div>
     <h2>MVP (do decembra)</h2>
 
-    <h3>Predstavenie prvého MVP</h3>
-    <p>
-      Prvé MVP sme si definovali ako úvodnú fázu projektu, ktorej cieľom nebolo vytvoriť finálny verejný web, ale najprv presnejšie pomenovať problém a určiť smer ďalšieho riešenia. V tejto etape sme sa sústredili na to, aby sme zistili, ako školu vníma jej vlastná komunita, ktoré hodnoty s ňou spája a čo by malo byť vo vonkajšej komunikácii čitateľné ako prvé. Výstupom preto nebol hotový digitálny produkt, ale výskumný a vizuálny základ, na ktorom bolo možné stavať v ďalšej fáze projektu.
-    </p>
-
-    <h3>Z čoho sa prvé MVP skladalo</h3>
-    <p>
-      Prvé MVP sa skladalo z viacerých navzájom prepojených častí. Základ tvoril kvantitatívny dotazník, prostredníctvom ktorého sme zbierali vstupy od študentov, učiteľov a rodičov. Naň nadväzovalo vyhodnotenie odpovedí, najmä práca s opakujúcimi sa motívmi v otvorených odpovediach. Ďalšou časťou bolo pomenovanie hlavných pilierov značky a komunikácie školy. Na tieto zistenia potom nadväzovali prvé vizuálne návrhy, ktoré začali hľadať spôsob, ako charakter školy preložiť do zrozumiteľnejšej a jednotnejšej podoby.
-    </p>
-
-    <h3>Ako prvé MVP vznikalo</h3>
-    <p>
-      Pri tvorbe prvého MVP sme vychádzali z potreby najprv porozumieť tomu, ako školu vníma jej vlastná komunita. Cez dotazník sme získavali nielen číselné odpovede, ale aj slovné pomenovania toho, čo ľudia považujú na Lýceu za dôležité. Po spracovaní odpovedí sa začali opakovať tri výrazné línie: komunita a charakter, biznis a praktickosť, a inovatívnosť spolu s digitálnym zameraním. Tieto zistenia sa následne premietli do prvých moodboardov a vizuálnych experimentov, ktoré slúžili ako základ pre ďalšie smerovanie projektu.
-    </p>
+    <h3>Predstavenie MVP</h3>
+    <p>Prvé MVP: <strong>dôkaz problému a smer identite</strong> pred veľkou stavbou webu – nie finálny verejný launch na produkčnej doméne.</p>
 
     <div class="figure figure--wide-short">
-      <div class="figure-label">Procesná nástenka a prvé vizuálne smerovanie identity</div>
+      <div class="figure-label">Diagram / vizuál – moodboard</div>
       <img
         src="assets/moodboard.png"
-        alt="Procesná nástenka a prvé vizuálne smerovanie identity na základe výskumu komunity školy"
+        alt="Moodboard – vizuálna inšpirácia a farby pre identitu Lýcea"
         loading="lazy"
         decoding="async"
       />
     </div>
-    <p class="figure-caption">
-      Procesná nástenka a prvé vizuálne smerovanie identity vytvorené na základe výskumu a analýzy odpovedí komunity školy.
-    </p>
+    <div class="figure figure--wide-short" style="margin-top: 6px">
+      <div class="figure-label">Vizuál – varianty loga / prvky identity</div>
+    </div>
+
+    <h3>Z akých častí sa skladá naše riešenie (prvé MVP)</h3>
+    <ul class="compact">
+      <li>dotazník (Google Forms), analýza otvorených odpovedí;</li>
+      <li>brand piliere, prvé vizuálne návrhy identity.</li>
+    </ul>
+
+    <h3>Ako sme ho vytvorili a čo bolo náročné</h3>
+    <p>Otázky otestované interne, potom distribúcia. Najťažšie: ručná kategorizácia otvorených textov bez skreslenia v prospech jednej skupiny.</p>
+
+    <h3>Ako toto MVP rieši problém</h3>
+    <p>Dáva škole <strong>čísla a smer</strong> namiesto pocitu „niečo treba zmeniť“; podklad pre druhý polrok (web a obsah).</p>
+
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 9 - MVP december - strana 2 z 3: výskum a grafy -->
+  <!-- s. 10 – grafy (funkčné výstupy; text a nadpis podľa merge vetvy) -->
   <section class="page page--tech-bg" id="mvp1-strana2">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -2168,15 +2179,7 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
 
-    <h3>Čo sme sa dozvedeli od komunity</h3>
-    <p>
-      Jedným z hlavných cieľov prvého MVP bolo zistiť, ako komunita školy vníma Lýceum a ktoré vlastnosti s ním spája najvýraznejšie. Z odpovedí sa postupne ukázalo, že škola je vnímaná najmä cez tri opakujúce sa línie: komunita a charakter, biznis a praktickosť, a inovatívnosť spolu s digitálnym zameraním. Tieto témy sa objavovali naprieč rôznymi skupinami respondentov a potvrdili, že škola nemá byť navonok komunikovaná len ako „moderná“, ale konkrétnejšie ako miesto, kde sa prepája prax, technológia a vzťahy medzi ľuďmi.
-    </p>
-
-    <h3>Výsledky spätnej väzby</h3>
-    <p>
-      Dôležitou časťou prvého MVP bolo aj overenie, od koho sa nám podarilo získať spätnú väzbu a ako veľmi sa súčasná identita školy zhoduje s tým, ako ju komunita reálne vníma. Pri interpretácii výsledkov bolo podstatné sledovať nielen samotné odpovede, ale aj to, ktoré skupiny respondentov boli vo vzorke zastúpené najviac. Zároveň sa ukázalo, že súčasná vizuálna identita školy nie je vnímaná negatívne, ale ani ako úplne presné vyjadrenie toho, aká škola Lýceum v skutočnosti je. Táto medzera medzi vnútorným obrazom školy a jej vonkajšou komunikáciou potvrdila potrebu ďalšej práce na brandingu a webe.
-    </p>
+    <h3>Výsledky user testingu a feedbacku (cca 2 grafy)</h3>
 
     <div class="figure figure--chart figure--chart-compact">
       <div class="figure-label">Zastúpenie respondentov podľa skupiny</div>
@@ -2186,7 +2189,7 @@
 {"labels":["Študenti","Učitelia","Rodičia"],"values":[122,29,52],"yMax":130,"yTickStep":20}
     </script>
     <p class="figure-caption">
-      Graf 1: Zastúpenie respondentov podľa skupiny v dotazníkovom prieskume. Najpočetnejšiu skupinu tvorili študenti, menšie zastúpenie mali učitelia a rodičia. Spolu 203 respondentov.
+      Graf 1: zastúpenie respondentov v dotazníkovom prieskume (spolu 203 respondentov).
     </p>
 
     <div class="figure figure--chart figure--chart-compact">
@@ -2197,22 +2200,16 @@
 {"type":"likertDual","charts":[{"panelTitle":"Študent","labels":["1","2","3","4","5"],"values":[6,14,34,39,12],"yMax":40},{"panelTitle":"Učiteľ","labels":["1","2","3","4","5"],"values":[1,6,9,4,3],"yMax":12}]}
     </script>
     <p class="figure-caption">
-      Graf 2: Hodnotenie miery zhody medzi súčasnou vizuálnou identitou školy a tým, ako komunita vníma Lýceum v realite. Výsledky naznačili skôr strednú mieru zhody, čo potvrdilo potrebu ďalšej práce na identite a webovej komunikácii.
+      Graf 2: názor na súčasný brand (Likert 1–5).
     </p>
 
-    <h3>Čo bolo pri tvorbe MVP náročné</h3>
     <p>
-      Najnáročnejšou časťou tejto fázy nebol samotný zber odpovedí, ale ich následné vyhodnotenie. Pri otvorených odpovediach bolo potrebné ručne hľadať opakujúce sa motívy, spájať podobné formulácie a zároveň zachovať význam toho, čo respondenti skutočne chceli pomenovať. Náročné bolo aj to, že jednotlivé skupiny neboli zastúpené úplne rovnomerne, preto bolo potrebné pracovať s výsledkami opatrne a nevnímať ich ako úplne rovnomerný obraz celej školy. Táto skúsenosť nám ukázala, že aj pri kvantitatívnom zbere dát je dôležitá citlivá interpretácia a prepojenie čísel s kontextom.
-    </p>
-
-    <h3>Ako prvé MVP pomohlo riešiť pôvodný problém</h3>
-    <p>
-      Prvé MVP pomohlo premeniť všeobecný pocit, že súčasný web a identita školy nekomunikujú Lýceum dostatočne presne, na konkrétne zistenia a pomenované témy. Namiesto abstraktného tvrdenia, že „web neukazuje školu takú, aká je“, sme získali podklad, z ktorého bolo možné ďalej vychádzať pri návrhu nového vizuálneho smeru a neskôr aj samotného webu. MVP tak splnilo svoju úlohu ako prvý krok, ktorý prepojil vnímanie komunity s návrhovým procesom.
+      Vyhodnotenie vychádza z dotazníka a interného hodnotenia. Grafy ukazujú rozptyl názoru na brand a to, či web plní informačnú úlohu. Komunita nie je jednotná v hodnotení brandu; web väčšine nestačí alebo ho ľudia nenavštevujú tak často. Tieto zistenia podporujú investíciu do redizajnu.
     </p>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 10 - MVP december - strana 3 z 3: KPI Demo Day -->
+  <!-- s. 11 – KPI Demo Day (tabuľka podľa merge vetvy, štýl table-kpi) -->
   <section class="page page--tech-bg page--mvp-kpi" id="mvp1-strana3">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -2220,64 +2217,51 @@
       <span class="cover-sq cover-sq--tr"></span>
     </div>
 
-    <h3>Vyhodnotenie KPI</h3>
+    <h3>Vyhodnotenie KPI (decembrový Demo Day)</h3>
     <p class="mvp-kpi-lead">
-      Prvé MVP splnilo svoju hlavnú úlohu: prinieslo konkrétne zistenia o tom, ako komunita školy vníma Lýceum, a vytvorilo základ pre ďalšie smerovanie projektu. Podarilo sa nám zrealizovať dotazníkový prieskum, spracovať odpovede, definovať víziu a misiu, pripraviť prvé MVP brandu a zároveň analyzovať súčasný stav webu aj odpovede z prieskumov.
+      Tabuľka a opis čerpajú z prezentácie na Demo Day; znenie zosúlaďte s UPP. Minimálne sme splnili a prekonali počet respondentov (203 oproti požadovaným 100); ostatné položky treba podľa presného znenia v UPP doplniť z Demo Day.
     </p>
 
     <div class="kpi-table-wrap kpi-table-panel">
-      <table class="table-kpi" aria-label="Plánované výstupy decembrového MVP a skutočný stav">
+      <table class="table-kpi table-kpi--kpi2col" aria-label="Vyhodnotenie KPI decembrového Demo Day">
         <thead>
           <tr>
-            <th scope="col">Výstup</th>
-            <th scope="col">Plán do decembra</th>
-            <th scope="col">Realita v decembri</th>
+            <th scope="col">Oblasť / KPI</th>
+            <th scope="col">Výsledok</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Dotazníky medzi stakeholdermi</td>
-            <td>100 odpovedí</td>
-            <td>203 odpovedí</td>
+            <td>Respondenti</td>
+            <td>cieľ ≥ 100 → <strong>203</strong> (prekonané)</td>
           </tr>
           <tr>
-            <td>Workshop so školou / workgroupami</td>
-            <td>absolvovaný workshop</td>
-            <td>nie</td>
+            <td>Piliere + vizuálny smer</td>
+            <td>podľa UPP a konzultácie</td>
           </tr>
           <tr>
-            <td>Definovaná vízia / misia</td>
-            <td>definovaná vízia / misia</td>
-            <td>áno</td>
+            <td>Workshop</td>
+            <td>ak neprebehol – dôvod (kapacity/čas) podľa UPP</td>
           </tr>
           <tr>
-            <td>MVP nového brandu (písmo, prvky, elementy a pod.)</td>
-            <td>MVP nového brandu</td>
-            <td>áno</td>
+            <td>Kvalitatívne rozhovory</td>
+            <td>ak obmedzené – nahradené dotazníkom; skew ročníka</td>
           </tr>
           <tr>
-            <td>Analýza súčasného stavu webu (sitemap, obsah a pod.)</td>
-            <td>analýza súčasného stavu webu</td>
-            <td>áno</td>
-          </tr>
-          <tr>
-            <td>Analýza odpovedí z prieskumov</td>
-            <td>report výstupu z prieskumov (grafy, zhrnutia)</td>
-            <td>áno</td>
+            <td>% spokojnosti s hotovým webom</td>
+            <td>pred finálnym webom nie je uzavriteľné</td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <h3>Záverečné zhodnotenie</h3>
     <p>
-      Nie všetky plánované aktivity sa podarilo dokončiť v pôvodnom rozsahu, keďže sa nám nepodarilo zrealizovať workshop so školou alebo workgroupami. V priebehu projektu zároveň došlo k ukončeniu spolupráce s externým partnerom Calder, ktorý bol pôvodne zapojený do konzultačného procesu pri rozvíjaní identity. Následne sme sa dohodli, že sa budeme sústrediť už iba na webovú časť projektu. Tým sa projekt prirodzene posunul od širšieho brandingového zadania k čisto webovému riešeniu, zameranému na obsah, dizajn, informačnú architektúru a technickú realizáciu.
+      Ak sa niektoré KPI (napr. workshop) nepodarilo naplniť, v texte uveďte dôvod v súlade s finálnou formuláciou z prezentácie.
     </p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 14 - Druhá iterácia MVP – strana 1: lessons learned (všetky tri časti) -->
+  <!-- s. 12 – Druhá iterácia: lessons learned + predstavenie (text z merge vetvy) -->
   <section class="page page--tech-bg page--mvp2-ll page--mvp2-chapter" id="mvp2">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
@@ -2286,139 +2270,90 @@
     </div>
     <h2>Druhá iterácia MVP (do marca)</h2>
 
-    <h3>Čo sa nám na prvom MVP podarilo</h3>
+    <h3>Lessons learned z prvého MVP</h3>
     <p>
-      Prvé MVP splnilo svoju hlavnú úlohu: pomohlo nám presnejšie pomenovať problém, ktorý sme v projekte riešili, a vytvoriť základ pre ďalšie rozhodnutia. Podarilo sa nám získať dostatočný počet odpovedí od komunity školy, spracovať ich a identifikovať témy, ktoré sa vo vnímaní Lýcea opakovali najčastejšie. Vďaka tomu sme vedeli jasnejšie pomenovať, čo má nový web komunikovať a na akých pilieroch má stáť. Dôležitým výsledkom bolo aj to, že sa nám podarilo prepojiť výskumnú časť s prvými návrhovými výstupmi, takže projekt nezostal iba pri analýze, ale mal aj konkrétny smer ďalšieho rozvoja.
+      Z prvého MVP máme potvrdenie problému, 203 odpovedí z dotazníka, brand piliere a prvé vizuály identity. Zároveň sme zistili, že dlhé kolo čistého výskumu bez paralelnej stavby webu a nekonečné varianty identity bez väzby na konkrétne obrazovky už nechceme opakovať. Chýbali nám najmä krátke kvalitatívne rozhovory (napríklad s tretiakmi), pretože kapacita tímu išla prednostne do vývoja webu.
     </p>
 
-    <h3>Čo sme robili, no už s tým nebudeme pokračovať</h3>
+    <h3>Predstavenie druhej iterácie MVP</h3>
     <p>
-      V prvej fáze projektu sme sa venovali aj rozvíjaniu vizuálnej identity školy vo väčšom rozsahu, než sa neskôr ukázalo ako udržateľné. Postupne sa ukázalo, že ďalšie rozpracovávanie identity v pôvodnom režime nie je pre ďalší posun projektu najdôležitejšie. Po ukončení spolupráce s externým partnerom Calder sme sa rozhodli, že už nebudeme pokračovať v širšie poňatej brandingovej línii, ale sústredíme sa na konkrétnejší a realizovateľnejší cieľ, ktorým bol samotný web. Druhá fáza projektu sa preto už neopierala o ďalšie rozvíjanie identity ako samostatnej témy, ale o jej využitie v rámci webového riešenia.
-    </p>
-
-    <h3>Čo sme nerobili, ale mali by sme</h3>
-    <p>
-      Spätne sa ukázalo, že by bolo prínosné zaradiť viac priameho testovania a konzultácií už skôr v procese. Hoci prvé MVP prinieslo dôležité výskumné zistenia, chýbal mu väčší dôraz na priebežné overovanie konkrétnych návrhov so používateľmi a so školou. Už v tejto fáze by pomohlo skôr testovať, ako ľudia rozumejú navrhovanej štruktúre webu, ktoré informácie očakávajú ako prvé a v čom sa pri orientácii strácajú. Tento nedostatok sa stal jedným z dôvodov, prečo sme v druhej iterácii pristúpili k webu praktickejšie a viac sa zamerali na konkrétne obrazovky, obsah a používateľské overovanie.
+      Druhé MVP stavia na <strong>webe ako hlavnom výstupe</strong>: špecifikácia, obsah, vizuál a implementácia (Next.js, Sanity, Netlify). Nasadenie môže ísť cez staging a schválenie vedením; vlastná doména a verejný launch sú často až <strong>ďalší krok</strong> pre školu.
     </p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 15 - Druhá iterácia MVP – strana 2: druhá iterácia + vizuály -->
+  <!-- s. 13 – vizuály druhej iterácie (screenshoty z merge vetvy) -->
   <section class="page page--tech-bg page--mvp2-viz page--mvp2-ll page--mvp2-chapter" id="mvp2-pokracovanie">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h2 class="visually-hidden">Druhá iterácia MVP (pokračovanie)</h2>
+    <h2 class="visually-hidden">Druhá iterácia MVP (obrázky)</h2>
 
     <hr class="mvp2-intra-rule" aria-hidden="true" />
 
-    <h3>Predstavenie druhej iterácie MVP</h3>
-    <p>
-      Druhú iteráciu MVP sme chápali ako konkrétnejší návrh webového riešenia. Po úvodnej fáze zameranej na výskum a hľadanie smerovania sme sa v tejto etape sústredili už priamo na web a na to, ako preniesť zistenia z prvej iterácie do podoby, ktorá bude zrozumiteľná, funkčná a použiteľná pre budúcich návštevníkov stránky. Druhé MVP tak predstavovalo posun od pomenovania problému k návrhu konkrétneho riešenia.
-    </p>
-
-    <h3>Z čoho sa druhé MVP skladalo</h3>
-    <p>
-      Základ druhej iterácie tvorila obsahová štruktúra webu, ktorá vychádzala zo zistení z prvej fázy projektu a z potrieb jednotlivých cieľových skupín. Na ňu nadväzoval vizuálny návrh obrazoviek, práca s informačnou architektúrou a technické riešenie webu. Cieľom bolo vytvoriť návrh, ktorý nebude iba vizuálny, ale bude mať aj jasnú obsahovú logiku a reálny základ pre ďalšie spracovanie.
-    </p>
-
-    <h3>Čo bolo pri druhej iterácii náročné</h3>
-    <p>
-      Náročné bolo najmä zosúladiť obsah, vizuálnu stránku a technické uvažovanie do jedného funkčného celku. Nestačilo navrhnúť, aby web pôsobil presvedčivo, ale bolo potrebné rozhodnúť aj to, ktoré informácie budú prioritné, ako budú usporiadané a ako sa v nich bude používateľ orientovať. Druhá iterácia tak už nebola len návrhovou fázou, ale praktickým hľadaním podoby webu ako reálneho výstupu projektu.
-    </p>
-
     <div class="mvp2-img-slot">
-      <div class="figure-label">Úvodná stránka webu – hero, navigácia a výzvy na akciu (návrh v Loveable)</div>
+      <div class="figure-label">Úvodná stránka (staging)</div>
       <img
         class="mvp2-landing-shot"
-        src="assets/mvp2-hero-landing.png"
-        alt="Úvodná stránka webu Lýcea C. S. Lewisa – hero s hlavným posolstvom, navigácia a výzvy na akciu"
+        src="assets/landing-staging-screenshot.png"
+        alt="Úvodná stránka webu Lýcea C. S. Lewisa – hero, navigácia a výzvy na akciu"
         loading="lazy"
         decoding="async"
       />
-      <p class="mvp2-img-note">
-        Prvý návrh webu vytvorený v nástroji Loveable, ktorý slúžil ako úvodný vizuálny smer druhej iterácie MVP.
-      </p>
+      <p class="mvp2-img-note">Snímka staging verzie – hero a navigácia.</p>
     </div>
 
     <div class="mvp2-img-slot">
-      <div class="figure-label">Dokument Google Docs – štruktúra sekcií a textov pre web</div>
+      <div class="figure-label">Dokument Google Docs – štruktúra obsahu pre web</div>
       <img
         class="mvp2-landing-shot"
-        src="assets/mvp2-web-obsah-dokument.png"
-        alt="Dokument Google Docs: Lýceum WEB obsah – štruktúra sekcií a textov pre web"
+        src="assets/lyceum-web-obsah-dokument.png"
+        alt="Google Docs: dokument Lýceum WEB obsah – štruktúra sekcií a textov pre web"
         loading="lazy"
         decoding="async"
       />
-      <p class="mvp2-img-note">
-        Prvý obsahový náčrt webu pripravený v Google Docs, ktorý slúžil ako základ pre štruktúru a rozloženie obsahu jednotlivých sekcií.
-      </p>
+      <p class="mvp2-img-note">Obsahová štruktúra a texty pripravené v Google Docs.</p>
     </div>
+
+    <p>
+      Obsah druhej iterácie zahŕňa stránky podľa informačnej architektúry, schémy v CMS, komponenty a texty. Náročné bolo zladiť technické minimum s očakávaním školy (povinné informácie, práca s externistami).
+    </p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- 16 - Druhá iterácia MVP – strana 3: kvalitatívne vyhodnotenie spätnej väzby (2. iterácia) -->
+  <!-- s. 14 – bublinový graf (vizuál z merge vetvy) -->
   <section class="page page--tech-bg page--mvp2-fb page--mvp2-chapter" id="mvp2-strana3">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h2 class="visually-hidden">Druhá iterácia MVP (spätná väzba)</h2>
+    <h2 class="visually-hidden">Druhá iterácia MVP (analýza starého webu)</h2>
 
-    <h3>Výsledky user testingu a spätnej väzby</h3>
-    <p>
-      Spätnú väzbu k druhej iterácii MVP sme zbierali neformálne formou rozhovorov a konzultácií so študentmi a učiteľmi. Keďže nešlo o štandardizovaný dotazník, zistenia sme vyhodnotili kvalitatívne a zoskupili do opakujúcich sa tém. Samostatne sa ukázali pozitívne reakcie na vizuálny smer návrhu aj konkrétne odporúčania na jeho ďalšie dopracovanie.
-    </p>
-    <p class="mvp2-fb-hint">Intenzita výskytu jednotlivých tém je znázornená počtom bodiek.</p>
-
-    <div class="mvp2-fb-viz-stack">
-      <div class="mvp2-fb-viz-block">
-        <div class="mvp2-fb-viz-label">Vizuálne vyhodnotenie 1</div>
-        <div class="mvp2-fb-card">
-          <div class="mvp2-fb-card__title">Najčastejšie pozitívne reakcie</div>
-          <ul class="mvp2-fb-card__list">
-            <li><span class="mvp2-fb-k">fresh vizuál</span><span class="mvp2-fb-dots">••••</span></li>
-            <li><span class="mvp2-fb-k">hero page</span><span class="mvp2-fb-dots">••••</span></li>
-            <li><span class="mvp2-fb-k">vizuálne prvky</span><span class="mvp2-fb-dots">••••</span></li>
-            <li><span class="mvp2-fb-k">videá a interakcia</span><span class="mvp2-fb-dots">•••</span></li>
-            <li><span class="mvp2-fb-k">prehľadnosť</span><span class="mvp2-fb-dots">•••</span></li>
-          </ul>
-        </div>
-        <p class="mvp2-fb-analysis">
-          Najpozitívnejšie bol hodnotený vizuálny smer návrhu, najmä jeho fresh charakter, hlavná stránka a použité vizuálne prvky. Pozitívne boli vnímané aj videá študentov a interaktívne časti webu, ktoré pomáhali vytvoriť modernejší a bližší dojem.
-        </p>
-      </div>
-      <div class="mvp2-fb-viz-block">
-        <div class="mvp2-fb-viz-label">Vizuálne vyhodnotenie 2</div>
-        <div class="mvp2-fb-card">
-          <div class="mvp2-fb-card__title">Najčastejšie odporúčania na úpravu</div>
-          <ul class="mvp2-fb-card__list">
-            <li><span class="mvp2-fb-k">zjednotiť podstránky</span><span class="mvp2-fb-dots">••••</span></li>
-            <li><span class="mvp2-fb-k">typografia</span><span class="mvp2-fb-dots">••••</span></li>
-            <li><span class="mvp2-fb-k">doplniť texty</span><span class="mvp2-fb-dots">•••</span></li>
-            <li><span class="mvp2-fb-k">tón komunikácie</span><span class="mvp2-fb-dots">•••</span></li>
-            <li><span class="mvp2-fb-k">fotky a detaily</span><span class="mvp2-fb-dots">•••</span></li>
-          </ul>
-        </div>
-        <p class="mvp2-fb-analysis">
-          Najčastejšie sa objavovala potreba väčšej konzistentnosti medzi hlavnou stránkou a podstránkami. Opakovane zaznievali aj pripomienky k typografii, rozsahu textov, tónu komunikácie a k výberu fotografií či praktickým detailom jednotlivých sekcií.
-        </p>
-      </div>
+    <h3>Výsledky user testingu a feedbacku</h3>
+    <div class="figure figure--chart figure--bubble" id="fig-bubble-old-web">
+      <div class="figure-label">Najväčšie problémy starého webu</div>
+      <div class="chart-surface" id="chart-bubble-old-web"></div>
     </div>
-
-    <h3>Čo sme sa dozvedeli o svojom MVP od userov a učiteľov</h3>
+    <script type="application/json" id="chart-data-bubble-old-web">
+{
+  "type": "bubbleProblems",
+  "title": "Najväčšie problémy starého webu",
+  "items": [
+    { "label": "Prehľadnosť", "percent": 28 },
+    { "label": "Tri piliere", "percent": 24 },
+    { "label": "Vizuál", "percent": 22 },
+    { "label": "Obsah", "percent": 16 },
+    { "label": "Dojem školy", "percent": 10 }
+  ]
+}
+    </script>
     <p>
-      Zo spätnej väzby vyplynulo, že druhá iterácia MVP bola vnímaná ako výrazný posun oproti pôvodnému stavu, najmä vo vizuálnej stránke a v celkovom prvom dojme. Zároveň sa ukázalo, že používateľsky presvedčivý web nestačí postaviť len na silnej homepage. Rovnako dôležité je, aby boli jednotne spracované aj podstránky, textová hierarchia a tón komunikácie v jednotlivých sekciách.
-    </p>
-
-    <h3>Čo feedback ovplyvnil</h3>
-    <p>
-      Spätná väzba od študentov aj učiteľov potvrdila, že druhá iterácia projektu sa vizuálne posunula správnym smerom. Zároveň nám pomohla pomenovať konkrétne oblasti, ktoré bolo potrebné ďalej upraviť, najmä v konzistentnosti podstránok, typografii a dopracovaní obsahu.
+      V tejto fáze sme kombinovali úlohové testy alebo štruktúrovaný dotazník s voľnejšími odpoveďami. Zaujímalo nás, kde sa ľudia v starom webe strácajú a ktoré témy sa opakovane vracajú ako problematické. Vizualizácia vyššie sa vzťahuje výhradne na starý web Lýcea: percentá vyjadrujú relatívnu váhu tém v rámci tohto výberu, nie presný podiel populácie ani reprezentatívny výskum. Slúži ako jednoduché, prezentačné zhrnutie toho, čo z výskumu rezonovalo najsilnejšie pri vstupe do návrhu novej stránky.
     </p>
 
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
