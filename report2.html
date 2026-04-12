@@ -742,6 +742,28 @@
       max-width: 48rem;
       line-height: 1.42;
     }
+    #navrh-kpi .kpi-navrh-lead {
+      font-size: 11pt;
+      line-height: 1.48;
+      margin: 0 0 0.45rem;
+      max-width: 48rem;
+      color: var(--brand-fg1);
+    }
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col {
+      table-layout: fixed;
+      font-size: 7.45pt;
+    }
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col thead th {
+      font-size: 7.05pt;
+      padding: 0.32rem 0.26rem;
+      vertical-align: bottom;
+      line-height: 1.22;
+    }
+    #navrh-kpi .kpi-table-panel .table-kpi.table-kpi--5col tbody td {
+      padding: 0.32rem 0.26rem;
+      font-size: 7.35pt;
+      line-height: 1.35;
+    }
     .page--mvp2-ll h3 {
       margin-top: 1rem;
     }
@@ -1847,11 +1869,11 @@
         <li><a href="#uvod">Úvod</a><span class="toc-page">s. 2</span></li>
         <li><a href="#analyza">Analýza problému</a><span class="toc-page">s. 4–5</span></li>
         <li><a href="#navrh">Návrh riešenia</a><span class="toc-page">s. 6–8</span></li>
-        <li><a href="#mvp1">MVP (do decembra)</a><span class="toc-page">s. 9–12</span></li>
-        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a><span class="toc-page">s. 13–16</span></li>
-        <li><a href="#vysledky">Výsledky projektu</a><span class="toc-page">s. 17–19</span></li>
-        <li><a href="#zaver">Záver</a><span class="toc-page">s. 20</span></li>
-        <li><a href="#zdroje">Zdroje</a><span class="toc-page">s. 21</span></li>
+        <li><a href="#mvp1">MVP (do decembra)</a><span class="toc-page">s. 9–11</span></li>
+        <li><a href="#mvp2">Druhá iterácia MVP (do marca)</a><span class="toc-page">s. 12–15</span></li>
+        <li><a href="#vysledky">Výsledky projektu</a><span class="toc-page">s. 16–18</span></li>
+        <li><a href="#zaver">Záver</a><span class="toc-page">s. 19</span></li>
+        <li><a href="#zdroje">Zdroje</a><span class="toc-page">s. 20</span></li>
       </ol>
     </nav>
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
@@ -1986,69 +2008,115 @@
     <footer class="page-footer"><span>SOŠ Lýceum C. S. Lewisa</span><span class="page-footer__page" aria-label="Číslo strany"></span><span>12.4.2026</span></footer>
   </section>
 
-  <!-- Návrh – KPI december + marec (str. 8; vizuál ako Vyhodnotenie KPI) -->
+  <!-- Návrh – KPI december + marec (5 stĺpcov; vizuál ako Vyhodnotenie KPI) -->
   <section class="page page--tech-bg page--mvp-kpi" id="navrh-kpi">
     <div class="cover-grain" aria-hidden="true"></div>
     <div class="cover-grid" aria-hidden="true"></div>
     <div class="cover-deco" aria-hidden="true">
       <span class="cover-sq cover-sq--tr"></span>
     </div>
-    <h3>Tabuľka KPI – december a marec</h3>
-    <p style="font-size: 9.5pt; margin-bottom: 0.35rem">
-      Údaje musia byť <strong>identické</strong> s dokumentom <em>Updated Project Proposal</em> v Google Classroom.
+    <h3>KPI v decembri a marci</h3>
+    <p class="kpi-navrh-lead">
+      Nasledujúca tabuľka uvádza plánované výstupy projektu v decembri a marci spolu s ich reálnym stavom.
     </p>
     <div class="kpi-table-wrap kpi-table-panel">
-      <table class="table-kpi" aria-label="Plánované výstupy decembra a marca podľa Updated Project Proposal">
+      <table
+        class="table-kpi table-kpi--5col"
+        aria-label="KPI: výstupy, ukazovatele a realita v decembri a marci"
+      >
         <thead>
           <tr>
-            <th scope="col">Výstup</th>
-            <th scope="col">December</th>
-            <th scope="col">Marec</th>
-            <th scope="col">Zodpovednosť</th>
+            <th scope="col">Výstup (čo vytvorím)</th>
+            <th scope="col">Merateľný ukazovateľ do decembra</th>
+            <th scope="col">Realita v decembri</th>
+            <th scope="col">Merateľný ukazovateľ do marca</th>
+            <th scope="col">Realita v marci</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Výskum komunity (min. 100 odpovedí)</td>
-            <td>min. 100</td>
+            <td>Dotazníky medzi stakeholdermi</td>
+            <td>100 odpovedí</td>
+            <td>203 odpovedí</td>
             <td>-</td>
-            <td>obaja</td>
+            <td>-</td>
           </tr>
           <tr>
-            <td>Brand piliere + prvé vizuály identity</td>
-            <td>podľa UPP</td>
+            <td>Workshop so školou / workgroupami</td>
+            <td>absolvovaný workshop</td>
+            <td>nie</td>
             <td>-</td>
-            <td>Hanka (+ Calder)</td>
+            <td>-</td>
           </tr>
           <tr>
-            <td>Workshop so školou</td>
-            <td>podľa UPP</td>
+            <td>Definovaná vízia / misia</td>
+            <td>definovaná vízia / misia</td>
+            <td>áno</td>
             <td>-</td>
-            <td>obaja</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>MVP nového brandu (písmo, prvky, elementy a pod.)</td>
+            <td>MVP nového brandu</td>
+            <td>áno</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Analýza súčasného stavu webu (sitemap, obsah a pod.)</td>
+            <td>analýza súčasného stavu webu</td>
+            <td>áno</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Analýza odpovedí z prieskumov</td>
+            <td>report výstupu z prieskumov (grafy, zhrnutia)</td>
+            <td>áno</td>
+            <td>-</td>
+            <td>-</td>
           </tr>
           <tr>
             <td>Špecifikácia webu</td>
             <td>-</td>
-            <td>podľa UPP</td>
-            <td>Matej</td>
+            <td>-</td>
+            <td>1 finálny dokument</td>
+            <td>áno, finálny dokument hotový</td>
           </tr>
           <tr>
-            <td>Obsah + mockupy</td>
+            <td>Nový obsah na web</td>
             <td>-</td>
-            <td>podľa UPP</td>
-            <td>Hanka</td>
+            <td>-</td>
+            <td>1 dokument s obsahom na web + implementácia</td>
+            <td>áno, obsahový dokument aj implementácia</td>
           </tr>
           <tr>
-            <td>Funkčný web / staging</td>
+            <td>Vizuál webu</td>
             <td>-</td>
-            <td>podľa UPP</td>
-            <td>Matej</td>
+            <td>-</td>
+            <td>mockupy hlavných landing pages + dizajn zadanie</td>
+            <td>áno, mockupy aj dizajn zadanie</td>
           </tr>
           <tr>
-            <td>Kvalitatívne doplnenie</td>
+            <td>MVP web</td>
             <td>-</td>
-            <td>podľa UPP</td>
-            <td>obaja</td>
+            <td>-</td>
+            <td>MVP web</td>
+            <td>áno</td>
+          </tr>
+          <tr>
+            <td>Finálny web</td>
+            <td>-</td>
+            <td>-</td>
+            <td>finálny web pripravený na schválenie</td>
+            <td>hotový web, pripomienkovaný ZMF</td>
+          </tr>
+          <tr>
+            <td>Web – next steps</td>
+            <td>-</td>
+            <td>-</td>
+            <td>Dokument s next steps</td>
+            <td>áno, dokument s next steps hotový</td>
           </tr>
         </tbody>
       </table>
